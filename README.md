@@ -6,11 +6,11 @@ Adventure Retail Agent —— **Adventure Retail 品牌统一归口的跨境运�
 - **立项日期**：2026-10-07 · SDLC 阶段：P2 设计（P0/P1 门禁通过）
 - **流程档案**：portfolio-pm 仓 `adventure-retail-agent` 分支（PROJECT.yaml / 00-REQ / SOW / TASKS / PROGRESS / ISSUES，按统一 SDLC 管理）
 
-## 三底座坐标（2026-10-07 盘点）
+## 三底座坐标（2026-10-07 盘点 · 2026-10-08 增补 wayfair flavor）
 
 | # | 底座 | 形态 | 载体 | 状态 |
 |---|------|------|------|------|
-| 1 | **DSH 底座**（adventure-retail 版 DeepSeek Harness） | Electron 桌面客户端（能力以 flavor 插件随安装包下发） | 基座宿主仓 [Hdhaidong/insightmarketplac-client](https://github.com/Hdhaidong/insightmarketplac-client)（main = adventure-retail 客户端 1.0.0；基座本地 `D:/dsh-build/deepseek-harness-new`，upstream deepseek-ai/deepseek-harness）；派生 flavor：target-ops-client / lowes-ops-client / homedepot-ops-workbench | ✅ 已有（1.0.0 发布，迭代中） |
+| 1 | **DSH 底座**（adventure-retail 版 DeepSeek Harness） | Electron 桌面客户端（能力以 flavor 插件随安装包下发） | 基座宿主仓 [Hdhaidong/insightmarketplac-client](https://github.com/Hdhaidong/insightmarketplac-client)（main = adventure-retail 客户端 1.0.0；基座本地 `D:/dsh-build/deepseek-harness-new`，upstream deepseek-ai/deepseek-harness）；派生 flavor：target-ops-client / lowes-ops-client / homedepot-ops-workbench / wayfair-ops-client（2026-10-08 立项，「学习+运营」一体） | ✅ 已有（1.0.0 发布，迭代中） |
 | 2 | **PI mono 底座**（pi-kernel 内嵌） | pi-kernel 内核 + 插件（内嵌于 insightmarketplac-client / tg-coach / wenmai-learn-wayfair 客户端） | [Hdhaidong/pi-kernel](https://github.com/Hdhaidong/pi-kernel)（0.9.0，Target/CRM/Retail 插件，P6 运维） | ✅ 已有（0.9.0 发布） |
 | 3 | **Qoder work agent 底座**（Qoder Cloud Agents） | 多租户 Web 工作台 + 云端 agent 会话 | **本仓**（adventure-retail 工作台；架构照 target-qoder-workbench——其 137 项回归已验证） | 🆕 本仓新建（P2 设计） |
 
