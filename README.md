@@ -2,6 +2,7 @@
 
 Adventure Retail Agent —— **Adventure Retail 品牌统一归口的跨境运营 Agent 产品线，三个技术底座**（DSH 客户端 / PI mono / Qoder Cloud Agents）。本仓 = 产品线标准仓（三底座坐标与归口）+ **Qoder 底座代码宿主**（adventure-retail 工作台，多租户 Web）。
 
+- **对标基准（2026-10-08 定稿）**：稳卖学堂（wenmai）为调研对象，其业务模式与能力全部以 Adventure Retail 实现——wenmai 家族项目为对标调研成果，产品化实现统一落在 Adventure Retail 品牌线。
 - **立项日期**：2026-10-07 · SDLC 阶段：P2 设计（P0/P1 门禁通过）
 - **流程档案**：portfolio-pm 仓 `adventure-retail-agent` 分支（PROJECT.yaml / 00-REQ / SOW / TASKS / PROGRESS / ISSUES，按统一 SDLC 管理）
 
