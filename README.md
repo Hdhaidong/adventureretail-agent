@@ -6,13 +6,28 @@ Adventure Retail Agent —— **Adventure Retail 品牌统一归口的跨境运�
 - **立项日期**：2026-10-07 · SDLC 阶段：P2 设计（P0/P1 门禁通过）
 - **流程档案**：portfolio-pm 仓 `adventure-retail-agent` 分支（PROJECT.yaml / 00-REQ / SOW / TASKS / PROGRESS / ISSUES，按统一 SDLC 管理）
 
-## 三底座坐标（2026-10-07 盘点 · 2026-10-08 增补 wayfair flavor）
+## 三底座坐标（2026-10-07 盘点 · 2026-10-08 增补 wayfair flavor · 2026-10-09 技术栈定版）
 
-| # | 底座 | 形态 | 载体 | 状态 |
-|---|------|------|------|------|
-| 1 | **DSH 底座**（adventure-retail 版 DeepSeek Harness） | Electron 桌面客户端（能力以 flavor 插件随安装包下发） | 基座宿主仓 [Hdhaidong/insightmarketplac-client](https://github.com/Hdhaidong/insightmarketplac-client)（main = adventure-retail 客户端 1.0.0；基座本地 `D:/dsh-build/deepseek-harness-new`，upstream deepseek-ai/deepseek-harness）；派生 flavor：target-ops-client / lowes-ops-client / homedepot-ops-workbench / wayfair-ops-client（2026-10-08 立项，「学习+运营」一体） | ✅ 已有（1.0.0 发布，迭代中） |
-| 2 | **PI mono 底座**（pi-kernel 内嵌） | pi-kernel 内核 + 插件（内嵌于 insightmarketplac-client / tg-coach / wenmai-learn-wayfair 客户端） | [Hdhaidong/pi-kernel](https://github.com/Hdhaidong/pi-kernel)（0.9.0，Target/CRM/Retail 插件，P6 运维） | ✅ 已有（0.9.0 发布） |
-| 3 | **Qoder work agent 底座**（Qoder Cloud Agents） | 多租户 Web 工作台 + 云端 agent 会话 | **本仓**（adventure-retail 工作台；架构照 target-qoder-workbench——其 137 项回归已验证） | 🆕 本仓新建（P2 设计） |
+| # | 底座 | 形态 | 技术栈 | 载体 | 状态 |
+|---|------|------|--------|------|------|
+| 1 | **DSH 底座**（adventure-retail 版 DeepSeek Harness） | Electron 桌面客户端（能力以 flavor 插件随安装包下发） | **DSH 0.2.1**（官方 deepseek-harness 0.2.1-alpha.1 基座 flow 合入私有线，分支 `adventure-retail-0.2.1`，2026-10-09 合并提交 8d0d5178e3；Electron 44 + Node 22 + pnpm 11） | 基座宿主仓 [Hdhaidong/insightmarketplac-client](https://github.com/Hdhaidong/insightmarketplac-client)（main = adventure-retail 客户端 1.0.0；基座本地 `D:/dsh-build/deepseek-harness-new`，upstream deepseek-ai/deepseek-harness）；派生 flavor：target-ops-client / lowes-ops-client / homedepot-ops-workbench / wayfair-ops-client（2026-10-08 立项，「学习+运营」一体） | ✅ 已有（1.0.0 发布；底座 0.2.1 合并完成待升版） |
+| 2 | **PI mono 底座**（pi-kernel 内嵌） | pi-kernel 内核 + 插件（内嵌于 insightmarketplac-client / tg-coach / wenmai-learn-wayfair 客户端） | **pi-kernel 0.9.0**（Target/CRM/Retail 插件，P6 运维） | [Hdhaidong/pi-kernel](https://github.com/Hdhaidong/pi-kernel) | ✅ 已有（0.9.0 发布） |
+| 3 | **Qoder work agent 底座**（Qoder Cloud Agents） | 多租户 Web 工作台 + 云端 agent 会话 | **Qoder Cloud Agents**（Node 22 + node:sqlite + Cloudflare Workers 兼容架构，照 tqw 母版 137 项回归） | **本仓**（adventure-retail 工作台） | 🆕 本仓新建（P2 设计） |
+
+## 域名坐标（adventureretail.com 子域登记 · 2026-10-09）
+
+**标准仓单独域名：`agent.adventureretail.com`**（Adventure Retail Agent 产品线门户域，本标准仓归口）。
+
+| 子域 | 用途 | 归属 |
+|------|------|------|
+| `agent.adventureretail.com` | **Agent 产品线门户域（本标准仓单独域名）** | adventure-retail-agent 标准仓 |
+| `api.adventureretail.com` | 平台后端 API | adventure-platform |
+| `app.adventureretail.com` / `portal.adventureretail.com` | 平台应用 / 门户 | adventure-platform |
+| `data.adventureretail.com` | store-data 数据平台（桌面预设分域） | DSH 底座（ops 线） |
+| `download.adventureretail.com` | 客户端安装包下载分发 | DSH 底座 |
+| `gitlab.adventureretail.com` | 自托管代码托管（私有源码） | 基础设施 |
+| `harness-test.adventureretail.com` | DSH 底座测试环境 | DSH 底座 |
+| `{slug}.adventureretail.com`（泛域名） | Qoder 底座多租户工作台子域 | Qoder 底座（M1 规划） |
 
 ## Qoder 底座 · adventure-retail 工作台（本仓主开发内容）
 
