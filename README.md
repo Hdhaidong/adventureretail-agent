@@ -40,6 +40,8 @@ Adventure Retail Agent —— **Adventure Retail 品牌统一归口的跨境运�
 ## 目录结构（随 M1 开发填充）
 
 ```
+BUILDS.md           # 建设号登记簿（源头→底座→分支全链路里程碑，B### 递增）
+BRANCHES.md         # 分支体系文档（三底座产品线分支拓扑全景与归口规则）
 docs/               # 设计与部署文档
 server/             # 多租户平台服务（规划，照 tqw）
 worker/             # 业务与 Agent 会话层（规划）
