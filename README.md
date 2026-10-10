@@ -10,7 +10,7 @@ Adventure Retail Agent —— **Adventure Retail 品牌统一归口的跨境运�
 
 | # | 底座 | 形态 | 技术栈 | 载体 | 状态 |
 |---|------|------|--------|------|------|
-| 1 | **DSH 底座**（adventure-retail 版 DeepSeek Harness） | Electron 桌面客户端（能力以 flavor 插件随安装包下发） | **DSH 0.2.1**（官方 deepseek-harness 0.2.1-alpha.1 基座 flow 合入私有线，分支 `adventure-retail-0.2.1`，2026-10-09 合并提交 8d0d5178e3；Electron 44 + Node 22 + pnpm 11） | 基座宿主仓 [Hdhaidong/insightmarketplac-client](https://github.com/Hdhaidong/insightmarketplac-client)（main = adventure-retail 客户端 1.0.0；基座本地 `D:/dsh-build/deepseek-harness-new`，upstream deepseek-ai/deepseek-harness）；派生 flavor：target-ops-client / lowes-ops-client / homedepot-ops-workbench / wayfair-ops-client（2026-10-08 立项，「学习+运营」一体）/ adventure-headhunt（2026-10-10 立项，跨境猎头 flavor · 首个业务域 flavor） | ✅ 已有（1.0.0 发布；底座 0.2.1 合并完成待升版） |
+| 1 | **DSH 底座**（adventure-retail 版 DeepSeek Harness） | Electron 桌面客户端（能力以 flavor 插件随安装包下发） | **DSH 0.2.1**（官方 deepseek-harness 0.2.1-alpha.1 基座 flow 合入私有线，分支 `adventure-retail-0.2.1`，2026-10-09 合并提交 8d0d5178e3；Electron 44 + Node 22 + pnpm 11） | 基座宿主仓 [Hdhaidong/insightmarketplac-client](https://github.com/Hdhaidong/insightmarketplac-client)（main = adventure-retail 客户端 1.0.0；基座本地 `D:/dsh-build/deepseek-harness-new`，upstream deepseek-ai/deepseek-harness）；派生 flavor：target-ops-client / lowes-ops-client / homedepot-ops-workbench / wayfair-ops-client（2026-10-08 立项，「学习+运营」一体）/ adventure-headhunt（2026-10-10 立项，跨境猎头 flavor · 首个业务域 flavor）/ adventure-expo（2026-10-11 立项，跨境展会 flavor · 情报+撮合，第 2 个业务域 flavor） | ✅ 已有（1.0.0 发布；底座 0.2.1 合并完成待升版） |
 | 2 | **PI mono 底座**（pi-kernel 内嵌） | pi-kernel 内核 + 插件（内嵌于 insightmarketplac-client / tg-coach / wenmai-learn-wayfair 客户端） | **pi-kernel 0.9.0**（Target/CRM/Retail 插件，P6 运维） | [Hdhaidong/pi-kernel](https://github.com/Hdhaidong/pi-kernel) | ✅ 已有（0.9.0 发布） |
 | 3 | **Qoder work agent 底座**（Qoder Cloud Agents） | 多租户 Web 工作台 + 云端 agent 会话 | **Qoder Cloud Agents**（Node 22 + node:sqlite + Cloudflare Workers 兼容架构，照 tqw 母版 137 项回归） | **本仓**（adventure-retail 工作台） | 🆕 本仓新建（P2 设计） |
 
@@ -26,6 +26,7 @@ Adventure Retail Agent —— **Adventure Retail 品牌统一归口的跨境运�
 | `data.adventureretail.com` | store-data 数据平台（桌面预设分域） | DSH 底座（ops 线） |
 | `download.adventureretail.com` | 客户端安装包下载分发 | DSH 底座 |
 | `talent.adventureretail.com` | 跨境猎头 flavor 门户域（adventure-headhunt 官网/人才门户） | DSH 底座（猎头 flavor，2026-10-10 登记） |
+| `expo.adventureretail.com` | 跨境展会 flavor 门户域（adventure-expo 官网/展会门户） | DSH 底座（展会 flavor，2026-10-11 登记） |
 | `gitlab.adventureretail.com` | 自托管代码托管（私有源码） | 基础设施 |
 | `harness-test.adventureretail.com` | DSH 底座测试环境 | DSH 底座 |
 | `{slug}.adventureretail.com`（泛域名） | Qoder 底座多租户工作台子域 | Qoder 底座（M1 规划） |
