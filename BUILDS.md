@@ -21,16 +21,20 @@
 | B006 | 2026-10-08 | 底座 | ops 家族下线收口 + audience 部署可见性机制（ops 不对外） | 基座仓 master（ops 线） | d8df8ab | ✅ | 188 文件净删 10988 行；external/internal 双面回归 |
 | B007 | 2026-10-09 | 发布 | DSH 0.1.6 线 r12 成品基线锁定（域名客户端版本控制基点） | 基座仓 adventure-retail 分支 | tag `ar-client-0.1.6-alpha.4` | ✅ | run12 六坑全修；PTY 冒烟失败已定位为系统级 ConPTY 兼容问题 |
 | B008 | 2026-10-09 | 底座 | DSH 底座 0.2.1 移植线（官方 dsh-v0.2.1-alpha.1 基点；手工三方合并 26 核心文件 + 全树品牌化 4205 文件双清零） | 官方 deepseek-ai/deepseek-harness → 基座仓 `ar-0.2.1` 分支 | 1313b3c399 → df7fef8dfb → 976e843ada | 🟡 待推 | 移植漏项三包补齐 + 品牌清扫回滚修复 |
-| B009 | 2026-10-09 | 底座 | 官方 0.2.1 flow 接续合并（graft 接续 + 标准三方合并 2495 处冲突解算；官方后续更新可常规 merge 流入） | 官方 0.2.1-alpha.1 → 基座仓 `adventure-retail-0.2.1` 分支 | 8d0d5178e3（合并）+ c990a087e3（三包恢复） | 🟡 8d0d5178e3 ✅ / c990a087e3 待推 | 合并带入官方 15 workflow 文件；双亲 8713e6948d + 5badb15009 |
+| B009 | 2026-10-09 | 底座 | 官方 0.2.1 flow 接续合并（graft 接续 + 标准三方合并 2495 处冲突解算；官方后续更新可常规 merge 流入） | 官方 0.2.1-alpha.1 → 基座仓 `adventure-retail-0.2.1` 分支 | 8d0d5178e3（合并）+ c990a087e3（三包恢复） | ✅（c990a087e3 已随 B016 tag 落库远端） | 合并带入官方 15 workflow 文件；双亲 8713e6948d + 5badb15009 |
 | B010 | 2026-10-09 | 标准仓 | 标准仓单独域名登记 + 三底座技术栈定版 | — → 标准仓 main | e3f325d | ✅ | `agent.adventureretail.com` + 8 子域归属表 + 技术栈列 |
 | B011 | 2026-10-10 | 分支 | 猎头 flavor 坐标（adventure-headhunt，DSH 第 5 flavor · 首个业务域 flavor：跨境人才撮合） | — → 标准仓 main | 394db9d | ✅ | `talent.adventureretail.com` 域名表登记；PM 档案 portfolio-pm/adventure-headhunt |
 | B012 | 2026-10-10 | 产品 | CRM 客户端仓建设（adventure-retail-crm-client 立项：基座 adventure-retail-0.2.1@c990a087e3 全量合入 + crm/ 数据层 MODEL-FREEZE v1） | 基座仓 B009 → Hdhaidong/adventure-retail-crm-client 本地 | 62072501（本地 main） | 🔴 推送中 | schema.sql + 验证脚本 16/16 全绿；SDLC 档案 portfolio-pm/adventure-retail-crm |
 | B013 | 2026-10-11 | 分支 | 展会 flavor 坐标（adventure-expo，DSH 第 6 flavor · 第 2 个业务域 flavor：展会情报+撮合，五大海外市场+国内展） | — → 标准仓 main | b138545 | ✅ | `expo.adventureretail.com` 域名表登记；PM 档案 portfolio-pm/adventure-expo |
 | B014 | 2026-10-11 | 发布 | 全仓推送批（本地 → 远端全量同步）：wayfair-ops-client main f4011035 分块落库 ✅；pm-work:pi-ops-client PM 分支 ✅；adventure-retail-crm-client 远程仓创建 + 265MB 历史分块推送流水线 🔴；基座仓 ar-0.2.1 / adventure-retail-0.2.1 两分支推送 🟡（LEFTHOOK=0 等效验证门） | 各本地仓 → GitHub 私有仓 | — | 🔴 | 分块推送协议：合成块 ≤9MB + 检查点贪心切分，规避代理 60 秒连接上限 |
 | B015 | 2026-10-11 | 标准仓 | 建设号登记簿 + 分支体系文档落地（BUILDS.md + BRANCHES.md） | — → 标准仓 main | 本提交 | ✅ | 本簿 + BRANCHES.md 分支拓扑全景 |
+| B016 | 2026-10-15 | 发布 | dsh 纯底座 0.2.1 升级点基线固化补标（tag `v2-20261009` @ c990a087e3，对齐 target-coach-client v2 日期版本号模式；B008/B009 移植线收口） | 基座仓 `adventure-retail-0.2.1` 分支 → 远端 | tag `v2-20261009`（annotated） | ✅ | 底座版本基线双线齐全：target-coach-client v2-20260930 + dsh 纯底座 v2-20261009 |
+| B017 | 2026-10-15 | 产品 | adventure-retail-data 归档仓建设（list 管理数据服务：agents/catalog/compute/ingest/platforms/preorders/rules + schema + wrangler） | D:\dsh-build\adventure-retail-data → Hdhaidong/adventure-retail-data | 899ab24 | ✅ | 18 文件 3328 行落库远端；.gitignore 排除 node_modules/.wrangler/.dev.vars |
+| B018 | 2026-10-15 | 产品 | adventure-retail-platform 归档仓建设（平台侧服务：activation/admin/community/mcp/platforms/store-verify + migrations + wrangler 双配置） | D:\dsh-build\adventure-retail-platform → Hdhaidong/adventure-retail-platform | 06f35f3 | ✅ | 17 文件 2804 行落库远端；与 adventure-platform 主仓 workers/ 无重叠（独立性确认） |
+| B019 | 2026-10-15 | 底座 | homedepot flavor 首版入基座仓 master 主线（Home Depot 运营助手：flavor.json + preset.json + 2 插件 + 7 技能包 + win 构建脚本；rebase 到 r12 线 9af3948a0f 之上，冲突 6 处全按远端 Flavor 泛化架构解决，净形态纯 flavor 目录 14 文件） | homedepot 工作区 7a67c2e → rebase → Hdhaidong/insightmarketplac-client master | 9f4c69b4 | ✅ | 远端 master = 9af3948a0f + 9f4c69b4 同位验证；旧形态分支 homedepot-ops-client 保留参照 |
 
 ## 建设号 · 命名与归口备忘
 
 - **层级口径**：标准仓（本仓坐标/登记类）· 战略（定稿类）· 底座（基座仓技术线）· 分支（flavor/分支坐标）· 产品（客户端仓建设）· 发布（出包/推送/上线）。
 - **基座仓分支角色**（详见 BRANCHES.md）：`master` = ops 线（agent-presets 归口）/ `adventure-retail` = 0.1.6 域名客户端线 / `ar-0.2.1` = 官方移植线 / `adventure-retail-0.2.1` = flow 合并线（R1-1 标准件基线）。
-- **下一批建设号预排**：B016+ 预留给 R1-1 标准件出包（run13 构建验证 + 五项冒烟 + tag）、R1-W Wayfair 资讯版出包、adventure-headhunt / adventure-expo M1 派生建仓。
+- **下一批建设号预排**：B020+ 预留给 R1-1 标准件出包（run13 构建验证 + 五项冒烟 + tag）、R1-W Wayfair 资讯版出包、adventure-headhunt / adventure-expo M1 派生建仓、homedepot flavor 品牌收口（构建脚本 insightmarketplac → adventure-retail 品牌口径）。
