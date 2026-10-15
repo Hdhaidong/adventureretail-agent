@@ -1,4 +1,4 @@
-# 品牌客户端 · 三路线底座进度任务册 v1（2026-10-15）
+# 品牌客户端 · 三路线底座进度任务册 v2（2026-10-15）
 
 > 口径来源：adventure-retail-agent 标准仓 README/BRANCHES（main @ 60ed8f4）+ portfolio-pm main 看板（@ 827dee7）+ 用户 2026-10-15 技术底座定稿。
 > 本册用途：三路线 × 底座 × 任务 × 状态 × 发布优先级一页总览，随里程碑滚动修订（v2、v3…带日期，不覆盖旧版）。
@@ -9,6 +9,7 @@
 - **三底座**：① DSH 底座（DeepSeek Harness 官方最新客户端开源源码品牌化，0.2.1-alpha.1 基座，标准仓已归档）② PI mono 底座（pi 1.0 = pi code + PI WebUI 归并，pi-kernel 内核）③ Qoder Cloud Agents 底座（云端多租户 Web 工作台）。
 - **发布优先级**：每个版本优先发布 **DSH 版本**，其次 **wenmai-research**（研究层）→ **PI code** → **PI WebUI**。
 - **品牌**：全线统一 Adventure Retail（adventureretail.com）；2026-10-15 完成 insightmarketplac-client → adventure-retail-client 品牌收口（仓名/描述/README/标准仓引用/portfolio-pm 分支五处同步，治理档案旧名引用随后续 registry 勘误版统一收口）。
+- **竞品调研基线（2026-10-15 用户定）**：每个产品化项目完成 50 个竞品调研数据（竞品清单 → 逐家调研记录 → 汇总数据表），归档各 PM 分支 TASKS（U-1），作为能力对齐与 P2 设计输入。
 - **红线**：源码私有；数据源对客户端隐藏；客户端使用自己的模型凭证；写操作人工审批（fail-closed）；不做 BI。
 
 ## 1. DSH 底座线（第一发布优先级）
@@ -17,12 +18,12 @@
 
 | # | 任务 | 载体 / 分支 | 状态 | 下一步 |
 |---|------|------------|------|--------|
-| D1 | R1-1 0.2.1 底座收口 | adventure-retail-client `adventure-retail-0.2.1` / `ar-0.2.1` | 🟡 移植线六提交 + lockfile 基线 945b2a0340 + 三门验证全绿 + 双分支推送完成（2026-10-12） | run13 标准件出包 → 五项冒烟 → tag |
+| D1 | R1-1 0.2.1 底座收口 | adventure-retail-client `adventure-retail-0.2.1` / `ar-0.2.1` | 🟡 移植线六提交 + lockfile 基线 945b2a0340 + 三门验证全绿 + 双分支推送完成（2026-10-12） | run13 标准件出包 → 五项冒烟 → 正式 tag（v2-20261009 已存在指向 c990a087e3） |
 | D2 | R1-W Wayfair 资讯版 | wayfair-ops-client | 🟡 第一发布优先级（settings 接缝移植前置） | 待 D1 出包后启动 |
 | D3 | flavor 派生 · target-ops-client（母版） | adventure-retail-client `target-ops-client` 分支 | ✅ 母版范本 | —（各 flavor 照此派生） |
 | D4 | flavor 派生 · wayfair-ops-client（学习+运营一体） | Hdhaidong/wayfair-ops-client | 🟡 P2 设计；M1 学习内容落库 ✅（18 条目/FAQ 10/题库 42，337 项校验全通过） | M2 DSH 派生与品牌适配（T11–T14，照母版）→ M3 运营能力对齐 |
 | D5 | flavor 派生 · lowes-ops-client | Hdhaidong/lowes-ops-client | 🟡 P2 设计（T1 PI mono 架构作废，T1b DSH 重写定稿） | T1b 01-DESIGN v2 重写 → T3 审批门控设计 |
-| D6 | flavor 派生 · homedepot-ops-workbench | Hdhaidong/homedepot-ops-workbench | 🟡 P2 设计 | 01-DESIGN 草案评审 → P3 M1 客户端派生批 |
+| D6 | flavor 派生 · homedepot-ops-workbench | Hdhaidong/homedepot-ops-workbench | 🟡 P2 设计（flavor 首版已落库基座宿主 master @ 9f4c69b43e，2026-10-15） | 01-DESIGN 草案评审 → P3 M1 客户端派生批 |
 | D7 | flavor 派生 · adventure-headhunt（猎头 · 业务域 1） | 待建（M1 派生） | 📋 P0 需求；门户域 talent.adventureretail.com 已登记 | M1 DSH 派生（**ISS-1 安装包名/App ID 待用户拍板**）→ M2 猎头能力对齐 |
 | D8 | flavor 派生 · adventure-expo（展会 · 业务域 2） | 待建（M1 派生） | 📋 P0 需求；门户域 expo.adventureretail.com 已登记 | M1 DSH 派生（**ISS-1 安装包名/App ID 待用户拍板**） |
 | D9 | adventure-retail-crm-client（品牌客户管理 CRM） | Hdhaidong/adventure-retail-crm-client | 🔴 远端仓已建，265MB 历史分块推送中 | 推送收口 → main 落库登记 |
@@ -39,6 +40,7 @@
 | P3 | adventure-retail-client PI 线 M2/M3 | adventure-retail-client `main` | 🟢 1.0.0 已发布（P6 运维） | M2 文案修正（技能清单=11）+ Web 文件夹功能 → M3 测试挂载 npm test |
 | P4 | adventure-affiliate（种草×联盟×红人经纪） | 待建（M0 T-1） | 🟡 P1 规格（三向匹配 + 5 渠道，YooFinds 第 5 渠道） | M0 T-1 源码仓创建 + pi-mono v1.1.0 脚手架（ISS-1..4 待拍板） |
 | P5 | target-coach-client（学习教练范本） | Hdhaidong/target-coach-client | 🟢 1.0.0 已发布 | 测试挂载 npm test |
+| P6 | PI 底座升级 follow PI 1.0（pi-kernel 0.9.0 → PI 1.0 迁移评估与升级） | Hdhaidong/pi-kernel | 📋 规划 | 评估 PI 1.0 差异 → 升级窗口排期（不阻塞在营 P6 运维） |
 
 ## 3. Qoder Cloud Agents 底座线（云端版）
 
