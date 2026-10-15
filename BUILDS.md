@@ -33,9 +33,10 @@
 | B018 | 2026-10-15 | 产品 | adventure-retail-platform 归档仓建设（平台侧服务：activation/admin/community/mcp/platforms/store-verify + migrations + wrangler 双配置） | D:\dsh-build\adventure-retail-platform → Hdhaidong/adventure-retail-platform | 06f35f3 | ✅ | 17 文件 2804 行落库远端；与 adventure-platform 主仓 workers/ 无重叠（独立性确认） |
 | B019 | 2026-10-15 | 底座 | homedepot flavor 首版入基座仓 master 主线（Home Depot 运营助手：flavor.json + preset.json + 2 插件 + 7 技能包 + win 构建脚本；rebase 到 r12 线 9af3948a0f 之上，冲突 6 处全按远端 Flavor 泛化架构解决，净形态纯 flavor 目录 14 文件） | homedepot 工作区 7a67c2e → rebase → Hdhaidong/insightmarketplac-client master | 9f4c69b4 | ✅ | 远端 master = 9af3948a0f + 9f4c69b4 同位验证；旧形态分支 homedepot-ops-client 保留参照 |
 | B020 | 2026-10-15 | 底座 | homedepot flavor 品牌收口（对外品牌 insightmarketplac/稳卖 → Adventure Retail：构建脚本品牌三件套 PRODUCT_NAME=Adventure Retail Home Depot Scout / ARTIFACT_NAME=adventure-retail-HomeDepotScout-Setup / APP_ID=com.adventure-retail.homedepot-scout + 插件协议文案 + 默认智能体名 + AGENTS 身份口径；api.insightmarketplac.com 后端域名与 mcp__insightmarketplac__* 工具名按规范保留；远端仓库同步改名 adventure-retail-client） | 基座仓 master | d3d0cb8f | ✅ | 对外品牌口径零 insightmarketplac/稳卖残留（保留项仅 API 域名 ×4 + MCP 工具名 ×1）；本地 remote URL 已更新至新仓址并同位验证 |
+| B021 | 2026-10-16 | 分支 | adventure-answers 立项（多平台运营答疑 Agent：前 20 电商平台每平台一个写文案+客服帮助答疑 agent，公用一套框架；首批 7 平台 Mirakl / Lowe's / Wayfair / Walmart / 美客多 / Bol / ManoMano；对接企业微信管理群运营答疑；技术底座 = PI 1.0，关联 adventure-retail-crm 客户资产；**品牌底座后第一个产品化项目**） | — → 标准仓 main | 本提交 | ✅ | ROADMAP P7 行 + 域名表 `answers.adventureretail.com` 登记 |
 
 ## 建设号 · 命名与归口备忘
 
 - **层级口径**：标准仓（本仓坐标/登记类）· 战略（定稿类）· 底座（基座仓技术线）· 分支（flavor/分支坐标）· 产品（客户端仓建设）· 发布（出包/推送/上线）。
 - **基座仓分支角色**（详见 BRANCHES.md）：`master` = ops 线（agent-presets 归口）/ `adventure-retail` = 0.1.6 域名客户端线 / `ar-0.2.1` = 官方移植线 / `adventure-retail-0.2.1` = flow 合并线（R1-1 标准件基线）。
-- **下一批建设号预排**：B021+ 预留给 R1-1 标准件出包（run13 构建验证 + 五项冒烟 + tag）、R1-W Wayfair 资讯版出包、adventure-headhunt / adventure-expo M1 派生建仓。
+- **下一批建设号预排**：B022+ 预留给 R1-1 标准件出包（run13 构建验证 + 五项冒烟 + tag）、R1-W Wayfair 资讯版出包、adventure-headhunt / adventure-expo M1 派生建仓、adventure-answers M0 公用框架设计。

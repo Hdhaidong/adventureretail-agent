@@ -41,6 +41,7 @@
 | P4 | adventure-affiliate（种草×联盟×红人经纪） | 待建（M0 T-1） | 🟡 P1 规格（三向匹配 + 5 渠道，YooFinds 第 5 渠道） | M0 T-1 源码仓创建 + pi-mono v1.1.0 脚手架（ISS-1..4 待拍板） |
 | P5 | target-coach-client（学习教练范本） | Hdhaidong/target-coach-client | 🟢 1.0.0 已发布 | 测试挂载 npm test |
 | P6 | PI 底座升级 follow PI 1.0（pi-kernel 0.9.0 → PI 1.0 迁移评估与升级） | Hdhaidong/pi-kernel | 📋 规划 | 评估 PI 1.0 差异 → 升级窗口排期（不阻塞在营 P6 运维） |
+| P7 | adventure-answers（多平台运营答疑 Agent · 企微群运营答疑，**品牌底座后第一个产品化项目**） | 待建（**PI 1.0 底座** · 关联 adventure-retail-crm 客户资产） | 📋 P0 立项（2026-10-16） | M0 公用框架 + 平台预设体系设计 → M1 首批 7 平台答疑 agent（Mirakl / Lowe's / Wayfair / Walmart / 美客多 / Bol / ManoMano）→ M2 企业微信群对接 → 扩展至前 20 平台 |
 
 ## 3. Qoder Cloud Agents 底座线（云端版）
 

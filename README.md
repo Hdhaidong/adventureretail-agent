@@ -27,6 +27,7 @@ Adventure Retail Agent —— **Adventure Retail 品牌统一归口的跨境运�
 | `download.adventureretail.com` | 客户端安装包下载分发 | DSH 底座 |
 | `talent.adventureretail.com` | 跨境猎头 flavor 门户域（adventure-headhunt 官网/人才门户） | DSH 底座（猎头 flavor，2026-10-10 登记） |
 | `expo.adventureretail.com` | 跨境展会 flavor 门户域（adventure-expo 官网/展会门户） | DSH 底座（展会 flavor，2026-10-11 登记） |
+| `answers.adventureretail.com` | 多平台运营答疑 Agent 门户域（adventure-answers：前 20 电商平台答疑 + 企业微信群对接） | PI 1.0 底座（2026-10-16 登记） |
 | `gitlab.adventureretail.com` | 自托管代码托管（私有源码） | 基础设施 |
 | `harness-test.adventureretail.com` | DSH 底座测试环境 | DSH 底座 |
 | `{slug}.adventureretail.com`（泛域名） | Qoder 底座多租户工作台子域 | Qoder 底座（M1 规划） |
