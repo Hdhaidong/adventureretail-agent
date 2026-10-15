@@ -19,7 +19,7 @@
 
 ## 二、DSH 底座（基座仓 · 本地 D:/dsh-build/deepseek-harness-new）
 
-双远端：`origin` = deepseek-ai/deepseek-harness（官方 upstream，只读）；`insight-client` = Hdhaidong/insightmarketplac-client（私有镜像，remote.pushDefault 指向）。
+双远端：`origin` = deepseek-ai/deepseek-harness（官方 upstream，只读）；`insight-client` = Hdhaidong/adventure-retail-client（私有镜像，remote.pushDefault 指向）。
 
 | 分支 | 角色 | tip | 远端状态 |
 |------|------|-----|----------|
@@ -28,13 +28,13 @@
 | `ar-0.2.1` | 官方 0.2.1-alpha.1 移植线（整树移植 + 品牌化） | 976e843ada | 🟡 待推 |
 | `adventure-retail-0.2.1` | flow 合并线（graft 接续三方合并，R1-1 标准件基线） | c990a087e3 | 🟡 远端 8d0d5178e3，修复提交待推 |
 
-私有镜像 insightmarketplac-client（Hdhaidong/insightmarketplac-client）分支映射：`main` = PI 教育客户端 1.0.0（兼研究层 HD 调研梯次）/ `adventure-retail` = AR 域名客户端线 / `target-ops-client` = flavor 派生母版范本 / `adventure-retail-0.2.1` / `ar-0.2.1-backup`。
+私有镜像 adventure-retail-client（Hdhaidong/adventure-retail-client）分支映射：`main` = PI 教育客户端 1.0.0（兼研究层 HD 调研梯次）/ `adventure-retail` = AR 域名客户端线 / `target-ops-client` = flavor 派生母版范本 / `adventure-retail-0.2.1` / `ar-0.2.1-backup`。
 
 ## 三、DSH flavor 家族（客户端派生 · 母版 target-ops-client）
 
 | flavor | 源码仓 | 立项 | 状态 |
 |--------|--------|------|------|
-| target-ops-client（母版） | insightmarketplac-client `target-ops-client` 分支 | 2026-10-07 前 | ✅ 母版范本 |
+| target-ops-client（母版） | adventure-retail-client `target-ops-client` 分支 | 2026-10-07 前 | ✅ 母版范本 |
 | lowes-ops-client | Hdhaidong/lowes-ops-client | 2026-10-07 | ✅ P2 设计，远端同步 |
 | homedepot-ops-workbench | Hdhaidong/homedepot-ops-workbench | 2026-10-07 | ✅ P2 设计，远端同步 |
 | wayfair-ops-client（学习+运营一体） | Hdhaidong/wayfair-ops-client | 2026-10-08 | ✅ main f4011035 已落库（2026-10-11 分块推送） |
@@ -60,12 +60,13 @@
 
 **20 条远端分支**（2026-10-11 ls-remote 核实，全部与本地对账同步）：
 
-main（矩阵 #1–#17 + 组合级 ISSUES）· adventure-platform · adventure-retail-agent（本产品线聚合档案）· adventure-retail-crm · adventure-headhunt · adventure-expo · adventure-affiliate · coach-family · dsh-target-ops · ezinq-study · homedepot-ops-workbench · insightmarketplac-client · lowes-ops-client · pi-kernel · pi-ops-client · target-coach-client · target-qoder-workbench · wayfair-ops-client · wenmai-agent · wenmai-learn-wayfair
+main（矩阵 #1–#17 + 组合级 ISSUES）· adventure-platform · adventure-retail-agent（本产品线聚合档案）· adventure-retail-crm · adventure-headhunt · adventure-expo · adventure-affiliate · coach-family · dsh-target-ops · ezinq-study · homedepot-ops-workbench · adventure-retail-client · lowes-ops-client · pi-kernel · pi-ops-client · target-coach-client · target-qoder-workbench · wayfair-ops-client · wenmai-agent · wenmai-learn-wayfair
 
-**研究层分支**（隶属本产品线，affiliation=adventure-retail-agent）：wenmai-agent / wenmai-learn-wayfair / insightmarketplac-client / ezinq-study / adventure-affiliate。
+**研究层分支**（隶属本产品线，affiliation=adventure-retail-agent）：wenmai-agent / wenmai-learn-wayfair / adventure-retail-client / ezinq-study / adventure-affiliate。
 
 ## 分支维护纪律
 
 - 本地有提交必推远端（2026-10-11 全仓推送批 B014 后为常态化纪律）；推送经代理 7897 通道，大仓走分块/检查点协议。
 - 基座仓推送前跑 `pnpm run typecheck` 门禁（lefthook pre-push）；环境受限时做等效验证后 LEFTHOOK=0 推送并在档案登记。
 - 新 flavor 立项三件套：标准仓 main 坐标行（BRANCHES §三）+ 域名表登记（README）+ portfolio-pm 建分支立档案。
+
