@@ -1,11 +1,20 @@
-node_modules/
+# Internal research material — not for publication
+_research/
+
+# Build artifacts
 dist/
-build/
-*.log
-.DS_Store
+
+# Node / npm local artifacts
+node_modules/
+.npm-cache/
+routes/pi/durable-host/*.sqlite
+routes/pi/durable-host/*.sqlite-shm
+routes/pi/durable-host/*.sqlite-wal
+runs/
+
+# PI runtime sessions
+.pi/sessions/
+
+# OS noise
 Thumbs.db
-.env
-.env.*
-*.sqlite
-*.sqlite-journal
-*.db
+Desktop.ini

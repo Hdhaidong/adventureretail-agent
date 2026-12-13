@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adventure Retail · Marketplace Ops — 产品面板 v0.2</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1c2330; --muted:#6b7484;
+    --line:#e3e7ee; --accent:#0f62fe; --ok:#0e8a4d; --warn:#b7791f; --bad:#c0392b;
+    --chip-ok:#e6f4ec; --chip-warn:#fdf3e0; --chip-bad:#fdeaea; --chip-off:#eef0f4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* top bar */
+  .top{background:#101623;color:#fff;padding:14px 0}
+  .top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand{font-weight:700;font-size:18px;letter-spacing:.5px}
+  .brand span{color:#7fb0ff}
+  .proto-badge{background:#3a2a00;color:#ffd166;border:1px solid #ffd16655;border-radius:999px;padding:2px 12px;font-size:12px;font-weight:600}
+  .top .meta{margin-left:auto;font-size:12px;color:#9aa7bd}
+  /* hero */
+  .hero{padding:40px 0 26px}
+  .hero h1{font-size:30px;line-height:1.3}
+  .hero p.sub{color:var(--muted);margin-top:10px;max-width:760px}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px}
+  .chip b{color:var(--accent)}
+  /* sections */
+  section{padding:26px 0}
+  h2{font-size:20px;margin-bottom:4px}
+  .desc{color:var(--muted);font-size:14px;margin-bottom:16px}
+  /* channel cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px}
+  .card h3{font-size:16px;display:flex;align-items:center;gap:8px}
+  .status{font-size:11px;font-weight:700;border-radius:999px;padding:2px 10px}
+  .s-ok{background:var(--chip-ok);color:var(--ok)} .s-part{background:var(--chip-warn);color:var(--warn)}
+  .s-stub{background:var(--chip-off);color:var(--muted)}
+  .card ul{list-style:none;margin-top:10px;font-size:13px}
+  .card li{padding:3px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px}
+  .card li:last-child{border-bottom:none}
+  .mk{flex:0 0 auto;font-weight:700}
+  .mk.ok{color:var(--ok)} .mk.warn{color:var(--warn)} .mk.bad{color:var(--bad)} .mk.off{color:#98a1b0}
+  .card .foot{margin-top:10px;font-size:11px;color:var(--muted)}
+  .redline{margin-top:10px;background:var(--chip-bad);border-radius:8px;padding:7px 10px;font-size:12px;color:var(--bad)}
+  /* matrix */
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
+  th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f0f3f8;font-size:12px;color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+  .gap{color:var(--bad);font-weight:600}
+  .sub{color:var(--muted)}
+  /* flow */
+  .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .step .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-bottom:8px}
+  .step h4{font-size:14px;margin-bottom:4px}
+  .step p{font-size:12px;color:var(--muted)}
+  .human{margin-top:14px;background:#fff8e8;border:1px solid #f0d9a0;border-radius:10px;padding:14px;font-size:13px}
+  .human b{color:var(--warn)}
+  /* pricing */
+  .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+  .price h4{font-size:14px;color:var(--muted)}
+  .price .amt{font-size:30px;font-weight:800;margin:6px 0}
+  .price .sku{font-size:12px;color:var(--muted)}
+  .price ul{list-style:none;margin-top:10px;font-size:12px;text-align:left}
+  .price li{padding:3px 0;border-bottom:1px dashed var(--line)}
+  .price li:last-child{border:none}
+  .anchor{margin-top:12px;font-size:12px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:10px 12px}
+  /* footer */
+  footer{background:#101623;color:#9aa7bd;font-size:12px;padding:22px 0;margin-top:30px}
+  footer b{color:#fff}
+  .wm{position:fixed;right:14px;bottom:14px;background:#101623ee;color:#ffd166;border:1px solid #ffd16655;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:700;z-index:9}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="brand">ADVENTURE RETAIL <span>· marketplace-ops</span></div>
+    <div class="proto-badge">PROTOTYPE v0.2 · 非上线页面</div>
+    <div class="meta">更新 2026-12-13 · 双核验基准 2026-10-03 / 2026-12-13</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>市场代运营，agent 做重活，人守关键门</h1>
+    <p class="sub">渠道模块 × 职能模块的可插拔服务矩阵。agent 产出准入自查、上市包、listing 物料、SOP 与数据表；账号注册、后台操作、下单投放一律人工执行。每条数据带来源与核验日期，未核实项显式标注——不做模板克隆。</p>
+    <div class="chips">
+      <div class="chip"><b>半自动边界</b>　产出 vs 执行分离</div>
+      <div class="chip"><b>数据纪律</b>　来源 + 核验日期 + UNVERIFIED</div>
+      <div class="chip"><b>可插拔</b>　加渠道只补数据，不改结构</div>
+      <div class="chip"><b>底座</b>　9 个已可运行 skill（第 9 个 Target 预研包口径）</div>
+      <div class="chip"><b>桌面版</b>　PI DUA 双引擎 L1/L2 · 双击即用</div>
+    </div>
+  </div>
+</header>
+
+<section id="channels">
+  <div class="wrap">
+    <h2>渠道模块（首发 5 个）</h2>
+    <p class="desc">状态徽章 = 数据完成度。✅ 已核验　⚠️ 部分/待核　⬜ 未回填。核验基准：ecom-ops-us 渠道地图（2026-10-03）。</p>
+    <div class="grid">
+
+      <div class="card">
+        <h3>Home Depot Marketplace <span class="status s-ok">有底</span></h3>
+        <ul>
+          <li><span class="mk ok">✅</span>3P，中国公司可入驻；2026 仍在华招商（窗口期）</li>
+          <li><span class="mk ok">✅</span>北美认证 UL/ETL + 指定仓配</li>
+          <li><span class="mk ok">✅</span>审核周期 8–12 周</li>
+          <li><span class="mk bad">❌</span>费率：各源冲突，<b>UNVERIFIED</b>（未核实前不报价）</li>
+        </ul>
+        <div class="foot">另有 1P 门户 suppliers.homedepot.com</div>
+      </div>
+
+      <div class="card">
+        <h3>Walmart Marketplace <span class="status s-ok">有底</span></h3>
+        <ul>
+          <li><span class="mk ok">✅</span>无月租无入驻费；官方中文招商入口</li>
+          <li><span class="mk ok">✅</span>佣金：工具五金 15% / 基础电动 12% / 服装 5–10–15%</li>
+          <li><span class="mk ok">✅</span>内地/香港企业执照（非个体工商户）</li>
+          <li><span class="mk warn">⚠️</span>WFS 费率与入仓规则待核</li>
+        </ul>
+        <div class="redline">官方声明无第三方代招商——入驻必须客户本人在官方入口提交</div>
+        <div class="foot">平台 agent 包 <b>walmart-ops v0.1 ✅</b>（入驻材料辅助口径，2026-12-13）</div>
+      </div>
+
+      <div class="card">
+        <h3>Wayfair <span class="status s-ok">有底</span></h3>
+        <ul>
+          <li><span class="mk ok">✅</span>Dropship 模式：无佣金无月租，报批发价</li>
+          <li><span class="mk ok">✅</span>CastleGate 平台仓配；家具建材大件定位</li>
+          <li><span class="mk warn">⚠️</span>大促日历与入仓费率待核</li>
+        </ul>
+        <div class="foot">定价口径与佣金制渠道不同（批发价制）</div>
+      </div>
+
+      <div class="card">
+        <h3>Target <span class="status s-part">部分底 · 已回填</span></h3>
+        <ul>
+          <li><span class="mk ok">✅</span>邀请制（官方口径）+ 申请入口 plus.target.com/apply（2026-12-13）</li>
+          <li><span class="mk ok">✅</span>Target+ 财报点名增长驱动（Q3 非商品销售 +19.3%）</li>
+          <li><span class="mk ok">✅</span>2026 大促 6/23–26；黑五周 11-22 起 · BFCM 11-27/30</li>
+          <li><span class="mk bad">❌</span>费率/审核周期/类目限制：无公开清单（SPA 抓取阻塞）</li>
+        </ul>
+        <div class="foot">平台 agent 包 <b>target-ops v0.3 ✅</b>（8 模块结构完备）· 预研包阶段，不接入驻单</div>
+      </div>
+
+      <div class="card">
+        <h3>Macy's <span class="status s-stub">stub</span></h3>
+        <ul>
+          <li><span class="mk off">⬜</span>全字段未回填；调研任务清单已就绪</li>
+          <li><span class="mk warn">⚠️</span>第三方服务商标价锚点 $75–250（其宣传口径未经官方核实）</li>
+        </ul>
+        <div class="foot">解封搜索通道后即可回填</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="pidua">
+  <div class="wrap">
+    <h2>PI DUA 桌面版（双引擎 · 已装配）</h2>
+    <p class="desc">内核 pi-kernel v2.0.0（不带业务）+ 业务事实源包（本仓）。code 版本即桌面版本：双击桌面图标进会话。</p>
+    <div class="flow">
+      <div class="step"><span class="n">L1</span><h4>标准引擎 · 只读</h4><p>渠道情报 / 台账问答 / 准入自查 —— 不落文件（-t read，禁 bash）</p></div>
+      <div class="step"><span class="n">L2</span><h4>高性能引擎 · 落盘</h4><p>预研包 / 上市包 / 运营包写工作区（-t read,edit,write，禁 bash，会话持久）</p></div>
+      <div class="step"><span class="n">▶</span><h4>桌面入口</h4><p>双击 AdventureRetailAgent.cmd → 菜单选引擎 / 冒烟（desktop\ar-agent.ps1）</p></div>
+      <div class="step"><span class="n">≡</span><h4>持久层升级向</h4><p>pi-durable@1.10.0（SQLite / 崩溃恢复 / 任务图）—— Experimental，内核 pin 后启用</p></div>
+    </div>
+    <div class="human"><b>冒烟状态：</b>DSH 路线 9 skill 实测 ✅ · PI 路线装配完成，<b>/skill: 冒烟待登记（alpha）</b>——模型通道（/login 或 magpie 代理）配好后一键验证。</div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>职能模块（11 项服务 · 3 阶段）</h2>
+    <p class="desc">每项服务对应明确产出物与执行角色；结构性缺口如实标注。</p>
+    <table>
+      <tr><th style="width:90px">阶段</th><th>服务</th><th>agent 产出物</th><th style="width:190px">执行角色</th></tr>
+      <tr><td rowspan="2">入驻期</td><td>渠道策略</td><td>渠道对比表、优先级建议</td><td>市场调研员 · 选品分析师</td></tr>
+      <tr><td>账户管理</td><td>入驻材料清单、主体资格自查表</td><td>运营总监</td></tr>
+      <tr><td rowspan="3">上架期</td><td>Product listing</td><td>标题/五点/属性表（按渠道模板）</td><td>Listing 工程师</td></tr>
+      <tr><td>优化与本地化</td><td>关键词表、A+ 大纲</td><td>Listing 工程师 <span class="sub">(本地化 SOON)</span></td></tr>
+      <tr><td>IT 集成</td><td>对接选型表</td><td class="gap">无角色 · 结构性缺口</td></tr>
+      <tr><td rowspan="6">运营期</td><td>店铺管理</td><td>后台操作 SOP（人工执行）</td><td>上架专员 · 运营总监</td></tr>
+      <tr><td>物流与退货</td><td>履约方案、退货政策草稿</td><td>打单专员</td></tr>
+      <tr><td>客服</td><td>话术库、售后 SOP</td><td>客服专员</td></tr>
+      <tr><td>报表分析</td><td>周报模板 + 看板字段</td><td>数据分析师 <span class="sub">(SOON，周报 SOP 暂代)</span></td></tr>
+      <tr><td>定价分析</td><td>竞品价格监控表</td><td>竞品监控哨兵</td></tr>
+      <tr><td>广告投放</td><td>广告结构建议、预算表</td><td>广告优化师</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap">
+    <h2>怎么运转</h2>
+    <p class="desc">四步产出链，全程不碰账号。</p>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><h4>读供应商档案</h4><p>主体、品类、认证、出口经验；档案缺失先停下要输入</p></div>
+      <div class="step"><span class="n">2</span><h4>渠道准入自查</h4><p>按渠道模块逐项标 ✅/⚠️/❌，产出阻塞项清单</p></div>
+      <div class="step"><span class="n">3</span><h4>产出上市包</h4><p>定位 / listing / 定价 / 履约 / 检查单，渠道字段从模块取</p></div>
+      <div class="step"><span class="n">4</span><h4>运营包 + 周报</h4><p>渠道节奏日历、SOP、周报草稿（给人工执行）</p></div>
+    </div>
+    <div class="human"><b>人工执行边界：</b>账号注册 · 后台操作 · 下单改价 · 广告投放点击 · 与平台/客户沟通。agent 不持有账号凭据、支付工具、平台 API key。</div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>定价（原型骨架，未定价）</h2>
+    <p class="desc">按 SKU 分档 × 渠道数的结构；价格栏留空，定价决策待管理层拍板。</p>
+    <div class="prices">
+      <div class="price"><h4>Starter</h4><div class="amt">¥ __</div><div class="sku">1–20 SKU · 单渠道</div>
+        <ul><li>准入自查 + 上市包</li><li>Listing 物料</li><li>周报模板</li></ul></div>
+      <div class="price"><h4>Standard</h4><div class="amt">¥ __</div><div class="sku">21–100 SKU · ≤2 渠道</div>
+        <ul><li>Starter 全部</li><li>运营 SOP + 广告建议</li><li>竞品价格监控表</li></ul></div>
+      <div class="price"><h4>Premium</h4><div class="amt">¥ __</div><div class="sku">100+ SKU · 渠道不限</div>
+        <ul><li>Standard 全部</li><li>IT 集成选型</li><li>专属角色编排</li></ul></div>
+    </div>
+    <div class="anchor">内部参考：竞品锚点 $75 / $150 / $250（1–20 / 21–100 / 100+ SKU，交付 1 周，计费周期未标注）——见 research/retailtantra-benchmark-2026-12-12.md 第五节。</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>口径声明</b>：本页为产品开发原型（PROTOTYPE v0.2），非上线页面。能力口径以 Adventure Retail 能力台账为唯一事实源（9 个已可运行 skill，第 9 个 Target 预研包口径）。渠道数据核验基准 2026-10-03 / 2026-12-13；UNVERIFIED 项不得作为承诺输出。
+    <br>事实源：C:\Users\HD\adventure-retail\skills\marketplace-ops\ · 原型规格：prototype\prototype-spec.md
+  </div>
+</footer>
+<div class="wm">PROTOTYPE</div>
+
+</body>
+</html>

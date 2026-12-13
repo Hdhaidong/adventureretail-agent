@@ -1,0 +1,73 @@
+# 竞品对标 · 纯 agent 内核赛道全扫描（AR Kernel v1.1）
+
+**日期**：2026-12-13　**对标范围**：agent 运行时/框架（纯内核，不带业务）
+**前置**：内核 v1.1 包含双引擎 + durable 持久层 + 桌面三入口 + Swarm + cron + 多租户 + Electron + 签名流程
+
+---
+
+## 一、竞品清单
+
+| 竞品 | 公司 | 定位 | GitHub Stars | 语言 |
+|---|---|---|---|---|
+| AR Kernel v1.1 | 嘉兴砥石 | PI DUA 双引擎 + durable + 桌面 | 私仓 | TS/PS |
+| LangChain/LangGraph | LangChain | agent 编排框架 | 90k+ | Python |
+| AutoGen | Microsoft | 多智能体对话框架 | 30k+ | Python |
+| CrewAI | CrewAI | 角色制多智能体 | 20k+ | Python |
+| OpenAI Agents SDK | OpenAI | OpenAI 生态 agent 框架 | 新 | Python |
+| pi（上游底座） | earendil-works | 极简 agent harness | 新 | TypeScript |
+| DeepSeek Harness | deepseek-ai | 全平台 agent | — | TS/CSS |
+| OpenWorkers | 开源 | serverless JS worker 运行时 | 241 | Rust |
+
+## 二、能力矩阵（12 维）
+
+| 能力 | AR | LangGraph | AutoGen | CrewAI | OAI SDK | pi | DSH |
+|---|---|---|---|---|---|---|---|
+| 技能/工具规范 | Agent Skills | Tools | Tools | Tools | Tools | Agent Skills | Agent Skills |
+| **双引擎读/写分离** | ✅ 独有 | ❌ | ❌ | ❌ | ❌ | ❌ | ⚠️ 沙箱策略 |
+| **持久层（SQLite）** | ✅ pi-durable | ⚠️ 需自接 | ⚠️ 内存 | ❌ | ❌ | ⚠️ 文件 | ⚠️ 文件 |
+| **崩溃恢复** | ✅ 检查点续跑 | ❌ | ❌ | ❌ | ❌ | ❌ | ⚠️ 会话 |
+| **任务图** | ✅ 实测 | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| **定时任务** | ✅ durable+Win | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| **桌面 GUI** | ✅ 三入口 | ❌ | ⚠️ Studio | ⚠️ Web | ❌ | ⚠️ TUI | ✅ |
+| **模型自由度** | ✅ 任意 | ✅ 任意 | ✅ 任意 | ✅ 任意 | ⚠️ OAI 优先 | ✅ 任意 | ⚠️ DeepSeek |
+| **多租户** | ✅ v1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **一键安装** | ✅ .ps1 | ⚠️ pip | ⚠️ pip | ⚠️ pip | ⚠️ pip | ✅ .sh | ⚠️ AppImage |
+| **权限/沙箱** | ⚠️ 白名单 | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ 原生 |
+| **许可证** | Proprietary | MIT | MIT | MIT | MIT | MIT | MIT |
+
+## 三、AR 独有能力（赛道无人做）
+
+| 独有 | 说明 |
+|---|---|
+| 双引擎读/写分离 | L1 物理禁写 + L2 物理禁 bash——业务安全硬编码在启动器层 |
+| durable 持久层 | 崩溃恢复 + 任务图 + 自续 cron——竞品要么无持久化要么依赖云 |
+| 桌面三入口 | TUI 菜单 + WinForms 面板 + GUI 聊天壳——竞品最多一个 TUI |
+| 多租户 v1 | -Tenant 会话隔离——agent 框架赛道几乎无人做 |
+| Agent Skills 双路线兼容 | 同一套 SKILL.md 在 DSH 和 PI 上都能加载（实测） |
+
+## 四、差距
+
+| 差距 | 谁有 | 补齐 |
+|---|---|---|
+| 生态/社区 | LangChain 90k stars | 时间——非代码问题 |
+| Python 生态 | LangChain/AutoGen/CrewAI | PI 是 TS——不同赛道 |
+| 文档/教程 | LangChain 最全 | 随版本迭代 |
+| 原生沙箱 | DSH | 容器化可补（中） |
+
+## 五、定位结论
+
+**AR 内核填的空位：「桌面可部署 + 模型无关 + durable 持久层 + 双引擎安全 + 多租户」的轻量 agent 内核。**
+
+- LangChain/AutoGen/CrewAI = Python 库（无桌面、无持久层内置、无多租户）
+- DSH = 全平台但绑 DeepSeek 通道
+- OpenAI SDK = 绑 OpenAI
+- pi 上游 = 极简（无双引擎/durable/桌面）
+- OpenWorkers = serverless 基建（非桌面 agent）
+
+双路线对冲：**DSH 给要治理的客户，PI 给要自由度/私有化/多模型的客户。同一套 12 个 skill 两边都能跑。**
+
+## 六、纪律声明
+
+- LangChain/AutoGen/CrewAI 的能力判断基于公开文档与 GitHub 仓库信息（2026-12-13 查证），未逐一安装实测。
+- Stars 数为约数（当日检索）。
+- OpenAI Agents SDK 较新，能力以官方文档为主。

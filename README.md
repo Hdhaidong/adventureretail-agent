@@ -1,64 +1,73 @@
-# adventure-retail-agent · Adventure Retail Agent（三底座产品线标准仓）
+﻿# Adventure Retail agent · 业务事实源 Monorepo（挂载到 pi-kernel）
 
-Adventure Retail Agent —— **Adventure Retail 品牌统一归口的跨境运营 Agent 产品线，三个技术底座**（DSH 客户端 / PI mono / Qoder Cloud Agents）。本仓 = 产品线标准仓（三底座坐标与归口）+ **Qoder 底座代码宿主**（adventure-retail 工作台，多租户 Web）。
+**分层架构（2026-12-13 定版）**：
+- **内核层 = Adventure Retail agent**（发布物 `Hdhaidong/pi-kernel` v2.0.0）：**不带业务**——
+  agent 本体（AGENTS.md 人设/双引擎/红线/技能加载机制）+ 启动器。对应说明书「通用运行时」。
+- **业务层 = 本仓**（adventure-retail monorepo）：技能事实源（target-ops、marketplace-ops…）、
+  渠道数据、供应商演练包。对应说明书「企业定制基线」，通过 `.pi/skills/` 挂载进内核。
+- **命名规则**：产品名 = Adventure Retail agent（指内核 + 所挂业务包的整体交付）；
+  仓/包名 = pi-kernel（内核）、adventure-retail（业务事实源）。
+**创建**：2026-12-12　**状态**：工作区落点（本仓为业务唯一事实源；DSH 已实测，PI 装配完成）
+**依据**：`routes.md` 第四节的收敛结构建议——skills 进仓库、不进手装目录；routes/ 只放适配差异。
+**权威架构文档**：[`ARCHITECTURE.md`](ARCHITECTURE.md)（技术架构 / 内部架构 / 版本矩阵 / 技术路线，随发布物版本走）。
 
-- **对标基准（2026-10-08 定稿）**：稳卖学堂（wenmai）为调研对象，其业务模式与能力全部以 Adventure Retail 实现——wenmai 家族项目为对标调研成果，产品化实现统一落在 Adventure Retail 品牌线。
-- **立项日期**：2026-10-07 · SDLC 阶段：P2 设计（P0/P1 门禁通过）
-- **流程档案**：portfolio-pm 仓 `adventure-retail-agent` 分支（PROJECT.yaml / 00-REQ / SOW / TASKS / PROGRESS / ISSUES，按统一 SDLC 管理）
+## 技术路线（PI DUA 版，2026-12-13 核验）
 
-## 三底座坐标（2026-10-07 盘点 · 2026-10-08 增补 wayfair flavor · 2026-10-09 技术栈定版）
+| 层 | 选型 | 核验状态 |
+|---|---|---|
+| 运行时底座 | `earendil-works/pi`（MIT，TypeScript），本机 PI 1.3.0 托管安装 | ✅ 实机（`C:\Users\HD\.pi\agent` → D 盘迁移目录） |
+| 扩展机制 | Agent Skills 规范：`SKILL.md` + frontmatter，项目级 `.pi/skills/` 递归发现；`/skill:名字` 强制加载 | ✅ 上游 skills.md 文档核读 |
+| agent 本体 | `AGENTS.md`（PI 项目级指令 = 人设 / 双引擎 / 红线 / 技能索引） | ✅ 本仓根目录 |
+| 双引擎 | L1 只读（`-t read`，thinking low，no-session）｜L2 物料落盘（`-t read,edit,write`，thinking high，会话持久化）；两引擎**禁 bash** | ✅ 启动器 `routes/pi/dua-launchers.ps1` |
+| 模型通道 | magpie 本地代理 `127.0.0.1:3425`（默认 provider；模型按引擎可覆盖 `AR_L1_MODEL`/`AR_L2_MODEL`） | ⚠️ 代理未运行时 PI 报 No API key（启动前置） |
+| 事实源同源 | `skills/`（平台无关）⇄ DSH 挂载 `.dsh\skills\` ⇄ PI 副本 `.pi/skills/`，哈希一致 | ✅ 三侧同源实测 |
+| 权限边界 | PI 无内置权限系统 → 红线双层落地：启动器工具白名单 + AGENTS.md 写边界；企业交付容器化（Gondolin/Docker/OpenShell） | ✅ 上游 README 核读 |
+| 对照路线 | **DSH**（DeepSeek Harness）：12 skill 实测可运行 ✅｜**claude-code**：未启动（上游 license null，商用前不启动） | ✅ 台账口径 |
 
-| # | 底座 | 形态 | 技术栈 | 载体 | 状态 |
-|---|------|------|--------|------|------|
-| 1 | **DSH 底座**（adventure-retail 版 DeepSeek Harness） | Electron 桌面客户端（能力以 flavor 插件随安装包下发） | **DSH 0.2.1**（官方 deepseek-harness 0.2.1-alpha.1 基座 flow 合入私有线，分支 `adventure-retail-0.2.1`，2026-10-09 合并提交 8d0d5178e3；Electron 44 + Node 22 + pnpm 11） | 基座宿主仓 [Hdhaidong/adventure-retail-client](https://github.com/Hdhaidong/adventure-retail-client)（main = adventure-retail 客户端 1.0.0；基座本地 `D:/dsh-build/deepseek-harness-new`，upstream deepseek-ai/deepseek-harness）；派生 flavor：target-ops-client / lowes-ops-client / homedepot-ops-workbench / wayfair-ops-client（2026-10-08 立项，「学习+运营」一体）/ adventure-headhunt（2026-10-10 立项，跨境猎头 flavor · 首个业务域 flavor）/ adventure-expo（2026-10-11 立项，跨境展会 flavor · 情报+撮合，第 2 个业务域 flavor） | ✅ 已有（1.0.0 发布；底座 0.2.1 合并完成待升版） |
-| 2 | **PI mono 底座**（pi-kernel 内嵌） | pi-kernel 内核 + 插件（内嵌于 adventure-retail-client / tg-coach / wenmai-learn-wayfair 客户端） | **pi-kernel 0.9.0**（Target/CRM/Retail 插件，P6 运维） | [Hdhaidong/pi-kernel](https://github.com/Hdhaidong/pi-kernel) | ✅ 已有（0.9.0 发布） |
-| 3 | **Qoder work agent 底座**（Qoder Cloud Agents） | 多租户 Web 工作台 + 云端 agent 会话 | **Qoder Cloud Agents**（Node 22 + node:sqlite + Cloudflare Workers 兼容架构，照 tqw 母版 137 项回归） | **本仓**（adventure-retail 工作台） | 🆕 本仓新建（P2 设计） |
+## 引用关系（2026-12-13 实测）
 
-## 域名坐标（adventureretail.com 子域登记 · 2026-10-09）
-
-**标准仓单独域名：`agent.adventureretail.com`**（Adventure Retail Agent 产品线门户域，本标准仓归口）。
-
-| 子域 | 用途 | 归属 |
-|------|------|------|
-| `agent.adventureretail.com` | **Agent 产品线门户域（本标准仓单独域名）** | adventure-retail-agent 标准仓 |
-| `api.adventureretail.com` | 平台后端 API | adventure-platform |
-| `app.adventureretail.com` / `portal.adventureretail.com` | 平台应用 / 门户 | adventure-platform |
-| `data.adventureretail.com` | store-data 数据平台（桌面预设分域） | DSH 底座（ops 线） |
-| `download.adventureretail.com` | 客户端安装包下载分发 | DSH 底座 |
-| `talent.adventureretail.com` | 跨境猎头 flavor 门户域（adventure-headhunt 官网/人才门户） | DSH 底座（猎头 flavor，2026-10-10 登记） |
-| `expo.adventureretail.com` | 跨境展会 flavor 门户域（adventure-expo 官网/展会门户） | DSH 底座（展会 flavor，2026-10-11 登记） |
-| `answers.adventureretail.com` | 多平台运营答疑 Agent 门户域（adventure-answers：前 20 电商平台答疑 + 企业微信群对接） | PI 1.0 底座（2026-10-16 登记） |
-| `gitlab.adventureretail.com` | 自托管代码托管（私有源码） | 基础设施 |
-| `harness-test.adventureretail.com` | DSH 底座测试环境 | DSH 底座 |
-| `{slug}.adventureretail.com`（泛域名） | Qoder 底座多租户工作台子域 | Qoder 底座（M1 规划） |
-
-## Qoder 底座 · adventure-retail 工作台（本仓主开发内容）
-
-- 多租户 Web 工作台：客户注册审核 → 独立库 + `{slug}.adventureretail.com` 子域名；三级权限（L1 只读 / L2 操作 / L3 管理）；**审批门 fail-closed**（全部写操作人工批准，审批服务不可用即拒绝）；价格红线（降幅 >20% 显式确认）
-- Agent 会话 = Qoder Cloud Agents（云端版本，用户 2026-10-07 澄清）；店铺运营能力（六实体 / KPI 门页 / 健康分 / 异常扫描 / 简报周报 / Listing / 广告 / 趋势 / 数据包）
-- 域层 = **通用跨平台**（美国 11 平台预设体系，对齐 DSH flavor preset 已落地的平台矩阵），非单一垂类
-
-## 目录结构（随 M1 开发填充）
+**原则：唯一事实源在 `skills/`；DSH 挂载与 PI 副本都是镜像，改真相后必须镜像同步。**
 
 ```
-BUILDS.md           # 建设号登记簿（源头→底座→分支全链路里程碑，B### 递增）
-BRANCHES.md         # 分支体系文档（三底座产品线分支拓扑全景与归口规则）
-ROADMAP.md          # 品牌客户端·三路线底座进度任务册（三路线×底座×任务×状态×发布优先级）
-docs/               # 设计与部署文档
-server/             # 多租户平台服务（规划，照 tqw）
-worker/             # 业务与 Agent 会话层（规划）
-templates/          # 前端 SPA（规划）
-scripts/            # 种子与冒烟脚本（规划）
+                      ┌─ 唯一口径数字：.dsh\skills\adventure-retail\capability-ledger.md
+                      │   （AGENTS.md 与本 README 都引用它，不改写）
+AGENTS.md（PI 本体）──┼─ .pi\skills\target-ops\SKILL.md      ← PI 发现位（镜像 2）
+                      └─ skills\（其余 skill 的事实源目录）
+
+skills\target-ops\SKILL.md（唯一事实源）─── 三侧同源（哈希 AF74646C…，2026-12-13）：
+  ├─ 本仓 skills\target-ops\                ← 真相（改这里）
+  ├─ .dsh\skills\target-ops\SKILL.md        ← DSH 挂载（镜像 1，write 工具同步）
+  └─ .pi\skills\target-ops\SKILL.md         ← PI 发现位（镜像 2）
+
+SKILL.md 内部引用（全部绝对路径）：
+  ├─ skills\marketplace-ops\channels\target.md     ← 渠道事实（2026-12-13 回填）
+  ├─ skills\marketplace-ops\SKILL.md + service-modules.md ← 流程与 11 职能
+  ├─ muse-product-factory\skills\ecom-ops\_shared\launch-pack-template.md ← 上市包模板
+  ├─ skills\target-ops\examples\e2e-preresearch-pack.md   ← 端到端样例
+  └─ routes\dsh\mount.md + routes\pi\target-ops.md        ← 挂载适配与验证表
+
+启动器 routes\pi\dua-launchers.ps1 ─→ C:\Users\HD\.pi\agent\bin\pi.ps1（PI 1.3.0）
+                                    ─→ 仓库根（AGENTS.md + .pi\skills 项目发现，-a 信任）
+发布脚本 publish-to-github.ps1 ─→ 本仓 git（.gitignore 挡 _research/ 内部材料）
 ```
 
-## 边界与约束（用户既定）
+**同步纪律**：改 `skills\` 下任何文件 → 用 DSH write 工具镜像到 `.dsh\skills\`（shell 复制被沙箱拒，
+见 routes\dsh\mount.md）+ 复制到 `.pi\skills\`（在仓库内，直接写）→ 跑 `routes\dsh\sync.ps1` 验哈希。
 
-- 源码必须**私有**；数据源对客户端隐藏；客户端使用自己的模型凭证。
-- 品牌：Adventure Retail（客户端品牌统一，用户品牌规范）；平台域名 adventureretail.com。
-- 写操作必须人工审批（fail-closed），长期约束；价格降幅 >20% 须显式确认（价格红线）。
-- **明确不做 BI 功能**；Qoder Cloud Agents 仅用于 Qoder 底座（云端版），DSH / PI mono 底座不用云端版。
+## 目录
 
-## 联系
+```
+adventure-retail/
+├─ README.md            ← 本文件
+├─ docs/                ← 方案书、决策记录
+├─ research/            ← 案头调研（对标、渠道）
+├─ skills/              ← 能力唯一事实源（平台无关，业务逻辑只放这里）
+└─ routes/              ← 各技术路线适配层（挂载说明、工具名映射；不放业务逻辑）
+```
 
-haidong.zhou@outlook.com
+## 规则（继承自 adventure-retail 主索引）
 
+1. 业务逻辑只写 `skills/`；`routes/` 只放适配差异。
+2. 对外口径数字仍以 `C:\Users\HD\.dsh\skills\adventure-retail\capability-ledger.md` 为唯一事实源。
+3. 每条数据带来源与核验日期；查不到就写「无清单可核对」，不用宣传口径补全。
+4. 私仓建立后，本目录整体迁入，`VERSION` 与发布物对齐。

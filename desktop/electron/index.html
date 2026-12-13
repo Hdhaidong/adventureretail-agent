@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0a0b10;color:#f2f3f7;padding:16px}
+.hdr{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.hdr h1{font-size:18px}.hdr .v{color:#7fb0ff;font-size:12px}
+.badge{background:#1a2a3a;border:1px solid #2a4a6a;border-radius:12px;padding:3px 12px;font-size:11px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.card{background:#12141e;border:1px solid #2a2e3e;border-radius:10px;padding:14px}
+.card h3{font-size:13px;color:#7fb0ff;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;padding:4px 0;font-size:12px;border-bottom:1px solid #1a1e2e}
+.row .k{color:#8a92a6}.row .v{color:#e0e4ee;text-align:right;max-width:60%}
+.ok{color:#52c41a}.err{color:#ff4d4f}.warn{color:#faad14}
+.btns{display:flex;gap:8px;margin:12px 0}
+.btn{flex:1;padding:10px;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600}
+.btn-l1{background:#1565c0;color:#fff}.btn-run{background:#e65100;color:#fff}
+.chat{background:#12141e;border:1px solid #2a2e3e;border-radius:10px;padding:12px}
+#out{min-height:120px;max-height:300px;overflow-y:auto;font-size:12px;font-family:Consolas,monospace;white-space:pre-wrap;color:#b0b8c8;margin-bottom:8px}
+#inp{width:100%;padding:8px;border:1px solid #2a2e3e;border-radius:6px;background:#0a0b10;color:#e0e4ee;font-size:12px;resize:vertical;min-height:40px}
+</style></head><body>
+<div class="hdr"><h1>Adventure Retail Agent</h1><span class="v">Kernel v1.0</span><span class="badge">PI DUA</span></div>
+<div class="grid">
+  <div class="card"><h3>Runtime Status</h3><div id="status">loading...</div></div>
+  <div class="card"><h3>Mounted Skills</h3><div id="skills">loading...</div></div>
+</div>
+<div class="btns">
+  <button class="btn btn-l1" onclick="run()">▶ Run (L1 Read-Only)</button>
+  <button class="btn btn-run" onclick="run()">▶ Run Task</button>
+</div>
+<div class="chat">
+  <div id="out">Kernel ready. Type a task and press Enter. Skill packs are loaded from .pi/skills/.</div>
+  <textarea id="inp" placeholder="Type task..." rows="2"></textarea>
+</div>
+<script>
+async function load(){const s=await window.ar.getStatus();
+document.getElementById('status').innerHTML=
+  `<div class="row"><span class="k">Runtime</span><span class="v">${s.runtime}</span></div>`+
+  `<div class="row"><span class="k">PI version</span><span class="v">${s.piVersion}</span></div>`+
+  `<div class="row"><span class="k">Model channel</span><span class="v ${s.modelOk?'ok':'err'}">${s.modelChannel}</span></div>`+
+  `<div class="row"><span class="k">Engine</span><span class="v" style="font-size:10px">${s.engine}</span></div>`;
+document.getElementById('skills').innerHTML=
+  `<div class="row"><span class="k">Mounted count</span><span class="v ok">${s.skillCount}</span></div>`+
+  `<div class="row"><span class="v" style="text-align:left;font-size:11px">${s.mountedSkills}</span></div>`;}
+async function run(){const t=document.getElementById('inp').value.trim();if(!t)return;
+document.getElementById('out').textContent='Running...';const r=await window.ar.runEngine(t);document.getElementById('out').textContent=r;}
+document.getElementById('inp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();run()}});
+load();
+</script></body></html>
