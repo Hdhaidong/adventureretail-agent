@@ -40,18 +40,18 @@ foreach ($c in $cols) {
 
 # Feature rows
 $features = @(
-  @{dim='UI Form'; scores=@('Web panel (sidebar) + chat','Native chat GUI','Web dashboard + SSE logs','Web GUI')},
+  @{dim='UI Form'; scores=@('Astravia sidebar 4+4 (v1)','Native chat GUI','Web dashboard + SSE logs','Web GUI')},
   @{dim='Model Channel'; scores=@('Multi-provider (any)','Built-in (zero config)','Self-hosted proxy','DeepSeek bound')},
   @{dim='Permission System'; scores=@('Whitelist + AGENTS.md','Cloud sandbox','V8 isolate','Native sandbox+approval')},
   @{dim='Persistence'; scores=@('pi-durable 1.10.0 SQLite','Cloud memory','PostgreSQL + D1','Session files')},
   @{dim='Crash Recovery'; scores=@('Task checkpoint + resume','Auto (cloud)','Durable execution','Session resume')},
-  @{dim='Scheduled Tasks'; scores=@('durable cron (script, no UI)','Cloud crons','Worker crons','schedule_create')},
+  @{dim='Scheduled Tasks'; scores=@('durable cron (Automation UI)','Cloud crons','Worker crons','schedule_create')},
   @{dim='Multi-agent'; scores=@('Task graph v2 + Swarm (script)','Agent mode','N/A (infra)','Native subagents')},
   @{dim='Skill Ecosystem'; scores=@('12 skills (DSH verified)','GPTs/plugins','N/A','Same Agent Skills spec')},
   @{dim='Business Data'; scores=@('Channel facts + dates','Generic','N/A','Same facts')},
   @{dim='Data Sovereignty'; scores=@('Local (SQLite/files)','Cloud','Self-hosted','Local+cloud')},
   @{dim='Installer'; scores=@('NSIS exe + auto-mount','Native installer','Docker/k8s','AppImage (unsigned)')},
-  @{dim='Signing'; scores=@('Unsigned (hook ready)','Signed','Unsigned','Unsigned')},
+  @{dim='Signing'; scores=@('Unsigned (trial; no cert)','Signed','Unsigned','Unsigned')},
   @{dim='Open Source Base'; scores=@('pi (MIT)','Proprietary','MIT','MIT (deepseek-harness)')}
 )
 
@@ -85,7 +85,7 @@ $g.DrawString('Gray = Neutral', $fN, $bm, 665, $y+5)
 # Summary boxes
 $y += 35
 $summary = @(
-  @{x=20; title='AR Kernel Advantage'; items=@('Provider-neutral models','durable persistence','Business skill packs','Data sovereignty','Task graph (keyless E2E)','NSIS installer (v0.5.0)'); color=$bb},
+  @{x=20; title='AR Kernel Advantage'; items=@('Provider-neutral models','durable persistence','Business skill packs','Data sovereignty','Task graph (keyless E2E)','NSIS installer (v0.7.2 trial)'); color=$bb},
   @{x=310; title='ChatGPT Advantage'; items=@('Zero config','Native GUI','Voice/multimodal','Account sync','Auto-update','Signed installer'); color=$bg},
   @{x=600; title='OpenWorkers Advantage'; items=@('SSE log streaming','Multi-tenant','Cron scheduling','V8 isolation','HTTP endpoints','PostgreSQL/D1'); color=$by},
   @{x=890; title='DSH Advantage'; items=@('Native sandbox+approval','Native subagents','Office suite','Web search/fetch','Web GUI','schedule_create'); color=$bp}
@@ -105,7 +105,7 @@ foreach ($s in $summary) {
 # Bottom conclusion
 $y += $boxH + 15
 $g.FillRectangle([System.Drawing.SolidBrush]::new([System.Drawing.Color]::FromArgb(255,248,232)), 20, $y, 1160, 50)
-$g.DrawString('Conclusion (2026-12-15): AR kernel = provider-neutral + durable + business skills (unique). Gaps = task/automation UI, signing, auto-update, sandbox UX.', $fN, $by, 30, $y+15)
+$g.DrawString('Conclusion (2026-12-15, panel v1): AR = provider-neutral + durable + business skills + Astravia 4+4 sidebar. Gaps = theme contract, auto-update, sandbox UX; trial unsigned.', $fN, $by, 30, $y+15)
 $g.DrawString('Dual-route strategy: DSH for governance-heavy clients, PI DUA for freedom/privacy/self-hosted. Same 12 skills both routes.', $fS, $bm, 30, $y+35)
 
 $out = 'C:\Users\HD\adventure-retail\docs\competitor-panel-comparison.png'

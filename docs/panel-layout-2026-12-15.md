@@ -69,14 +69,20 @@ PageHeader：侧栏触发按钮、标题、左侧/右侧插槽、窗口控制（
 
 ## 三、AR 当前实现（pi-kernel panel-next）与星轨差异
 
-| 维度 | 星轨（目标） | panel-next（现） | 后续迭代待办 |
+> **2026-12-15 v1 已落地**（pi-kernel `adventure-brand-agent` @ `b41fae2`；桌面版 v0.7.2 随包发布）：
+> 4 常驻（新会话/自动化/知识库[beta]/能力）+ 「更多」4 项（批量任务/模型设置/智能体设置/外观）+ 工作区扩展视图（邮件/智能体/场景/设计）；**pin 模型已移除**；
+> 侧栏 180–400px 拖拽 + 持久化（`ar_sidebar_width`）；折叠（`ar_sidebar_collapsed`）；会话区（全部/普通/批量 + 新建会话 + 列表，`/api/sessions`）；
+> 底部设置菜单（模型设置/智能体设置/外观/更多选项）+ 消息中心（`/api/notifications` + 全部已读）+ IM 状态（当前运行时未装配，如实显示）；
+> 徽标 dot / count / text（requests dot · notifications count · knowledge beta）。
+
+| 维度 | 星轨（目标） | panel-next v1（12-15） | 后续迭代待办 |
 |---|---|---|---|
-| 导航结构 | 主区 4 项 + 更多 4 项 + 插件工作区视图 | 13 视图 + **pin 模型**（默认置顶 4 项：新会话/能力/智能体/设计；上限 5；`ar_nav_pins`） | 去掉 pin 模型，改为「4 常驻 + 4 更多」；AR 扩展视图（邮件/智能体/场景/设计/更多选项）需决定归属 |
-| 侧栏宽度 | 180–400px 可拖拽 + 持久化 | 固定 232px | 加拖拽 / 持久化 |
-| 折叠 | 有（`onCollapse`） | 无 | 补 |
-| 项目/会话区 | 有（过滤器 all/normal/batch + 新建项目 + 项目列表） | 无 | 补会话列表 |
-| 底部栏 | 设置菜单 + 消息中心 + IM 状态 | 仅版本号 | 补 |
-| 徽标 | beta / text / count（>99→99+） | dot / count（requests / notifications） | 对齐语义 |
+| 导航结构 | 主区 4 项 + 更多 4 项 + 插件工作区视图 | ✅ 4 常驻 + 4 更多 + 工作区扩展视图；pin 模型已去 | AR 扩展视图归入工作区；是否保留邮件待定 |
+| 侧栏宽度 | 180–400px 可拖拽 + 持久化 | ✅ `ar_sidebar_width`（180–400） | — |
+| 折叠 | 有（`onCollapse`） | ✅ `ar_sidebar_collapsed` + 顶栏展开按钮 | — |
+| 项目/会话区 | 有（过滤器 all/normal/batch + 新建项目 + 项目列表） | ✅ 会话区 全部/普通/批量 + 新建会话 + 列表（批量过滤诚实空态） | 项目模型（星轨项目组）后续 |
+| 底部栏 | 设置菜单 + 消息中心 + IM 状态 | ✅ 设置菜单 + 消息中心（未读徽标 + 全部已读）+ IM 未装配 | 接入 IM 通道后更新状态 |
+| 徽标 | beta / text / count（>99→99+） | ✅ dot / count / text（requests / notifications / beta） | — |
 | 路由 | 真实路由 `/automation`、`/knowledge`、`/abilities`、`/batch-tasks`、`/settings/<tab>`、`/workspace/<pluginId>/<viewId>`、`/new-session/<cwd>` | `?view=<id>` | 后续归一 |
 | 主题契约 | region / component override / surface / classNames / 三层结构 | 无 | 后续 |
 
@@ -89,8 +95,9 @@ PageHeader：侧栏触发按钮、标题、左侧/右侧插槽、窗口控制（
 ## 五、落地状态与后续迭代
 
 - **已写入 GitHub**：本文档（2026-12-15）
-- **已实现（骨架）**：`pi-kernel/panel-next`（13 视图 + pin + 更多 + 徽标），构建产物在 `panel-next/dist`
-- **未对齐**：Adventure Retail 桌面包（`adventure-retail/desktop` 的 `chat.html` / `panel-ui.html` / `kernel-panel.html`）仍是旧 UI，且无「任务 / 自动化」操作入口 → 按本布局落地（含任务/自动化，**不要 CRM 与业务视图**）
+- **已实现 v1**：`pi-kernel/panel-next`（4+4+工作区视图、去 pin、拖拽/折叠/会话区/底栏/徽标）@ `b41fae2`（`adventure-brand-agent` 分支已推送）；构建产物在 `panel-next/dist`（v1 已重构建）
+- **桌面版随包**：v0.7.2（内嵌 v1 panel-next；**内部试用版·不对外**）
+- **未对齐**：Adventure Retail 桌面包（`adventure-retail/desktop` 的 `chat.html` / `panel-ui.html` / `kernel-panel.html`）仍是旧 UI → 后续按本布局落地（含任务/自动化，**不要 CRM 与业务视图**）；路由归一、主题契约（region/surface/classNames）、项目组模型后续迭代
 - **legacy**：`pi-kernel/panel/index.html`（含 CRM 客户视图）为旧回退面板，后续清理或替换为新布局；桌面版 v0.7.1 起打包已剔除 `panel/**`
 
 ## 六、竞品对标与超越目标（面板做好后验收）
@@ -120,11 +127,11 @@ PageHeader：侧栏触发按钮、标题、左侧/右侧插槽、窗口控制（
 
 ### 3. 验收清单（面板 v1 迭代）
 
-- [ ] 侧栏 4 常驻 + 4 更多 + 插件工作区视图（去 pin 模型）
-- [ ] 侧栏 180–400px 可拖拽 + 持久化；折叠；项目/会话区；底部设置菜单/消息中心/IM；badge 语义
-- [ ] 任务 / 自动化 面板可操作（创建 / 配置 / 执行记录 / 运行历史）
-- [ ] 无 CRM / 业务视图（legacy panel 已从桌面版打包剔除，v0.7.1）
-- [ ] 竞品对比表 / 对比图更新为面板 v1 版本，并重新标核验日期
+- [x] 侧栏 4 常驻 + 4 更多 + 工作区扩展视图（去 pin 模型）—— panel-next v1 @ b41fae2
+- [x] 侧栏 180–400px 可拖拽 + 持久化；折叠；会话区（全部/普通/批量）；底部设置菜单/消息中心/IM；badge dot/count/text
+- [x] 任务 / 自动化 面板可操作（创建 / 配置 / 执行记录 / 运行历史）—— AutomationPage 接线 `/api/tasks`（GET 列表 + POST 创建 / 重跑）
+- [x] 无 CRM / 业务视图 —— panel-next 0 CRM；legacy `panel/**` 已从桌面版打包剔除（v0.7.1）；v0.7.2 随包 panel-next v1
+- [x] 竞品对比表 / 对比图更新为面板 v1 版本，并重新标核验日期 —— draw-compare.ps1 更新（UI Form: `Astravia sidebar 4+4 (v1)`、Scheduled Tasks: `durable cron (Automation UI)`、Signing: `Unsigned (trial; no cert)`、NSIS `v0.7.2 trial`），PNG 已重绘（2026-12-15）
 
 ### 4. 纪律
 
