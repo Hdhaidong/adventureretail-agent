@@ -10,7 +10,7 @@ cd C:\Users\HD\adventure-retail\routes\pi\durable-host
 npm install                       # 安装 pi-durable 1.10.0 全家桶（已锁版本）
 $env:OPENAI_API_KEY="<你的 key>"  # 或改 host.mjs 的 models 段指向 magpie :3425
 node host.mjs                     # 起宿主（建 SQLite，无任务即退出）
-node host.mjs --task "加载 target-ops 的角色定义并复述" --system ..\..\AGENTS.md
+node host.mjs --task "读取 README.md 并复述要点" --system ..\..\AGENTS.md
 ```
 
 - `--db` 默认 `./ar-session.sqlite`（进程重启后同一 db = 同一会话，崩溃恢复）
@@ -19,7 +19,7 @@ node host.mjs --task "加载 target-ops 的角色定义并复述" --system ..\..
 ## 红线落点
 
 - 本宿主 **不注册任何工具**（对话式）——物料落盘走 L2 CLI 路线，两路并存
-- 升级到任务图时：每个平台 agent = 一个 child task 节点；写操作仍只允许工作区物料文件
+- 升级到任务图时：每个子任务 = 一个 child task 节点；写操作仍只允许工作区物料文件
 
 ## durable signals / 常驻 cron（已开发，keyless 自检通过 ✅）
 

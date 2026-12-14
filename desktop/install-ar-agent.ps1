@@ -1,9 +1,9 @@
-﻿# Adventure Retail Agent - one-click installer / repairer (pure agent, business packs included)
+# Adventure Retail Agent - one-click installer / repairer (pure agent kernel, no business layer)
 # Aligns with ChatGPT-desktop "works out of the box" expectation.
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File install-ar-agent.ps1            (install/verify)
 #   powershell -ExecutionPolicy Bypass -File install-ar-agent.ps1 -Repair    (re-mount skills + shortcuts)
-# Checks: Node >= 22.19, PI CLI, repo files, mounts, desktop shortcuts, model channel.
+# Checks: Node >= 22.19, PI CLI, kernel files, skill mounts, desktop shortcuts, model channel.
 # It NEVER touches credentials.
 
 param([switch]$Repair)
@@ -18,7 +18,7 @@ function Check([string]$name, [bool]$cond, [string]$hint) {
   else { Write-Output ("[FAIL] " + $name + "  -> " + $hint); $script:bad++ }
 }
 
-Write-Output '=== Adventure Retail Agent installer ==='
+Write-Output '=== Adventure Retail Agent installer (kernel) ==='
 
 # 1. Node >= 22.19
 $nodeOk = $false
@@ -31,25 +31,34 @@ try {
 # 2. PI CLI
 Check 'PI CLI (managed install)' (Test-Path $piCli) 'install PI: powershell -c "irm https://pi.dev/install.ps1 | iex"'
 
-# 3. Repo integrity (kernel + facts)
-Check 'kernel AGENTS.md (business)'    (Test-Path "$repo\AGENTS.md") 'repo incomplete - re-clone or restore backup'
-Check 'kernel AGENTS.md (template)'    (Test-Path "$repo\routes\pi\kernel-AGENTS.md") 'repo incomplete'
-Check 'ARCHITECTURE.md'                (Test-Path "$repo\ARCHITECTURE.md") 'repo incomplete'
-Check 'skill packs (12 in ledger)'     ((Get-ChildItem "$repo\skills" -Directory -ErrorAction SilentlyContinue | Measure-Object).Count -ge 3) 'repo incomplete'
+# 3. Kernel package integrity (pure kernel files, no business layer)
+Check 'kernel AGENTS.md'        (Test-Path "$repo\AGENTS.md")                     'kernel package incomplete - re-download the kernel zip'
+Check 'kernel README.md'        (Test-Path "$repo\README.md")                     'kernel package incomplete'
+Check 'kernel VERSION'          (Test-Path "$repo\VERSION")                       'kernel package incomplete'
+Check 'web panel (kernel-panel)' (Test-Path "$repo\desktop\kernel-panel.html")    'kernel package incomplete'
+Check 'web server (kernel-server)' (Test-Path "$repo\desktop\kernel-server.mjs")  'kernel package incomplete'
+Check 'skills mount point'      (Test-Path "$repo\.pi\skills")                    'kernel package incomplete - missing .pi\skills'
 
-# 4. Mounts (PI discovery)
-foreach ($s in 'target-ops','walmart-ops','homedepot-ops') {
-  $f = "$repo\skills\$s\SKILL.md"
-  if (Test-Path $f) {
-    if (-not (Test-Path "$repo\.pi\skills\$s\SKILL.md")) {
-      New-Item -ItemType Directory -Force -Path "$repo\.pi\skills\$s" | Out-Null
-      Copy-Item $f "$repo\.pi\skills\$s\SKILL.md" -Force
-      Write-Output "[FIX]  mounted $s -> .pi\skills\"
-    } else { Write-Output "[OK]   mounted $s" }
+# 4. Mounts (PI discovery): mount every skill pack found (directories containing SKILL.md)
+$srcRoot = "$repo\skills"
+if (Test-Path $srcRoot) {
+  foreach ($s in (Get-ChildItem $srcRoot -Directory -ErrorAction SilentlyContinue)) {
+    $name = $s.Name
+    if ($name -like '_*') { continue }
+    $f = Join-Path $s.FullName 'SKILL.md'
+    if (-not (Test-Path $f)) { continue }
+    if (-not (Test-Path "$repo\.pi\skills\$name\SKILL.md")) {
+      New-Item -ItemType Directory -Force -Path "$repo\.pi\skills\$name" | Out-Null
+      Copy-Item $f "$repo\.pi\skills\$name\SKILL.md" -Force
+      Write-Output "[FIX]  mounted $name -> .pi\skills\"
+    } else { Write-Output "[OK]   mounted $name" }
   }
+} else {
+  $mounted = @(Get-ChildItem "$repo\.pi\skills" -Directory -ErrorAction SilentlyContinue)
+  Write-Output ("[OK]   skills mount point: .pi\skills ({0} mounted)" -f $mounted.Count)
 }
 if ($Repair) {
-  foreach ($s in (Get-ChildItem "$repo\skills" -Directory -ErrorAction SilentlyContinue)) {
+  foreach ($s in (Get-ChildItem $srcRoot -Directory -ErrorAction SilentlyContinue)) {
     $src = $s.FullName; $name = $s.Name
     if ($name -like '_*') { continue }
     if (Test-Path "$src\SKILL.md") {
