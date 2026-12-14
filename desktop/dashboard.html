@@ -1,0 +1,283 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif}
+body{background:linear-gradient(135deg,#f5f7fa 0%,#e4e9f2 100%);min-height:100vh;color:#1a1a2e}
+
+/* sidebar */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;background:linear-gradient(180deg,#1a1a2e,#16213e);padding:20px 0;z-index:10}
+.logo{padding:0 20px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
+.logo h1{font-size:16px;color:#fff}.logo span{color:#7fb0ff}
+.logo .v{font-size:10px;color:#6b7484;margin-top:4px}
+.nav{margin-top:12px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:12px 20px;cursor:pointer;color:#8a92a6;font-size:13px;transition:.2s}
+.nav-item:hover{color:#fff;background:rgba(255,255,255,.05)}
+.nav-item.active{color:#7fb0ff;background:rgba(127,176,255,.1);border-right:3px solid #7fb0ff}
+.nav-item .icon{font-size:16px;width:20px;text-align:center}
+
+/* main */
+.main{margin-left:220px;padding:24px 28px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.header h2{font-size:22px;color:#1a1a2e}
+.header .user{display:flex;align-items:center;gap:8px;font-size:12px;color:#6b7484}
+.header .avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700}
+
+/* stat cards */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.06);transition:.2s}
+.stat:hover{transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.stat .icon{font-size:24px;margin-bottom:8px}
+.stat .num{font-size:28px;font-weight:800;color:#1a1a2e}
+.stat .label{font-size:12px;color:#8a92a6;margin-top:4px}
+.stat .green .num{color:#0e8a4d}.stat .blue .num{color:#1565c0}
+
+/* channel cards */
+.channels{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-bottom:24px}
+.ch-card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.06);transition:.2s;position:relative;overflow:hidden}
+.ch-card:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.1)}
+.ch-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.ch-card.c-ok::before{background:linear-gradient(90deg,#0e8a4d,#52c41a)}
+.ch-card.c-part::before{background:linear-gradient(90deg,#d48806,#faad14)}
+.ch-card.c-stub::before{background:#d9d9d9}
+.ch-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ch-header h3{font-size:15px;color:#1a1a2e}
+.ch-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;margin-left:auto}
+.b-ok{background:#e6f7ee;color:#0e8a4d}.b-part{background:#fff7e6;color:#d48806}.b-stub{background:#f5f5f5;color:#999}
+.ch-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:13px;color:#333}
+.ch-item .mark{flex-shrink:0;font-weight:700}
+.ch-item .mark.ok{color:#0e8a4d}.ch-item .mark.warn{color:#d48806}.ch-item .mark.bad{color:#c0392b}.ch-item .mark.off{color:#bbb}
+.ch-foot{margin-top:10px;padding-top:10px;border-top:1px solid #f0f0f0;font-size:11px;color:#999}
+.ch-skill{font-size:11px;color:#1565c0;font-weight:600;margin-top:6px}
+.redbox{background:#fff2f0;border:1px solid #ffccc7;border-radius:8px;padding:6px 10px;font-size:11px;color:#c0392b;margin-top:8px}
+
+/* PI DUA section */
+.pidua{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.eng-card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,.06);text-align:center;transition:.2s}
+.eng-card:hover{transform:translateY(-2px)}
+.eng-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:20px;color:#fff;font-weight:700}
+.eng-l1 .eng-icon{background:linear-gradient(135deg,#42a5f5,#1565c0)}
+.eng-l2 .eng-icon{background:linear-gradient(135deg,#66bb6a,#2e7d32)}
+.eng-desk .eng-icon{background:linear-gradient(135deg,#ff9800,#e65100)}
+.eng-dur .eng-icon{background:linear-gradient(135deg,#ab47bc,#6a1b9a)}
+.eng-card h4{font-size:13px;color:#1a1a2e;margin-bottom:4px}
+.eng-card p{font-size:11px;color:#8a92a6}
+.eng-card .tech{font-size:10px;color:#bbb;margin-top:6px}
+
+/* function table */
+.func-table{background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.06);overflow:hidden;margin-bottom:24px}
+.func-table table{width:100%;border-collapse:collapse}
+.func-table th{background:#f8f9fa;padding:12px 16px;text-align:left;font-size:12px;color:#6b7484;font-weight:600}
+.func-table td{padding:10px 16px;font-size:13px;border-bottom:1px solid #f5f5f5;color:#333}
+.func-table tr:last-child td{border-bottom:none}
+.func-table .phase{font-weight:600;color:#1565c0;font-size:12px}
+.func-table .gap-text{color:#c0392b;font-weight:600}
+
+/* pricing */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.price-card{background:#fff;border-radius:14px;padding:24px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.06);transition:.2s}
+.price-card:hover{transform:translateY(-2px)}
+.price-card.featured{border:2px solid #1565c0;position:relative}
+.price-card.featured::after{content:'推荐';position:absolute;top:-10px;right:16px;background:#1565c0;color:#fff;font-size:10px;padding:2px 10px;border-radius:10px}
+.price-card h4{font-size:14px;color:#6b7484}
+.price-card .amt{font-size:32px;font-weight:800;color:#1a1a2e;margin:8px 0}
+.price-card .sku{font-size:12px;color:#999}
+.price-card ul{list-style:none;margin-top:12px;text-align:left}
+.price-card li{padding:4px 0;font-size:12px;color:#555}
+
+/* execute */
+.exec-box{background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.06);padding:20px;margin-bottom:24px}
+.exec-btns{display:flex;gap:12px;margin-bottom:16px}
+.exec-btn{flex:1;padding:14px;border:none;border-radius:10px;cursor:pointer;font-size:14px;font-weight:700;color:#fff;transition:.2s}
+.exec-btn:hover{opacity:.85}
+.eb-l1{background:linear-gradient(135deg,#1565c0,#0d47a1)}
+.eb-l2{background:linear-gradient(135deg,#2e7d32,#1b5e20)}
+.eb-smoke{background:linear-gradient(135deg,#e65100,#bf360c)}
+.exec-out{background:#1a1a2e;border-radius:10px;padding:16px;min-height:120px;max-height:300px;overflow-y:auto;font-family:Consolas,monospace;font-size:12px;color:#a0a8c0;white-space:pre-wrap}
+.exec-inp{width:100%;padding:12px;border:2px solid #e0e0e0;border-radius:10px;font-size:14px;margin-top:12px;resize:vertical;transition:.2s}
+.exec-inp:focus{outline:none;border-color:#1565c0}
+
+/* notification */
+.notif{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 6px rgba(0,0,0,.05);margin-bottom:10px}
+.notif .dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.notif .text{font-size:13px;color:#333}
+.notif .time{font-size:11px;color:#bbb;margin-top:2px}
+
+/* human boundary */
+.human-box{background:linear-gradient(135deg,#fff8e8,#fff3d6);border:1px solid #f0d9a0;border-radius:14px;padding:16px;margin:20px 0}
+.human-box b{color:#d48806}
+.human-box p{font-size:13px;color:#8a6d3b;margin-top:6px}
+
+/* section title */
+.section-title{display:flex;align-items:center;gap:8px;margin:24px 0 14px}
+.section-title h3{font-size:16px;color:#1a1a2e}
+.section-title .line{flex:1;height:1px;background:#e0e0e0}
+
+.tab-btns{display:flex;gap:8px;margin-bottom:20px}
+.tab-btn{padding:8px 20px;border-radius:20px;border:1px solid #d0d0d0;cursor:pointer;font-size:13px;background:#fff;transition:.2s}
+.tab-btn.active{background:#1565c0;color:#fff;border-color:#1565c0}
+.tab-btn:hover{border-color:#1565c0}
+
+.page{display:none}.page.active{display:block}
+</style></head><body>
+
+<!-- sidebar -->
+<div class="sidebar">
+  <div class="logo"><h1>AR <span>Agent</span></h1><div class="v">PI DUA v1.1 · Kernel</div></div>
+  <div class="nav">
+    <div class="nav-item active" onclick="show('dashboard',this)"><span class="icon">📊</span> Dashboard</div>
+    <div class="nav-item" onclick="show('platforms',this)"><span class="icon">🌐</span> Platforms</div>
+    <div class="nav-item" onclick="show('engine',this)"><span class="icon">⚙️</span> Dual Engine</div>
+    <div class="nav-item" onclick="show('execute',this)"><span class="icon">⚡</span> Execute</div>
+    <div class="nav-item" onclick="show('notifications',this)"><span class="icon">🔔</span> Notifications</div>
+  </div>
+</div>
+
+<!-- main -->
+<div class="main">
+<div class="header"><h2 id="page-title">Dashboard</h2><div class="user"><div class="avatar">AR</div> Admin</div></div>
+
+<!-- ═══ DASHBOARD ═══ -->
+<div class="page active" id="page-dashboard">
+  <div class="stats">
+    <div class="stat"><div class="icon">📦</div><div class="num" id="stat-skills">12</div><div class="label">Runnable Skills</div></div>
+    <div class="stat"><div class="icon">🌐</div><div class="num">4</div><div class="label">Platform Agents</div></div>
+    <div class="stat"><div class="icon">🧬</div><div class="num" style="font-size:20px">v2.1.0</div><div class="label">Kernel Released</div></div>
+    <div class="stat"><div class="icon">🔑</div><div class="num" style="font-size:20px;color:#c0392b">⚠️</div><div class="label">Model Channel</div></div>
+  </div>
+
+  <div class="section-title"><h3>📡 Platform Channels</h3><div class="line"></div></div>
+  <div class="channels">
+    <div class="ch-card c-ok"><div class="ch-header"><h3>Home Depot</h3><span class="ch-badge b-ok">BASED</span></div>
+      <div class="ch-item"><span class="mark ok">✅</span> 3P China recruiting 2026</div>
+      <div class="ch-item"><span class="mark ok">✅</span> UL/ETL + designated warehouse</div>
+      <div class="ch-item"><span class="mark ok">✅</span> Review 8–12 weeks</div>
+      <div class="ch-item"><span class="mark bad">❌</span> Rates: UNVERIFIED</div>
+      <div class="ch-foot">1P portal: suppliers.homedepot.com</div></div>
+    <div class="ch-card c-ok"><div class="ch-header"><h3>Walmart</h3><span class="ch-badge b-ok">BASED</span></div>
+      <div class="ch-item"><span class="mark ok">✅</span> No monthly fee; CN portal</div>
+      <div class="ch-item"><span class="mark ok">✅</span> Commission 15% / 12% / 5-15%</div>
+      <div class="ch-item"><span class="mark ok">✅</span> CN/HK entity (non-individual)</div>
+      <div class="ch-item"><span class="mark warn">⚠️</span> WFS rates pending</div>
+      <div class="redbox">⚠ Official: no 3P onboarding agency</div>
+      <div class="ch-skill"> walmart-ops v0.1 ✅</div></div>
+    <div class="ch-card c-part"><div class="ch-header"><h3>Target</h3><span class="ch-badge b-part">PARTIAL</span></div>
+      <div class="ch-item"><span class="mark ok">✅</span> Invite-only + apply URL</div>
+      <div class="ch-item"><span class="mark ok">✅</span> Q3 earnings: non-merch +19.3%</div>
+      <div class="ch-item"><span class="mark ok">✅</span> Promo 6/23-26; BFCM 11-27/30</div>
+      <div class="ch-item"><span class="mark bad">❌</span> Rates: no public list</div>
+      <div class="ch-skill">target-ops v0.3 ✅ (8 modules)</div></div>
+  </div>
+
+  <div class="section-title"><h3>⚙️ Dual Engine (PI DUA)</h3><div class="line"></div></div>
+  <div class="pidua">
+    <div class="eng-card eng-l1"><div class="eng-icon">L1</div><h4>Standard · Read-Only</h4><p>Intel / Q&A / Self-check</p><div class="tech">-t read · thinking low</div></div>
+    <div class="eng-card eng-l2"><div class="eng-icon">L2</div><h4>High · Material Write</h4><p>Packs / SOP / Reports</p><div class="tech">-t read,edit,write · high</div></div>
+    <div class="eng-card eng-desk"><div class="eng-icon">🖥️</div><h4>Desktop Entry</h4><p>Double-click → Menu</p><div class="tech">ar-agent.ps1</div></div>
+    <div class="eng-card eng-dur"><div class="eng-icon">≡</div><h4>Durable Layer</h4><p>SQLite · Task Graph</p><div class="tech">pi-durable 1.10.0</div></div>
+  </div>
+
+  <div class="human-box"><b>🛡️ 人工执行边界：</b><p>账号注册 · 后台操作 · 下单改价 · 广告投放 · 与平台沟通。agent 不持有凭据、不碰支付、不进后台。</p></div>
+</div>
+
+<!-- ═══ PLATFORMS ═══ -->
+<div class="page" id="page-platforms">
+  <div class="section-title"><h3>📡 All Channels</h3><div class="line"></div></div>
+  <div class="channels">
+    <div class="ch-card c-ok"><div class="ch-header"><h3>Home Depot</h3><span class="ch-badge b-ok">BASED</span></div>
+      <div class="ch-item"><span class="mark ok">✅</span> 3P + 1P dual track</div>
+      <div class="ch-item"><span class="mark ok">✅</span> 2026 recruiting (window)</div>
+      <div class="ch-item"><span class="mark warn">⚠️</span> PIM strict fields (M2)</div>
+      <div class="ch-foot">homedepot-ops v0.1 built</div></div>
+    <div class="ch-card c-ok"><div class="ch-header"><h3>Walmart</h3><span class="ch-badge b-ok">BASED</span></div>
+      <div class="ch-item"><span class="mark ok">✅</span> Official CN portal</div>
+      <div class="ch-item"><span class="mark ok">✅</span> No monthly fee</div>
+      <div class="ch-item"><span class="mark warn">⚠️</span> WFS rates (M2)</div>
+      <div class="redbox">⚠ No 3P onboarding agency</div>
+      <div class="ch-skill">walmart-ops v0.1 built</div></div>
+    <div class="ch-card c-part"><div class="ch-header"><h3>Target</h3><span class="ch-badge b-part">PARTIAL</span></div>
+      <div class="ch-item"><span class="mark ok">✅</span> Invite-only + Q3 +19.3%</div>
+      <div class="ch-item"><span class="mark bad">❌</span> Fees: no public list</div>
+      <div class="ch-foot">target-ops v0.3 (8 modules) built</div></div>
+    <div class="ch-card c-ok"><div class="ch-header"><h3>Wayfair</h3><span class="ch-badge b-ok">BASED</span></div>
+      <div class="ch-item"><span class="mark ok">✅</span> Dropship + wholesale price</div>
+      <div class="ch-item"><span class="mark warn">⚠️</span> CastleGate rates (M2)</div>
+      <div class="ch-foot">wayfair-ops v0.1 built</div></div>
+    <div class="ch-card c-stub"><div class="ch-header"><h3>Macy's</h3><span class="ch-badge b-stub">STUB</span></div>
+      <div class="ch-item"><span class="mark off">⬜</span> All fields empty</div>
+      <div class="ch-foot">Blocked: domain unreachable + search down</div></div>
+  </div>
+  <div class="section-title"><h3>💰 Pricing (skeleton)</h3><div class="line"></div></div>
+  <div class="pricing">
+    <div class="price-card"><h4>Starter</h4><div class="amt">¥ __</div><div class="sku">1–20 SKU · 单渠道</div><ul><li>准入自查 + 上市包</li><li>Listing 物料</li><li>周报模板</li></ul></div>
+    <div class="price-card featured"><h4>Standard</h4><div class="amt">¥ __</div><div class="sku">21–100 SKU · ≤2 渠道</div><ul><li>Starter 全部</li><li>运营 SOP + 广告建议</li><li>价格监控表</li></ul></div>
+    <div class="price-card"><h4>Premium</h4><div class="amt">¥ __</div><div class="sku">100+ SKU · 渠道不限</div><ul><li>Standard 全部</li><li>IT 集成选型</li><li>专属编排</li></ul></div>
+  </div>
+</div>
+
+<!-- ═══ DUAL ENGINE ═══ -->
+<div class="page" id="page-engine">
+  <div class="pidua">
+    <div class="eng-card eng-l1"><div class="eng-icon">L1</div><h4>Standard Engine</h4><p>Read-only · no write · no bash</p><div class="tech">Intelligence / Q&A / Self-check / Channel intel / Ledger queries</div></div>
+    <div class="eng-card eng-l2"><div class="eng-icon">L2</div><h4>High Engine</h4><p>Material write to workspace</p><div class="tech">Pre-research / Launch / Ops / SOP / Reports</div></div>
+  </div>
+  <div class="section-title"><h3>🔬 Durable Persistence</h3><div class="line"></div></div>
+  <div class="pidua">
+    <div class="eng-card eng-dur"><div class="eng-icon">📍</div><h4>Host</h4><p>Harness.open + SQLite</p><div class="tech">keyless selftest OK</div></div>
+    <div class="eng-card eng-dur"><div class="eng-icon">⏰</div><h4>Scheduler</h4><p>Self-re-arming cron</p><div class="tech">keyless selftest OK</div></div>
+    <div class="eng-card eng-dur"><div class="eng-icon">🕸️</div><h4>Task Graph v2</h4><p>spawn→parallel→join</p><div class="tech">keyless E2E ✅</div></div>
+    <div class="eng-card eng-dur"><div class="eng-icon">🔮</div><h4>Roadmap</h4><p>LLM in worker phases</p><div class="tech">awaiting model key</div></div>
+  </div>
+  <div class="section-title"><h3>📡 Channels (durable)</h3><div class="line"></div></div>
+  <div class="pidua">
+    <div class="eng-card eng-l1"><div class="eng-icon">💬</div><h4>Conversation</h4><p>Durable turns + tool calls</p><div class="tech">SQLite committed</div></div>
+    <div class="eng-card eng-l2"><div class="eng-icon">📡</div><h4>Signal</h4><p>Typed JSON → wake sleeping tasks</p><div class="tech">webhook / external events</div></div>
+    <div class="eng-card eng-desk"><div class="eng-icon">🕸️</div><h4>Task Graph</h4><p>Orchestrator → workers → join</p><div class="tech">ownership: task</div></div>
+    <div class="eng-card eng-dur"><div class="eng-icon">📄</div><h4>Document</h4><p>JSON state documents</p><div class="tech">chord document</div></div>
+  </div>
+</div>
+
+<!-- ═══ EXECUTE ═══ -->
+<div class="page" id="page-execute">
+  <div class="exec-box">
+    <div class="exec-btns">
+      <button class="exec-btn eb-l1" onclick="run('L1')">▶ L1 Read-Only</button>
+      <button class="exec-btn eb-l2" onclick="run('L2')">▶ L2 Write</button>
+      <button class="exec-btn eb-smoke" onclick="run('L1','Load target-ops skill. Show role definition table.')">🔥 Smoke</button>
+    </div>
+    <div class="exec-out" id="exec-out">Ready. Click a button or type a task below.</div>
+    <textarea class="exec-inp" id="inp" placeholder="Type task... e.g. Load target-ops skill and show 8-module compliance table" rows="3"></textarea>
+  </div>
+  <div class="human-box"><b>🛡️ 人工执行边界：</b><p>agent 只产出物料。账号操作、后台操作、投放全部人工。agent 不持有凭据。</p></div>
+</div>
+
+<!-- ═══ NOTIFICATIONS ═══ -->
+<div class="page" id="page-notifications">
+  <div class="notif"><div class="dot" style="background:#52c41a"></div><div><div class="text">✅ wayfair-ops v0.1 DSH load-test PASSED — 12 runnable skills confirmed</div><div class="time">2026-12-13</div></div></div>
+  <div class="notif"><div class="dot" style="background:#52c41a"></div><div><div class="text">✅ durable multi-agent task graph v2 — keyless E2E PASSED</div><div class="time">2026-12-13</div></div></div>
+  <div class="notif"><div class="dot" style="background:#52c41a"></div><div><div class="text">✅ pi-kernel v2.1.0 RELEASED — desktop + panel + durable scheduler</div><div class="time">2026-12-13</div></div></div>
+  <div class="notif"><div class="dot" style="background:#58a6ff"></div><div><div class="text">ℹ️ adventure-retail-agent v2.0.0 RELEASED — facts zip + source branch (82 files)</div><div class="time">2026-12-13</div></div></div>
+  <div class="notif"><div class="dot" style="background:#faad14"></div><div><div class="text">⚠️ magpie :3425 NOT RUNNING — model channel + web_search blocked (same root cause)</div><div class="time">2026-12-13</div></div></div>
+  <div class="notif"><div class="dot" style="background:#faad14"></div><div><div class="text">⚠️ RETAILTANTRA scan: no Target service = differentiation opportunity</div><div class="time">2026-12-13</div></div></div>
+  <div class="notif"><div class="dot" style="background:#ff4d4f"></div><div><div class="text">❌ PI smoke test NOT RUN — alpha qualifier active</div><div class="time">pending</div></div></div>
+  <div class="notif"><div class="dot" style="background:#ff4d4f"></div><div><div class="text">❌ Target fees/review/SLA/templates: UNVERIFIED (SPA blocked)</div><div class="time">2026-12-13</div></div></div>
+</div>
+
+</div><!-- main -->
+
+<script>
+function show(name, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  el.classList.add('active');
+  document.getElementById('page-title').textContent = el.textContent.trim();
+}
+async function run(engine, customTask) {
+  const task = customTask || document.getElementById('inp').value.trim() || 'Show system status.';
+  const out = document.getElementById('exec-out');
+  out.textContent = '⏳ Running ' + engine + '...';
+  try {
+    const r = await fetch('/api/run', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({engine, task}) });
+    const d = await r.json(); out.textContent = d.result || d.error || '(empty)';
+  } catch(e) { out.textContent = 'ERROR: ' + e.message; }
+}
+</script>
+</body></html>

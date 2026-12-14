@@ -1,0 +1,6 @@
+# Swarm task queue sample (one task per line, # = comment)
+# Replace with real tasks. Each line = one L1 read-only worker.
+Load target-ops skill and summarize its 8-module compliance table.
+Read capability-ledger.md and report the current runnable-skill count with its qualifiers.
+Read marketplace-ops/channels/target.md and list all UNVERIFIED fields with their blocking reason.
+Read routes/pi/dua.md and summarize the dual-engine alignment scorecard.
