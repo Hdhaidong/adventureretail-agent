@@ -46,7 +46,7 @@
 - `panel-ui.html`（`/panel`）标签：Business / Channels / Connections / Notifications / Execute
 - `kernel-panel.html`（`/kernel`）：「任务执行」只有 L1/L2 运行按钮；「自动化」是 4 张静态说明卡（Durable Scheduler / Windows Cron / Swarm / Task Graph），没有任务列表 / 创建 / 调度操作
 - 自动化实际在脚本层：`durable-host/scheduler.mjs`、`register-cron.ps1`、`swarm.ps1`、`durable-host/multi-agent.mjs`（CLI 级，不是面板功能）
-- 截图 `panel-*.png` 的来源是 pi-kernel 旧面板 `panel/index.html`（侧栏：概览 / 工作台[驾驶舱/业务清单/连接/任务管理/消息网关/审批队列/CRM 客户] / 知识 / 系统 / 会话），有任务管理视图、无自动化视图；不是 panel-server 的 UI
+- 截图 `panel-*.png` 的来源是 pi-kernel 旧面板 `panel/index.html`（legacy 回退面板，不是 panel-server 的 UI，也不是 AR 桌面产品面板）；目标布局（对齐星轨）见 [panel-layout-2026-12-15.md](../docs/panel-layout-2026-12-15.md)
 
 **竞品布局（12-13 案头，未复核）**：ChatGPT Desktop = 侧栏会话历史 + 聊天区；DSH Web GUI = 会话 + 工具流；OpenWorkers = Web dashboard + SSE 日志。2026-12-15 本机 web_search/web_fetch 不可用，未在线复核竞品。
 
