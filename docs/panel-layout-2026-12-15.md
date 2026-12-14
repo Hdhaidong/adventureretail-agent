@@ -1,70 +1,94 @@
 # 面板布局 · 对齐星轨（Astravia）
 
-**日期**：2026-12-15
+**日期**：2026-12-15（v2：补入星轨真实规格）
 **范围**：Adventure Retail agent 桌面面板（PI DUA / pi-kernel `panel-next`）
-**对齐对象**：星轨（Astravia，`maomaochong-ai/open-astravia`）`theme-sdk/sidebar` 规格 + ADR-0049 能力合一
+**对齐对象**：星轨（Astravia，`maomaochong-ai/open-astravia`）桌面端「侧边栏主题化基座」+ ADR-0049 能力合一
 **事实源**（2026-12-15 实读）：
-- `D:\Hdhaidong-dev\pi-kernel\panel-next\src\navigation.ts`（ALL_NAV / DEFAULT_PINS / PIN_LIMIT / VIEW_META）
-- `D:\Hdhaidong-dev\pi-kernel\panel-next\src\AppShell.tsx`（侧栏、pin、更多弹层、徽标）
-- `D:\Hdhaidong-dev\pi-kernel\panel-next\src\App.tsx`（视图路由）
-- `D:\Hdhaidong-dev\pi-kernel\panel-next\src\index.css`（骨架尺寸）
-- `D:\Hdhaidong-dev\pi-kernel\docs\audit-openworker-pimono-gap-v1-20261028.md`（星轨身份：Astravia）
+- 星轨源码（`D:\Hdhaidong-dev\insightmarketplac\astravia` @ `f01c59b`）：
+  - `packages/theme-sdk/src/sidebar/types.ts`（SidebarModel / SidebarNavItem / SidebarLabelKey）
+  - `packages/theme-sdk/src/app-shell/types.ts`（PageHeader / WindowControls）
+  - `packages/desktop-app/src/renderer/domains/project/components/sidebar/useSidebarModel.ts`（PRIMARY_NAV_ITEMS / MORE_NAV_ITEMS / 宽度 / 更多 / 指示条）
+  - `docs/theme/sidebar-foundation.md`（结构分区 / region / component override / surface slots / 三层结构）
+- 对照实现：`D:\Hdhaidong-dev\pi-kernel\panel-next\src\navigation.ts` / `AppShell.tsx` / `App.tsx` / `index.css`
 
-## 一、总原则
+## 一、星轨侧栏真实规格（目标）
+
+### 1. 结构（默认侧栏，5 段）
+
+| 分区 | 组成 |
+|---|---|
+| SidebarPanel | 外壳、拖动调宽（resize）、`sidebar.panel` 装饰位 |
+| SidebarTopBar | 品牌区、更新按钮、Claw（IM）状态、折叠按钮 |
+| SidebarNavigation | 导航区 + 滑动选中指示器（navIndicatorBounds）+ 导航按钮 |
+| SidebarProjectsSection | 过滤器（all / normal / batch）、新建项目、项目列表（项目组 / 项目行 / 会话行） |
+| SidebarBottomBar | 设置菜单入口 + 消息中心入口 |
+
+### 2. 常驻导航 4 项（PRIMARY_NAV_ITEMS）
+
+| 顺序 | 类型 | 目标 | labelKey | 备注 |
+|---|---|---|---|---|
+| 1 | `new-session` | 新建会话（按当前 cwd 解析落点） | `sidebar.nav.newSession` | — |
+| 2 | `route` | `/automation` | `sidebar.nav.automation` | 任务创建、配置、执行记录 |
+| 3 | `route` | `/knowledge` | `sidebar.nav.knowledge` | beta 徽标 |
+| 4 | `route` | `/abilities` | `sidebar.nav.skills` | 旧 `/skills`、`/plugins` 已重定向到 `/abilities`（ADR-0049） |
+
+### 3. 「更多」收纳 4 项（MORE_NAV_ITEMS）
+
+| 顺序 | 类型 | 目标 | labelKey |
+|---|---|---|---|
+| 1 | `route` | `/batch-tasks` | `sidebar.nav.batchTasks` |
+| 2 | `settingsTab` | `/settings/models` | `sidebar.nav.modelSettings` |
+| 3 | `settingsTab` | `/settings/context` | `sidebar.nav.agentSettings` |
+| 4 | `settingsTab` | `/settings/appearance` | `sidebar.nav.appearance` |
+
+### 4. 插件工作区视图
+
+注册的 workspace view（`sidebar: true`）按序**追加进主区导航**，路径 `/workspace/<pluginId>/<viewId>`；支持 beta / text / count 徽标（count > 99 → `99+`）。
+
+### 5. 尺寸与交互
+
+- 侧栏宽 **180–400px** 可拖拽（`MIN_WIDTH=180` / `MAX_WIDTH=400`），宽度写入 localStorage（`SIDEBAR_WIDTH_STORAGE_KEY`）
+- `floating` 浮层模式可选；折叠走 `onCollapse`
+- 「更多」弹层：`moreNavItems` / `moreLabel` / `moreOpen`；收纳项激活时「更多」高亮（`moreActive`）；`setMoreOpen` 开关
+- 选中指示器：`navIndicatorBounds`（随 width / moreOpen / 当前项变化重测）
+- IM 状态：`imOnline`（transport 为 online / connecting）
+- 徽标：beta / text / count 归一化；count > 99 截断为 `99+`
+
+### 6. 页面头（AppShell）
+
+PageHeader：侧栏触发按钮、标题、左侧/右侧插槽、窗口控制（close / maximize / minimize / restore，`isMac` 判定）、narrow 模式；标题由路由推导（`appShell.routeTitles.*`）。
+
+## 二、主题化 / 可替换契约（星轨 theme-sdk）
+
+- **Region**：`regions.sidebar` 整体替换（props：`model` / `onOpenSession` / `classNames`）；默认 `DefaultSidebar` 为 props 驱动 view
+- **Component override**：`sidebar.navItem`、`sidebar.settingsTrigger`（须兼容默认 props 与 ref）
+- **Surface slots**：`sidebar.panel` / `sidebar.topBar` / `sidebar.navigation` / `sidebar.projects` / `sidebar.bottomBar`（已接）+ `sidebar.settingsMenu` / `sidebar.messageCenter`（预留）
+- **classNames**：panel / topBar / topBarBrand / topBarActions / topBarClawButton / topBarCollapseButton / navigation / navItem / navItemIcon / navItemLabel / navItemBadge / navIndicator / projects / projectsToolbar / projectsList / bottomBar / bottomBarSettings / panelContent
+- **三层结构**：root（尺寸/定位/圆角/基础背景/基础边框）→ decoration（`absolute inset-0 z-0 pointer-events-none overflow-visible`）→ content（`relative z-10`，不设不透明背景，只负责布局与必要裁剪）
+- **SidebarModel**：`width` / `floating` / `filter` / `navItems` / `moreNavItems` / `moreLabel` / `moreOpen` / `moreActive` / `navIndicatorBounds` / `imOnline` / `setNavItemRef` / `setMoreButtonRef` + `actions`（`openNavItem` / `openClawSettings` / `setMoreOpen` / `resize` / `resizeEnd` / `collapse`）
+
+## 三、AR 当前实现（pi-kernel panel-next）与星轨差异
+
+| 维度 | 星轨（目标） | panel-next（现） | 后续迭代待办 |
+|---|---|---|---|
+| 导航结构 | 主区 4 项 + 更多 4 项 + 插件工作区视图 | 13 视图 + **pin 模型**（默认置顶 4 项：新会话/能力/智能体/设计；上限 5；`ar_nav_pins`） | 去掉 pin 模型，改为「4 常驻 + 4 更多」；AR 扩展视图（邮件/智能体/场景/设计/更多选项）需决定归属 |
+| 侧栏宽度 | 180–400px 可拖拽 + 持久化 | 固定 232px | 加拖拽 / 持久化 |
+| 折叠 | 有（`onCollapse`） | 无 | 补 |
+| 项目/会话区 | 有（过滤器 all/normal/batch + 新建项目 + 项目列表） | 无 | 补会话列表 |
+| 底部栏 | 设置菜单 + 消息中心 + IM 状态 | 仅版本号 | 补 |
+| 徽标 | beta / text / count（>99→99+） | dot / count（requests / notifications） | 对齐语义 |
+| 路由 | 真实路由 `/automation`、`/knowledge`、`/abilities`、`/batch-tasks`、`/settings/<tab>`、`/workspace/<pluginId>/<viewId>`、`/new-session/<cwd>` | `?view=<id>` | 后续归一 |
+| 主题契约 | region / component override / surface / classNames / 三层结构 | 无 | 后续 |
+
+## 四、总原则
 
 - **纯 Agent 底座**：无业务视图；ops / 业务清单 / 驾驶舱 / 连接 / 消息网关 / 审批队列 / **CRM 客户** 等全部移除（**不要 CRM**）
-- **能力合一（ADR-0049）**：每个能力 = 一个视图 + 一套 API
-- **侧栏 pin 模型**：置顶区上限 **5 项**（`PIN_LIMIT`），「新会话」锁定置顶；其余收纳进「更多」弹层，可在弹层里 pin / unpin
-- **视图路由**：URL `?view=<id>`（默认 `chat`，`chat` 时该参数省略，history.replaceState 更新）
+- **能力合一（ADR-0049）**：每个能力 = 一个视图 + 一套 API；`/skills`、`/plugins` 旧入口重定向 `/abilities`
+- **不收业务视图**：`邮件`（AR 扩展）保留与否待定；首版按星轨 4+4 导航
 
-## 二、侧栏结构（宽 232px，flex 纵向）
+## 五、落地状态与后续迭代
 
-1. **品牌区**：方形标记 `AR` + `Adventure Retail` / `Console`；底部分隔线
-2. **置顶导航**：默认 4 项（见下）；`chat` 锁定不可取消；达 `PIN_LIMIT` 后其余项 pin 按钮禁用；置顶数组存 `localStorage['ar_nav_pins']`，读取时过滤非法项并强制含 `chat`、截断到上限
-3. **「更多」弹层**（宽 264px）：未置顶项列表（图标 + 名称 + 一行 hint + 徽标）+ 右侧 pin 按钮；点击弹层外或按 Esc 关闭
-4. **底栏**：版本号（`app-sidebar-footer`）
-
-## 三、导航全集（13 项，顺序即 ALL_NAV）
-
-| # | 视图 id | 名称 | 说明 | 默认置顶 |
-|---|--------|------|------|---------|
-| 1 | `chat` | 新会话 | 开始新的对话 | ✅（锁定） |
-| 2 | `automation` | 自动化 | 任务创建、配置、部署与执行记录 | — |
-| 3 | `email` | 邮件 | 草稿审批、模板库与收发渠道（外发一律经人工确认） | — |
-| 4 | `batch` | 批量任务 | 项目列表、项目统计与任务卡片操作 | — |
-| 5 | `knowledge` | 知识库 | 资料库、文件内容、整理状态与整理设置 | — |
-| 6 | `capabilities` | 能力 | Skill 安装、启停、创建与发布（skills-manifest 对齐星轨） | ✅ |
-| 7 | `agents` | 智能体 | Persona 数字员工：切换当前角色与规则 | ✅ |
-| 8 | `scenes` | 场景 | 场景列表、详情与调用 | — |
-| 9 | `design` | 设计 | 设计主入口 | ✅ |
-| 10 | `model-settings` | 模型设置 | 服务商、模型目录与模型传输方式 | — |
-| 11 | `agent-settings` | 智能体设置 | 个性化、图片、扩展与运行时配置 | — |
-| 12 | `appearance` | 外观 | 语言、模式、主题、装饰、侧栏与指针 | — |
-| 13 | `more-options` | 更多选项 | 未占据固定侧栏位置的扩展页面入口 | — |
-
-默认置顶：`chat` / `capabilities` / `agents` / `design`（`DEFAULT_PINS`，对齐星轨默认四项）。
-
-## 四、徽标（SidebarNavBadge 规格）
-
-- 形态：`dot`（圆点）/ `count`（数字）/ `text`（文本）× 色调：`accent` / `danger` / `warning`
-- 数据源：
-  - `/api/requests` → 待处理请求：有数据时 `dot` + `danger`
-  - `/api/notifications` → 未读站内信：`count` + `accent`（>99 显示 `99+`）
-- 数据每 60s 轮询刷新（`setInterval`）
-
-## 五、主区
-
-- **顶部栏**（`app-topbar`，高 52px）：当前视图标题
-- **内容区**（`app-content` / `#main`，padding 26px）：每视图一个 `*Page`，统一 `PageShell`（title + description + 内容）
-- 通用页面容器 `.page` 最大宽 1080px、居中
-
-## 六、主题 / 样式
-
-- 深色默认（`rgba(255,255,255,0.02~0.08)` 分隔线体系）；启动时 `applyAppearance(readAppearance())` 应用外观设置
-- 骨架尺寸：侧栏 232px / 更多弹层 264px / 顶栏 52px / 内容 padding 26px / 页面最大宽 1080px
-
-## 七、落地状态与后续迭代
-
-- **已实现**：`pi-kernel/panel-next` 源码即按本布局（13 视图 + pin + 更多 + 徽标）；构建产物在 `panel-next/dist`（需 `npm run build` 重新构建）
-- **未对齐**：Adventure Retail 桌面包（`adventure-retail/desktop` 的 `chat.html` / `panel-ui.html` / `kernel-panel.html`）仍是旧 UI，且无「任务 / 自动化」操作入口 → **后续迭代**：按本布局接入（侧栏 13 视图 + pin + 更多，含任务/自动化；**不要 CRM 与业务视图**）
+- **已写入 GitHub**：本文档（2026-12-15）
+- **已实现（骨架）**：`pi-kernel/panel-next`（13 视图 + pin + 更多 + 徽标），构建产物在 `panel-next/dist`
+- **未对齐**：Adventure Retail 桌面包（`adventure-retail/desktop` 的 `chat.html` / `panel-ui.html` / `kernel-panel.html`）仍是旧 UI，且无「任务 / 自动化」操作入口 → 按本布局落地（含任务/自动化，**不要 CRM 与业务视图**）
 - **legacy**：`pi-kernel/panel/index.html`（含 CRM 客户视图）为旧回退面板，后续清理或替换为新布局
