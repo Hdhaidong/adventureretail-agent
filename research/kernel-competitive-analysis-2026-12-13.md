@@ -1,7 +1,7 @@
-# 竞品对标 · 纯 agent 内核赛道全扫描（AR Kernel v1.1）
+# 竞品对标 · 纯 agent 内核赛道全扫描（AR Kernel v2.1.0）
 
-**日期**：2026-12-13　**对标范围**：agent 运行时/框架（纯内核，不带业务）
-**前置**：内核 v1.1 包含双引擎 + durable 持久层 + 桌面三入口 + Swarm + cron + 多租户 + Electron + 签名流程
+**日期**：2026-12-13（2026-12-15 现状更新）　**对标范围**：agent 运行时/框架（纯内核，不带业务）
+**前置**：内核 v2.1.0（2026-12-13 发布）包含双引擎 + durable 持久层 + 桌面三入口 + Swarm + cron + 多租户 + Electron + 签名流程
 
 ---
 
@@ -9,7 +9,7 @@
 
 | 竞品 | 公司 | 定位 | GitHub Stars | 语言 |
 |---|---|---|---|---|
-| AR Kernel v1.1 | 嘉兴砥石 | PI DUA 双引擎 + durable + 桌面 | 私仓 | TS/PS |
+| AR Kernel v2.1.0 | 嘉兴砥石 | PI DUA 双引擎 + durable + 桌面 | 私仓 | TS/PS |
 | LangChain/LangGraph | LangChain | agent 编排框架 | 90k+ | Python |
 | AutoGen | Microsoft | 多智能体对话框架 | 30k+ | Python |
 | CrewAI | CrewAI | 角色制多智能体 | 20k+ | Python |
@@ -31,7 +31,7 @@
 | **桌面 GUI** | ✅ 三入口 | ❌ | ⚠️ Studio | ⚠️ Web | ❌ | ⚠️ TUI | ✅ |
 | **模型自由度** | ✅ 任意 | ✅ 任意 | ✅ 任意 | ✅ 任意 | ⚠️ OAI 优先 | ✅ 任意 | ⚠️ DeepSeek |
 | **多租户** | ✅ v1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **一键安装** | ✅ .ps1 | ⚠️ pip | ⚠️ pip | ⚠️ pip | ⚠️ pip | ✅ .sh | ⚠️ AppImage |
+| **一键安装** | ✅ NSIS 安装器 | ⚠️ pip | ⚠️ pip | ⚠️ pip | ⚠️ pip | ✅ .sh | ⚠️ AppImage |
 | **权限/沙箱** | ⚠️ 白名单 | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ 原生 |
 | **许可证** | Proprietary | MIT | MIT | MIT | MIT | MIT | MIT |
 
@@ -71,3 +71,12 @@
 - LangChain/AutoGen/CrewAI 的能力判断基于公开文档与 GitHub 仓库信息（2026-12-13 查证），未逐一安装实测。
 - Stars 数为约数（当日检索）。
 - OpenAI Agents SDK 较新，能力以官方文档为主。
+- 2026-12-15 更新时本机 web_search/web_fetch 不可用，竞品能力未在线复核；仅更新 AR 自身发布现状。
+
+## 七、2026-12-15 现状校正（AR 发布状态）
+
+- **pi-kernel v2.1.0 Release**（2026-12-13）：标题「Adventure Retail agent 桌面版 + 原生面板 + durable scheduler」；资产 `ar-kernel-1.0/1.1/1.2.zip` + `.sha256`，`ar-kernel-1.2.zip` SHA256 校验通过（a4f2ee8c…）。
+- **adventure-desktop**：main = v0.6.0（tag `1bbc29b5`）；GitHub Release 最新 v0.5.0 = `adventure-retail-Setup-0.5.0.exe`（169.5MB）+ blockmap + latest.yml → **安装器已补齐**（NSIS）。
+- **签名**：未签（`electron-builder.yml` 的 `signAndEditExecutable:false`），签名钩子流程就绪。
+- **自动更新**：未接线（无 electron-updater 依赖、无 autoUpdater 代码；latest.yml 只是 electron-builder 元数据）。
+- 矩阵其余维度（生态/文档/沙箱）无新变化。

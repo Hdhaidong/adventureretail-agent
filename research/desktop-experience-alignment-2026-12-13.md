@@ -1,39 +1,56 @@
-﻿# 桌面体验对齐 · AR Full Desktop vs ChatGPT Desktop
+# 桌面体验对齐 · AR Desktop vs ChatGPT Desktop（2026-12-15 现状更新）
 
-**日期**：2026-12-13　**对标物**：ChatGPT Desktop（用户视角，非技术对比）
+**首版**：2026-12-13　**本次更新**：2026-12-15
+**对标物**：ChatGPT Desktop（用户视角，非技术对比）
 **触发**：AR Full Desktop v1.0.0 打包完成（109.7MB Electron 内置），对齐桌面用户体验
+**2026-12-15 更新依据**：GitHub 成果核验（pi-kernel v2.1.0 Release / adventure-desktop v0.6.0 tag / v0.5.0 Release 资产 + SHA256 校验 / electron-builder.yml 实读）
 
 ## 一、体验对齐表
 
-| 步骤 | ChatGPT Desktop | AR Full Desktop | 差距 | 对齐动作 |
+| 步骤 | ChatGPT Desktop | AR Desktop（2026-12-15 现状） | 差距 | 对齐动作 |
 |---|---|---|---|---|
-| 获取 | chatgpt.com 下载 .exe | 下载 .zip | ⚠️ 差解压一步 | v1.1 可做自解压安装器 |
-| 安装 | 双击 .exe 自动安装 | 解压即用（免安装） | AR 反而更轻 | 保持 |
+| 获取 | chatgpt.com 下载 .exe | GitHub Release 下载 `adventure-retail-Setup-0.5.0.exe` | ✅ 已对齐（NSIS .exe） | — |
+| 安装 | 双击 .exe 自动安装 | 双击 NSIS 安装器（可选目录 + 桌面快捷方式） | ✅ 已对齐 | — |
 | 首次打开 | 登录 → 直接用 | 双击 → 直接用（模型待配） | ⚠️ 差配 key | 首跑向导已内置 |
-| 界面 | 聊天窗口（对话式） | 面板窗口（状态+按钮+输入） | 形态不同 | GUI 壳已做聊天式 |
-| 能力 | 通用问答 | 挂载技能包后做电商运营 | AR 独有 | — |
-| 数据 | 上传到云 | 全部本地 | AR 独有 | — |
-| 模型 | 只有 GPT | 任意 provider | AR 独有 | — |
-| 多引擎 | 单模式 | L1 只读 / L2 写入 | AR 独有 | — |
-| 大小 | ~200MB | ~110MB | AR 更轻 | — |
-| 签名 | 已签 | 流程就绪（待证书） | 差一步 | signing-guide.md |
-| 费用 | $20/月 | API 按量 / 免费本地模型 | AR 灵活 | — |
+| 界面 | 聊天窗口（对话式） | Electron 客户端：左侧三区导航（频道/任务/管理）+ 频道对话 + 输入框 | ⚠️ 形态不同但已有聊天式主视图 | 持续补齐 |
+| 能力 | 通用问答 | 挂载技能包后做电商运营 | ✅ AR 独有 | — |
+| 数据 | 上传到云 | 全部本地 | ✅ AR 独有 | — |
+| 模型 | 只有 GPT | 任意 provider | ✅ AR 独有 | — |
+| 多引擎 | 单模式 | L1 只读 / L2 写入 | ✅ AR 独有 | — |
+| 大小 | ~200MB（12-13 案头估） | 安装包 169.5MB（v0.5.0） | ✅ 更轻（12-13 的 109.7MB zip 版已更新为 NSIS 安装包） | — |
+| 签名 | 已签 | `signAndEditExecutable:false`（仍未签名） | ⏳ 待证书 | signing-guide.md |
+| 费用 | $20/月 | API 按量 / 免费本地模型 | ✅ AR 灵活 | — |
 
-## 二、对齐清单（可执行项）
+## 二、对齐清单（可执行项，2026-12-15 更新）
 
 | # | 对齐项 | 状态 | 做法 |
 |---|---|---|---|
-| 1 | 自解压安装器 | ⬜ v1.1 | 用 NSIS/Squirrel 替代 .zip |
+| 1 | 自解压安装器 | ✅ 已补齐（v0.5.0 NSIS 安装器已发布） | — |
 | 2 | 首跑配 key 向导 | ✅ 已内置（黄字提示） | — |
-| 3 | 聊天式 GUI | ✅ ar-chat.ps1（one-shot） | v1.1 可升级为持续对话 |
-| 4 | 签名 | ⏳ 待证书 | signing-guide.md 流程就绪 |
-| 5 | 自动更新 | ⬜ v1.1 | pi update 或 Electron autoUpdater |
+| 3 | 聊天式 GUI | ✅ Electron 客户端「频道」主视图（v0.6.0 源码）；`ar-chat.ps1` one-shot 仍在 | 持续演进 |
+| 4 | 签名 | ⏳ 待证书（electron-builder.yml signAndEditExecutable:false） | signing-guide.md 流程就绪 |
+| 5 | 自动更新 | ⬜ 未接线（latest.yml 有，package.json 无 electron-updater、代码无 autoUpdater） | 接 electron-updater 或 pi update |
 | 6 | 语音/图片 | ⬜ P3 | 非核心 |
 | 7 | 品牌信任 | ⏳ 随发布积累 | — |
 
-## 三、结论
+## 三、面板布局对标（2026-12-15 实测 UI）
 
-**桌面体验对齐度：7/11 项已 ✅，3 项 ⏳（安装器/签名/自动更新），1 项 P3（语音）。**
+**AR 桌面客户端（Electron shell，adventure-desktop）**
+- 左侧栏：折叠按钮 + 品牌 + 新频道；三区主导航 频道 / 任务 / 管理；搜索框 + 分区列表；底部内核状态点 + 版本号
+- 主区：频道 = 对话滚动区 + 底部输入卡（附件（即将支持）/ 发送）；任务 = 任务创建表单（手动/单次/周期 + 指令）+ 任务体 + 最近运行；管理 = 设置分组卡片 + 内核控制台 iframe（零改动复用标准控制台）
+- 侧栏可折叠/拖宽
 
+**AR Web 面板（统一面板，panel-server）**
+- 左侧导航：概览 / 工作台（驾驶舱/业务清单/连接/任务管理/消息网关/审批队列/CRM 客户）/ 知识（模板库/知识库）/ 系统（能力计量/设置）/ 会话列表
+- 主区：页标题 + 说明 + 卡片列表（业务线、连接、通知等），底部状态条（LIVE / 语言 / 主题）
+- 与 ChatGPT Desktop 的「侧栏会话列表 + 单一聊天区」不同：AR 是运营控制台式多模块布局
+
+**竞品布局（12-13 案头，未复核）**：ChatGPT Desktop = 侧栏会话历史 + 聊天区；DSH Web GUI = 会话 + 工具流；OpenWorkers = Web dashboard + SSE 日志。2026-12-15 本机 web_search/web_fetch 不可用，未在线复核竞品。
+
+## 四、结论（2026-12-15）
+
+原 11 项体验表：8 ✅ / 2 ⚠️（首次打开 / 界面形态）/ 1 ⏳（签名）；自动更新 ⬜、语音 P3 仍待办。
 AR 独有（ChatGPT 没有的）：技能包扩展、双引擎安全、多模型切换、durable 持久层、本地数据主权、免月费。
-这些是**差异化优势**，不需要对齐——需要对齐的是「使用门槛」（安装器/签名/自动更新）。
+需要对齐的是「使用门槛」：签名、自动更新、首跑向导。
+
+**发布状态备注**：adventure-desktop main 已到 v0.6.0（tag，尚无 Release 安装包）；GitHub Release 最新安装包为 v0.5.0。
