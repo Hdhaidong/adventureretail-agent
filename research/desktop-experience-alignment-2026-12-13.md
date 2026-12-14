@@ -35,21 +35,25 @@
 
 ## 三、面板布局对标（2026-12-15 实测 UI）
 
-**AR 桌面客户端（Electron shell，adventure-desktop）**
+**AR 桌面客户端（Electron，adventure-desktop v0.5.0 / v0.6.0）**
 - 左侧栏：折叠按钮 + 品牌 + 新频道；三区主导航 频道 / 任务 / 管理；搜索框 + 分区列表；底部内核状态点 + 版本号
-- 主区：频道 = 对话滚动区 + 底部输入卡（附件（即将支持）/ 发送）；任务 = 任务创建表单（手动/单次/周期 + 指令）+ 任务体 + 最近运行；管理 = 设置分组卡片 + 内核控制台 iframe（零改动复用标准控制台）
+- 主区：频道 = 对话滚动区 + 底部输入卡（附件（即将支持）/ 发送）；任务 = 任务创建表单（手动/单次/周期 + 指令）+ 任务体 + 最近运行；管理 = 设置分组卡片 + 内核控制台 iframe
+- 自动化不在主壳，只在「管理 → 内核控制台」内嵌的 pi-kernel panel-next 里（该控制台导航有「自动化」「批量任务」页）
 - 侧栏可折叠/拖宽
 
-**AR Web 面板（统一面板，panel-server）**
-- 左侧导航：概览 / 工作台（驾驶舱/业务清单/连接/任务管理/消息网关/审批队列/CRM 客户）/ 知识（模板库/知识库）/ 系统（能力计量/设置）/ 会话列表
-- 主区：页标题 + 说明 + 卡片列表（业务线、连接、通知等），底部状态条（LIVE / 语言 / 主题）
-- 与 ChatGPT Desktop 的「侧栏会话列表 + 单一聊天区」不同：AR 是运营控制台式多模块布局
+**AR 桌面包（adventure-retail/desktop，PI DUA，ar-kernel-1.2.zip）——2026-12-15 核实：无任务/自动化操作入口**
+- `chat.html`（panel-server `/` 统一桌面 UI）导航：Dashboard / Platforms / Dual Engine / Execute / Notifications
+- `panel-ui.html`（`/panel`）标签：Business / Channels / Connections / Notifications / Execute
+- `kernel-panel.html`（`/kernel`）：「任务执行」只有 L1/L2 运行按钮；「自动化」是 4 张静态说明卡（Durable Scheduler / Windows Cron / Swarm / Task Graph），没有任务列表 / 创建 / 调度操作
+- 自动化实际在脚本层：`durable-host/scheduler.mjs`、`register-cron.ps1`、`swarm.ps1`、`durable-host/multi-agent.mjs`（CLI 级，不是面板功能）
+- 截图 `panel-*.png` 的来源是 pi-kernel 旧面板 `panel/index.html`（侧栏：概览 / 工作台[驾驶舱/业务清单/连接/任务管理/消息网关/审批队列/CRM 客户] / 知识 / 系统 / 会话），有任务管理视图、无自动化视图；不是 panel-server 的 UI
 
 **竞品布局（12-13 案头，未复核）**：ChatGPT Desktop = 侧栏会话历史 + 聊天区；DSH Web GUI = 会话 + 工具流；OpenWorkers = Web dashboard + SSE 日志。2026-12-15 本机 web_search/web_fetch 不可用，未在线复核竞品。
 
 ## 四、结论（2026-12-15）
 
 原 11 项体验表：8 ✅ / 2 ⚠️（首次打开 / 界面形态）/ 1 ⏳（签名）；自动更新 ⬜、语音 P3 仍待办。
+任务 / 自动化：内核/脚本层已有（durable scheduler、swarm、Windows cron），但 **AR 桌面包（PI DUA）UI 未暴露**；adventure-desktop 有「任务」页，自动化在「内核控制台」panel-next 里。
 AR 独有（ChatGPT 没有的）：技能包扩展、双引擎安全、多模型切换、durable 持久层、本地数据主权、免月费。
 需要对齐的是「使用门槛」：签名、自动更新、首跑向导。
 

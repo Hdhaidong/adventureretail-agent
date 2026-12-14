@@ -45,8 +45,8 @@ $features = @(
   @{dim='Permission System'; scores=@('Whitelist + AGENTS.md','Cloud sandbox','V8 isolate','Native sandbox+approval')},
   @{dim='Persistence'; scores=@('pi-durable 1.10.0 SQLite','Cloud memory','PostgreSQL + D1','Session files')},
   @{dim='Crash Recovery'; scores=@('Task checkpoint + resume','Auto (cloud)','Durable execution','Session resume')},
-  @{dim='Scheduled Tasks'; scores=@('durable cron + Windows task','Cloud crons','Worker crons','schedule_create')},
-  @{dim='Multi-agent'; scores=@('Task graph v2 + Swarm v1','Agent mode','N/A (infra)','Native subagents')},
+  @{dim='Scheduled Tasks'; scores=@('durable cron (script, no UI)','Cloud crons','Worker crons','schedule_create')},
+  @{dim='Multi-agent'; scores=@('Task graph v2 + Swarm (script)','Agent mode','N/A (infra)','Native subagents')},
   @{dim='Skill Ecosystem'; scores=@('12 skills (DSH verified)','GPTs/plugins','N/A','Same Agent Skills spec')},
   @{dim='Business Data'; scores=@('Channel facts + dates','Generic','N/A','Same facts')},
   @{dim='Data Sovereignty'; scores=@('Local (SQLite/files)','Cloud','Self-hosted','Local+cloud')},
@@ -105,7 +105,7 @@ foreach ($s in $summary) {
 # Bottom conclusion
 $y += $boxH + 15
 $g.FillRectangle([System.Drawing.SolidBrush]::new([System.Drawing.Color]::FromArgb(255,248,232)), 20, $y, 1160, 50)
-$g.DrawString('Conclusion (2026-12-15): AR kernel = provider-neutral + durable + business skills (unique). Gaps = GUI polish, signing, auto-update, sandbox UX.', $fN, $by, 30, $y+15)
+$g.DrawString('Conclusion (2026-12-15): AR kernel = provider-neutral + durable + business skills (unique). Gaps = task/automation UI, signing, auto-update, sandbox UX.', $fN, $by, 30, $y+15)
 $g.DrawString('Dual-route strategy: DSH for governance-heavy clients, PI DUA for freedom/privacy/self-hosted. Same 12 skills both routes.', $fS, $bm, 30, $y+35)
 
 $out = 'C:\Users\HD\adventure-retail\docs\competitor-panel-comparison.png'

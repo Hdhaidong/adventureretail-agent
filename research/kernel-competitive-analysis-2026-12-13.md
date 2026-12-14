@@ -27,13 +27,15 @@
 | **持久层（SQLite）** | ✅ pi-durable | ⚠️ 需自接 | ⚠️ 内存 | ❌ | ❌ | ⚠️ 文件 | ⚠️ 文件 |
 | **崩溃恢复** | ✅ 检查点续跑 | ❌ | ❌ | ❌ | ❌ | ❌ | ⚠️ 会话 |
 | **任务图** | ✅ 实测 | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| **定时任务** | ✅ durable+Win | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| **定时任务** | ⚠️ durable+Win（脚本层，UI 未暴露） | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | **桌面 GUI** | ✅ 三入口 | ❌ | ⚠️ Studio | ⚠️ Web | ❌ | ⚠️ TUI | ✅ |
 | **模型自由度** | ✅ 任意 | ✅ 任意 | ✅ 任意 | ✅ 任意 | ⚠️ OAI 优先 | ✅ 任意 | ⚠️ DeepSeek |
 | **多租户** | ✅ v1 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **一键安装** | ✅ NSIS 安装器 | ⚠️ pip | ⚠️ pip | ⚠️ pip | ⚠️ pip | ✅ .sh | ⚠️ AppImage |
 | **权限/沙箱** | ⚠️ 白名单 | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ 原生 |
 | **许可证** | Proprietary | MIT | MIT | MIT | MIT | MIT | MIT |
+
+> 注（2026-12-15 核实）：AR 的定时任务 / 多 agent 编排为**内核 / 脚本层**能力（`durable-host/scheduler.mjs`、`register-cron.ps1`、`swarm.ps1`、`multi-agent.mjs`）；AR 桌面包（adventure-retail/desktop，PI DUA）的 UI 未暴露任务 / 自动化操作入口（`kernel-panel.html` 的「自动化」只是静态说明卡）。adventure-desktop Electron 客户端有「任务」页，自动化在「管理 → 内核控制台」panel-next 里。
 
 ## 三、AR 独有能力（赛道无人做）
 
@@ -79,4 +81,5 @@
 - **adventure-desktop**：main = v0.6.0（tag `1bbc29b5`）；GitHub Release 最新 v0.5.0 = `adventure-retail-Setup-0.5.0.exe`（169.5MB）+ blockmap + latest.yml → **安装器已补齐**（NSIS）。
 - **签名**：未签（`electron-builder.yml` 的 `signAndEditExecutable:false`），签名钩子流程就绪。
 - **自动更新**：未接线（无 electron-updater 依赖、无 autoUpdater 代码；latest.yml 只是 electron-builder 元数据）。
+- **任务 / 自动化 UI**：AR 桌面包 UI 未暴露（见第二节注）；内核/脚本层能力存在，不可写作桌面面板功能。
 - 矩阵其余维度（生态/文档/沙箱）无新变化。
