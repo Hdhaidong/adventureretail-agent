@@ -91,4 +91,42 @@ PageHeader：侧栏触发按钮、标题、左侧/右侧插槽、窗口控制（
 - **已写入 GitHub**：本文档（2026-12-15）
 - **已实现（骨架）**：`pi-kernel/panel-next`（13 视图 + pin + 更多 + 徽标），构建产物在 `panel-next/dist`
 - **未对齐**：Adventure Retail 桌面包（`adventure-retail/desktop` 的 `chat.html` / `panel-ui.html` / `kernel-panel.html`）仍是旧 UI，且无「任务 / 自动化」操作入口 → 按本布局落地（含任务/自动化，**不要 CRM 与业务视图**）
-- **legacy**：`pi-kernel/panel/index.html`（含 CRM 客户视图）为旧回退面板，后续清理或替换为新布局
+- **legacy**：`pi-kernel/panel/index.html`（含 CRM 客户视图）为旧回退面板，后续清理或替换为新布局；桌面版 v0.7.1 起打包已剔除 `panel/**`
+
+## 六、竞品对标与超越目标（面板做好后验收）
+
+**指令（2026-12-15）**：面板做好后要**对标竞品、超越竞品**。
+对标对象：星轨（Astravia，布局基准）、ChatGPT Desktop、DSH（DeepSeek Harness）、OpenWorkers、pi 上游。
+
+### 1. 对齐层（must-have，与竞品持平）
+
+| 竞品 | 要吸收的点 | 本面板验收 |
+|---|---|---|
+| 星轨 Astravia | 4 常驻 + 4 更多 + 插件工作区视图；侧栏 180–400 可拖拽 + 折叠；项目/会话区；底部设置菜单/消息中心/IM 状态；badge beta/text/count；theme-sdk region/surface/classNames | ⬜ 按第三章差异表落地 |
+| ChatGPT Desktop | NSIS 安装器 + 首跑向导 + 自动更新 + 聊天式主视图 | 安装器 ✅ v0.7.x；首跑向导 ✅；自动更新 ⬜；签名仅正式版需要（试用版不签） |
+| DSH | 审批/权限弹窗、subagent 管理、goal/schedule/jobs | 审批 ✅；任务/自动化面板化 ⬜；goal/schedule 可见性 ⬜ |
+| OpenWorkers | SSE 实时日志、多租户、cron | SSE ✅；多租户 v1 ✅；cron 在脚本层（面板化 ⬜） |
+
+### 2. 超越层（差异化，竞品没有或弱）
+
+- **任务/自动化面板化**：面板内直接创建 / 配置 / 查看执行记录（durable 任务图 v2 + Swarm v1 + Windows cron）
+- **双引擎 L1/L2 物理隔离**：读/写分离，均禁 bash（安全硬编码在启动器层）
+- **本地数据主权**：SQLite 本地、无云依赖；崩溃恢复 / 检查点续跑
+- **模型无关**：任意 provider / BYO key / 本地模型（ChatGPT Desktop 只有 GPT、DSH 绑 DeepSeek 通道）
+- **技能知识包分发**：14 packs 内置 + capability 台账 / 数据纪律（每事实带来源 + 核验日期 + UNVERIFIED 显式）
+- **多租户 v1**：`-Tenant <name>` 会话/数据隔离
+- **纯 Agent 底座**：无 CRM / 业务视图，业务能力全部通过技能包注入（星轨带业务页，AR 更纯）
+- **免月费**：对照 ChatGPT Desktop $20/月
+
+### 3. 验收清单（面板 v1 迭代）
+
+- [ ] 侧栏 4 常驻 + 4 更多 + 插件工作区视图（去 pin 模型）
+- [ ] 侧栏 180–400px 可拖拽 + 持久化；折叠；项目/会话区；底部设置菜单/消息中心/IM；badge 语义
+- [ ] 任务 / 自动化 面板可操作（创建 / 配置 / 执行记录 / 运行历史）
+- [ ] 无 CRM / 业务视图（legacy panel 已从桌面版打包剔除，v0.7.1）
+- [ ] 竞品对比表 / 对比图更新为面板 v1 版本，并重新标核验日期
+
+### 4. 纪律
+
+- 竞品能力判断沿用 `research/` 下 12-13 案头结论（未安装实测、Stars 为约数）；面板 v1 完成后需重新核实并标注日期
+- 不把「内核 / 脚本层能力」写成「面板功能」——验收以实际 UI 为准
