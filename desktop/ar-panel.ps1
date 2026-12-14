@@ -1,60 +1,49 @@
-﻿# Adventure Retail Agent - Native Panel v1.1 (WinForms, live status + session log tail)
-# Live: capability count, three-way sync, mounts, model channel, git, session activity, session log tail (5s auto-refresh).
+# Adventure Retail Agent - Native Panel v2.0 (kernel edition, business-free)
+# Live: PI runtime, kernel version, model channel, mounted skill packs, web panel, git, session activity.
+# Status comes from the RUNTIME ONLY (local mounts + VERSION file) - no business ledger, no pack names hard-coded.
 # Usage:
 #   powershell -File ar-panel.ps1            -> native window
 #   powershell -File ar-panel.ps1 -NoGui     -> print status table to console (testable)
 param([switch]$NoGui)
 
-$repo  = 'C:\Users\HD\adventure-retail'
-$piCli = 'C:\Users\HD\.pi\agent\bin\pi.ps1'
+$repo = Split-Path -Parent $PSScriptRoot
+if ($env:AR_REPO) { $repo = $env:AR_REPO }
+$piCli = @((Join-Path $repo '.pi\agent\bin\pi.ps1'), (Join-Path $env:USERPROFILE '.pi\agent\bin\pi.ps1')) |
+  Where-Object { Test-Path $_ } | Select-Object -First 1
 
 function Get-LatestSession {
   $latest = $null
-  foreach ($dir in 'C:\Users\HD\.pi\agent\sessions', "$repo\.pi\sessions") {
+  foreach ($dir in (Join-Path $repo '.pi\sessions')) {
     $f = Get-ChildItem $dir -Recurse -File -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if ($f -and (-not $latest -or $f.LastWriteTime -gt $latest.LastWriteTime)) { $latest = $f }
   }
   return $latest
 }
 
+function Test-WebPanel {
+  return [bool](Get-NetTCPConnection -LocalPort 8901 -State Listen -ErrorAction SilentlyContinue)
+}
+
 function Get-StatusData {
   $d = [ordered]@{}
 
   $cv = Get-Content 'D:\AppMigrated\pi\agent\install\current-version' -ErrorAction SilentlyContinue
-  $d['PI runtime'] = if ($cv) { "pi $cv" } else { 'PI not found' }
+  $d['PI runtime'] = if ($cv) { "pi $($cv -join '')" } else { 'PI not found' }
+
+  $kernel = if (Test-Path (Join-Path $repo 'VERSION')) { (Get-Content (Join-Path $repo 'VERSION') -TotalCount 1).Trim() } else { '?' }
+  $d['Kernel version'] = "v$kernel (VERSION file)"
 
   $listen = Get-NetTCPConnection -LocalPort 3425 -State Listen -ErrorAction SilentlyContinue
-  $d['Model channel'] = if ($listen) { 'magpie :3425 LISTENING' } else { 'magpie :3425 down (configure /login or start magpie)' }
+  $d['Model channel'] = if ($listen) { 'local proxy :3425 LISTENING' } else { 'local proxy :3425 down (configure /login or start proxy)' }
 
-  $ledger = Get-Content 'C:\Users\HD\.dsh\skills\adventure-retail\capability-ledger.md' -Encoding UTF8 -ErrorAction SilentlyContinue
-  $ms = [regex]::Matches(($ledger -join "`n"), '(\d+)\s*个已可运行')
-  $d['Capability'] = if ($ms.Count -gt 0) { "$($ms[$ms.Count-1].Groups[1].Value) runnable skills (ledger)" } else { 'ledger not readable' }
+  $packs = Get-ChildItem (Join-Path $repo '.pi\skills') -Directory -ErrorAction SilentlyContinue
+  $d['Mounted skill packs'] = if ($packs) { "{0}: {1}" -f $packs.Count, (($packs | Select-Object -ExpandProperty Name) -join ', ') } else { '(none - drop packs into .pi\skills\)' }
 
-  $packs = @()
-  foreach ($s in 'target-ops','walmart-ops','homedepot-ops') {
-    $f = "$repo\skills\$s\SKILL.md"
-    if (Test-Path $f) {
-      $v = [regex]::Match((Get-Content $f -Raw), 'version:\s*v([0-9.]+)').Groups[1].Value
-      $dsh = Test-Path "C:\Users\HD\.dsh\skills\$s\SKILL.md"
-      $piM = Test-Path "$repo\.pi\skills\$s\SKILL.md"
-      $sync = 'fact only'
-      if ($dsh -and $piM) {
-        $h1 = (Get-FileHash $f).Hash; $h2 = (Get-FileHash "C:\Users\HD\.dsh\skills\$s\SKILL.md").Hash; $h3 = (Get-FileHash "$repo\.pi\skills\$s\SKILL.md").Hash
-        $sync = if ($h1 -eq $h2 -and $h1 -eq $h3) { '3-way OK' } else { 'SYNC MISMATCH' }
-      } elseif ($dsh) { $sync = 'dsh only' } elseif ($piM) { $sync = 'pi only' }
-      $packs += "$s v$v [$sync]"
-    } else { $packs += "$s not built" }
-  }
-  $d['Platform packs'] = $packs -join '  |  '
-
-  $mounted = (Get-ChildItem "$repo\.pi\skills" -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name) -join ', '
-  $d['.pi/skills mounted'] = if ($mounted) { $mounted } else { '(none)' }
+  $d['Web panel'] = if (Test-WebPanel) { 'kernel panel running at http://localhost:8901' } else { 'not started (menu [4] or kernel-server.mjs)' }
 
   $log = git -C $repo log --oneline -1 2>$null
   $dirty = (git -C $repo status --short 2>$null | Measure-Object -Line).Lines
-  $d['git'] = if ($log) { "$log  (dirty: $dirty)" } else { 'no repo' }
-
-  $d['Desktop entry'] = "$(Test-Path 'D:\Users\HD\Desktop\AdventureRetailAgent.cmd')  panel-html: $(Test-Path "$repo\prototype\index.html")"
+  $d['git'] = if ($log) { "$log  (dirty: $dirty)" } else { '(not a git checkout - normal for extracted package)' }
 
   $latest = Get-LatestSession
   $d['Agent session'] = if ($latest) { "last activity: $($latest.LastWriteTime.ToString('MM-dd HH:mm:ss'))" } else { 'no sessions yet' }
@@ -80,6 +69,14 @@ function Start-Engine([string]$Engine, [string]$Task) {
   & $piCli @a
 }
 
+function Start-WebPanel {
+  if (-not (Test-WebPanel)) {
+    $ks = Join-Path $PSScriptRoot 'kernel-server.mjs'
+    if (Test-Path $ks) { Start-Process 'node' -ArgumentList ('"{0}"' -f $ks) -WorkingDirectory $repo -WindowStyle Hidden; Start-Sleep -Seconds 1 }
+  }
+  Start-Process 'http://localhost:8901'
+}
+
 $data = Get-StatusData
 
 if ($NoGui) {
@@ -90,7 +87,7 @@ if ($NoGui) {
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 $form = New-Object System.Windows.Forms.Form
-$form.Text = 'Adventure Retail Agent - Native Panel v1.1'
+$form.Text = 'Adventure Retail Agent - Native Panel v2.0 (kernel)'
 $form.Size = New-Object System.Drawing.Size(650, 700)
 $form.StartPosition = 'CenterScreen'
 $form.FormBorderStyle = 'FixedDialog'
@@ -113,8 +110,8 @@ function Refresh-All {
   foreach ($kv in (Get-StatusData).GetEnumerator()) {
     $row = New-Object System.Windows.Forms.ListViewItem($kv.Key)
     $row.SubItems.Add([string]$kv.Value) | Out-Null
-    if ($kv.Value -match 'MISMATCH|down|not built|not found|NOT') { $row.ForeColor = [System.Drawing.Color]::Firebrick }
-    elseif ($kv.Value -match 'OK|LISTENING|runnable|True') { $row.ForeColor = [System.Drawing.Color]::ForestGreen }
+    if ($kv.Value -match 'down|not started|not found|MISMATCH|FAIL') { $row.ForeColor = [System.Drawing.Color]::Firebrick }
+    elseif ($kv.Value -match 'OK|LISTENING|running|True') { $row.ForeColor = [System.Drawing.Color]::ForestGreen }
     $list.Items.Add($row) | Out-Null
   }
   $logBox.Text = '--- session log tail (latest, auto 5s) ---' + "`r`n" + (Get-SessionLogTail)
@@ -122,7 +119,6 @@ function Refresh-All {
 }
 Refresh-All
 
-# Live: 5s poll (safety net) + FileSystemWatcher push (SSE-style: file change -> instant refresh)
 $timer = New-Object System.Windows.Forms.Timer
 $timer.Interval = 5000
 $timer.Add_Tick({ Refresh-All })
@@ -144,7 +140,7 @@ function Attach-Watcher {
 }
 Attach-Watcher
 $watchTimer = New-Object System.Windows.Forms.Timer
-$watchTimer.Interval = 20000   # re-attach watcher if the latest session file moved
+$watchTimer.Interval = 20000
 $watchTimer.Add_Tick({ Attach-Watcher })
 $watchTimer.Start()
 
@@ -161,12 +157,15 @@ $btnL2.Text = 'Start L2 (write)'; $btnL2.Size = New-Object System.Drawing.Size(1
 $btnL2.Add_Click({ Start-Engine 'L2' '' })
 
 $btnSmoke = New-Object System.Windows.Forms.Button
-$btnSmoke.Text = 'Smoke (target-ops)'; $btnSmoke.Size = New-Object System.Drawing.Size(150, 32); $btnSmoke.Location = New-Object System.Drawing.Point(390, 520)
-$btnSmoke.Add_Click({ Start-Engine 'L1' 'Load target-ops skill. Reply with its role definition table only.' })
+$btnSmoke.Text = 'Smoke (mounted)'; $btnSmoke.Size = New-Object System.Drawing.Size(150, 32); $btnSmoke.Location = New-Object System.Drawing.Point(390, 520)
+$btnSmoke.Add_Click({
+  $pack = Get-ChildItem (Join-Path $repo '.pi\skills') -Directory -ErrorAction SilentlyContinue | Select-Object -First 1
+  if ($pack) { Start-Engine 'L1' ("Load skill pack '{0}' via /skill:{0}. Reply with its SKILL.md title and version only." -f $pack.Name) }
+})
 
-$btnPanel = New-Object System.Windows.Forms.Button
-$btnPanel.Text = 'HTML dashboard v0.2'; $btnPanel.Size = New-Object System.Drawing.Size(180, 32); $btnPanel.Location = New-Object System.Drawing.Point(15, 560)
-$btnPanel.Add_Click({ Start-Process (Join-Path $repo 'prototype\index.html') })
+$btnWeb = New-Object System.Windows.Forms.Button
+$btnWeb.Text = 'Web panel (:8901)'; $btnWeb.Size = New-Object System.Drawing.Size(150, 32); $btnWeb.Location = New-Object System.Drawing.Point(15, 560)
+$btnWeb.Add_Click({ Start-WebPanel })
 
-$form.Controls.AddRange(@($list, $logBox, $btnRefresh, $btnL1, $btnL2, $btnSmoke, $btnPanel))
+$form.Controls.AddRange(@($list, $logBox, $btnRefresh, $btnL1, $btnL2, $btnSmoke, $btnWeb))
 [void]$form.ShowDialog()

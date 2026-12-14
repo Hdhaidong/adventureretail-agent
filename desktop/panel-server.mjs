@@ -222,6 +222,11 @@ const server = createServer((req, res) => {
         res.end(JSON.stringify({ error: e.message?.substring(0, 500) || 'execution failed' }));
       }
     });
+  } else if (req.url === '/kernel') {
+    // pure kernel panel (no business) - same file the kernel package ships
+    const f = join(REPO, 'desktop', 'kernel-panel.html');
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(existsSync(f) ? readFileSync(f) : 'kernel-panel.html not found');
   } else if (req.url === '/panel') {
     const f = join(REPO, 'desktop', 'panel-ui.html');
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
