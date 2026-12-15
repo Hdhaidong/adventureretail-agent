@@ -1,4 +1,4 @@
-﻿# Adventure Retail agent · 业务事实源 Monorepo（挂载到 pi-kernel）
+# Adventure Retail agent · 业务事实源 Monorepo（挂载到 pi-kernel）
 
 **分层架构（2026-12-13 定版）**：
 - **内核层 = Adventure Retail agent**（发布物 `Hdhaidong/pi-kernel` v2.0.0）：**不带业务**——
@@ -71,3 +71,8 @@ adventure-retail/
 2. 对外口径数字仍以 `C:\Users\HD\.dsh\skills\adventure-retail\capability-ledger.md` 为唯一事实源。
 3. 每条数据带来源与核验日期；查不到就写「无清单可核对」，不用宣传口径补全。
 4. 私仓建立后，本目录整体迁入，`VERSION` 与发布物对齐。
+
+## 业务 agent 底座（`base/`，2026-12-15）
+
+- 标准仓内提供**无业务底座** `base/`（kernel 1.3 + panel-next v1.1 + desktop-shell v0.7.3 源码）与派生指南 `base/README.md`；其他业务 agent / 品牌 flavor 可复制底座后仅通过技能包注入业务能力（不带 CRM / 业务视图）。
+- 标准仓 v2.3.0 Release 附带 `agent-base-1.0.0.zip`（底座打包）与 `adventure-retail-agent-2.3.0.zip`（事实源快照）。

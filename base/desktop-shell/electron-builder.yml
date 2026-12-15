@@ -1,0 +1,42 @@
+# electron-builder 配置 — Adventure Retail 桌面客户端(PI Durable 底座)
+# 布局:resources/app(壳) + resources/pi-kernel(底座,extraResources 拷贝)
+# asar:false — jiti 运行时加载 TS 源码,规避 asar 内路径/fs 怪癖
+appId: com.adventure-retail.desktop
+productName: Adventure Retail
+artifactName: adventure-retail-Setup-${version}.${ext}
+directories:
+  output: release
+asar: false
+electronDist: node_modules/electron/dist
+files:
+  - boot.mjs
+  - electron/**/*
+  - renderer/**/*
+  - package.json
+extraResources:
+  - from: ../pi-kernel
+    to: pi-kernel
+    filter:
+      - "**/*"
+      - "!.git/**"
+      - "!.env"
+      - "!.env.*"
+      - "!.pi-kernel-state/**"
+      - "!test/**"
+      - "!docs/**"
+      - "!node_modules/.cache/**"
+      - "!panel/**"
+  - from: resources/skills
+    to: skills
+    filter:
+      - "**/*"
+win:
+  icon: build/icon.png
+  signAndEditExecutable: false
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
