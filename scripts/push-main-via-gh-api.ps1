@@ -1,10 +1,10 @@
-# Adventure Retail agent - main branch sync via GitHub API (git smart-HTTP blocked networks)
+﻿# Adventure Retail agent - main branch sync via GitHub API (git smart-HTTP blocked networks)
 # Mirrors local HEAD's tracked files onto origin/<Branch> as ONE sync commit via gh api.
 # Usage: powershell -ExecutionPolicy Bypass -File push-main-via-gh-api.ps1 [-Repo owner/name] [-Branch main] [-Message "..."]
 # Requires: gh CLI authenticated (user's own credentials - the agent holds none).
 
 param(
-  [string]$Repo = 'Hdhaidong/adventure-retail-agent',
+  [string]$Repo = 'Hdhaidong/adventureretail-agent',
   [string]$Branch = 'main',
   [string]$Message = ("main sync from local HEAD {0} (gh api, git push channel blocked)" -f (Get-Date -Format 'yyyy-MM-dd'))
 )
@@ -69,3 +69,4 @@ $ref = gh api -X PATCH "repos/$Repo/git/refs/heads/$Branch" --input $tmpR 2>$nul
 Remove-Item $tmpR -Force
 if ($ref.object.sha -eq $commit.sha) { Write-Output ("[OK] {0}/{1} -> {2}" -f $Repo, $Branch, $commit.sha.Substring(0,8)) }
 else { Write-Output "[FAIL] ref update:"; $ref | ConvertTo-Json -Depth 3; exit 1 }
+
