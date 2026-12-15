@@ -1,0 +1,17 @@
+{
+  "id": "supplier-skill-template",
+  "name": "供应商 Skill 模板（挂载入口）",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-14T18:49:48.302Z",
+  "description": "供应商 Skill 模板（挂载入口）",
+  "entries": [
+    {
+      "id": "skill",
+      "title": "供应商 Skill 模板（挂载入口）",
+      "file": "SKILL.md",
+      "tags": [
+        "supplier-skill-template"
+      ]
+    }
+  ]
+}

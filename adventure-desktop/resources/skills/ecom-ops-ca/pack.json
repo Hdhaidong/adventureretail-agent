@@ -1,0 +1,51 @@
+{
+  "id": "ecom-ops-ca",
+  "name": "电商运营助手 · 加拿大（CA）",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-14T18:49:48.233Z",
+  "description": "电商运营助手 · 加拿大（CA）",
+  "entries": [
+    {
+      "id": "category-rules",
+      "title": "类目准入与合规 · 加拿大（ecom-ops-ca）",
+      "file": "category-rules.md",
+      "tags": [
+        "ecom-ops-ca"
+      ]
+    },
+    {
+      "id": "channels",
+      "title": "渠道地图 · 加拿大（ecom-ops-ca）",
+      "file": "channels.md",
+      "tags": [
+        "ecom-ops-ca"
+      ]
+    },
+    {
+      "id": "skill",
+      "title": "电商运营助手 · 加拿大（CA）",
+      "file": "SKILL.md",
+      "tags": [
+        "ecom-ops-ca"
+      ]
+    },
+    {
+      "id": "shared-launch-pack-template",
+      "title": "上市包模板（Launch Pack）",
+      "file": "shared-launch-pack-template.md",
+      "tags": [
+        "ecom-ops-ca",
+        "shared"
+      ]
+    },
+    {
+      "id": "shared-ops-checklist",
+      "title": "日常运营 SOP（周节奏）",
+      "file": "shared-ops-checklist.md",
+      "tags": [
+        "ecom-ops-ca",
+        "shared"
+      ]
+    }
+  ]
+}

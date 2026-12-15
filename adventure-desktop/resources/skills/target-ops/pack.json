@@ -1,0 +1,17 @@
+{
+  "id": "target-ops",
+  "name": "Target 运营官 · 渠道实例（Target Ops Agent）",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-14T18:49:48.305Z",
+  "description": "Target 运营官 · 渠道实例（Target Ops Agent）",
+  "entries": [
+    {
+      "id": "skill",
+      "title": "Target 运营官 · 渠道实例（Target Ops Agent）",
+      "file": "SKILL.md",
+      "tags": [
+        "target-ops"
+      ]
+    }
+  ]
+}

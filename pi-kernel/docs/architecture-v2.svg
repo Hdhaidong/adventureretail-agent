@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="880" viewBox="0 0 1080 880">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1a1f2e; }
+      .layer-label { font-size: 15px; font-weight: bold; fill: #4a5568; }
+      .box { rx: 8; ry: 8; stroke-width: 1.5; }
+      .mod-text { font-size: 13px; text-anchor: middle; }
+      .mod-sub { font-size: 10.5px; fill: #5a6472; text-anchor: middle; }
+      .band-title { font-size: 17px; font-weight: bold; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="880" fill="#f7f9fc"/>
+  <text x="540" y="34" text-anchor="middle" font-size="22" font-weight="bold">pi-kernel v2.0.0 · 纯 pi-durable 单栈内核架构</text>
+
+  <!-- ═══ 第5层 入口 ═══ -->
+  <rect x="40" y="56" width="880" height="78" rx="10" fill="#e8f4fd" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="56" y="80" class="layer-label">⑤ 入口层</text>
+  <rect x="150" y="66" width="180" height="56" class="box" fill="#ffffff" stroke="#2b6cb0"/>
+  <text x="240" y="90" class="mod-text" font-weight="bold">durable 控制台+面板</text>
+  <text x="240" y="108" class="mod-sub">panel-next · SSE 投影(:8901)</text>
+  <rect x="345" y="66" width="180" height="56" class="box" fill="#ffffff" stroke="#2b6cb0"/>
+  <text x="435" y="90" class="mod-text" font-weight="bold">agent-native REPL</text>
+  <text x="435" y="108" class="mod-sub">20 角色 configure 人设</text>
+  <rect x="540" y="66" width="180" height="56" class="box" fill="#ffffff" stroke="#2b6cb0"/>
+  <text x="630" y="90" class="mod-text" font-weight="bold">桌面壳 Electron</text>
+  <text x="630" y="108" class="mod-sub">审批 UI · 技能知识包内置</text>
+  <rect x="735" y="66" width="170" height="56" class="box" fill="#ffffff" stroke="#2b6cb0"/>
+  <text x="820" y="90" class="mod-text" font-weight="bold">控制协议 SDK</text>
+  <text x="820" y="108" class="mod-sub">prompt/steer/abort JSONL</text>
+
+  <!-- ═══ 第4层 装配根 ═══ -->
+  <rect x="40" y="150" width="880" height="58" rx="10" fill="#fdf6e3" stroke="#b7791f" stroke-width="2"/>
+  <text x="56" y="175" class="layer-label">④ 装配根</text>
+  <text x="480" y="186" text-anchor="middle" font-size="16" font-weight="bold" fill="#7b5b12">kernel-native —— 单一装配入口（声明式 options，编译期可见，无运行时插件寄生）</text>
+
+  <!-- ═══ 第3层 能力扩展 18 模块 ═══ -->
+  <rect x="40" y="224" width="880" height="298" rx="10" fill="#f0f5ff" stroke="#4c51bf" stroke-width="2"/>
+  <text x="56" y="248" class="layer-label">③ 能力扩展层 —— 18 个声明式模块（defineExtension 自带 tools/tasks，defineDoc 自持状态）</text>
+
+  <!-- 行1 Agent -->
+  <rect x="70" y="262" width="190" height="52" class="box" fill="#fff" stroke="#4c51bf"/>
+  <text x="165" y="284" class="mod-text" font-weight="bold">agent-runtime</text><text x="165" y="301" class="mod-sub">运行历史 defineDoc</text>
+  <rect x="272" y="262" width="190" height="52" class="box" fill="#fff" stroke="#4c51bf"/>
+  <text x="367" y="284" class="mod-text" font-weight="bold">agent-react</text><text x="367" y="301" class="mod-sub">defineTask 承载单次运行</text>
+  <rect x="474" y="262" width="190" height="52" class="box" fill="#fff" stroke="#4c51bf"/>
+  <text x="569" y="284" class="mod-text" font-weight="bold">agent-mesh</text><text x="569" y="301" class="mod-sub">委派·预算·深度刹车</text>
+  <rect x="676" y="262" width="230" height="52" class="box" fill="#fff" stroke="#4c51bf"/>
+  <text x="791" y="284" class="mod-text" font-weight="bold">marketplace + license</text><text x="791" y="301" class="mod-sub">卖插件:目录/授权门/发key</text>
+
+  <!-- 行2 治理与目标 -->
+  <rect x="70" y="324" width="190" height="52" class="box" fill="#fff" stroke="#c05621"/>
+  <text x="165" y="346" class="mod-text" font-weight="bold">goal</text><text x="165" y="363" class="mod-sub">objective·轮次·3轮阻断</text>
+  <rect x="272" y="324" width="190" height="52" class="box" fill="#fff" stroke="#c05621"/>
+  <text x="367" y="346" class="mod-text" font-weight="bold">approval-audit(升级协议)</text><text x="367" y="363" class="mod-sub">拒→指引→原样重试→人确认</text>
+  <rect x="474" y="324" width="190" height="52" class="box" fill="#fff" stroke="#c05621"/>
+  <text x="569" y="346" class="mod-text" font-weight="bold">sandbox-policy</text><text x="569" y="363" class="mod-sub">deny/ask/allow 命令策略</text>
+  <rect x="676" y="324" width="230" height="52" class="box" fill="#fff" stroke="#c05621"/>
+  <text x="791" y="346" class="mod-text" font-weight="bold">sandbox-provider</text><text x="791" y="363" class="mod-sub">local / docker 双实现</text>
+
+  <!-- 行3 工具与渠道 -->
+  <rect x="70" y="386" width="190" height="52" class="box" fill="#fff" stroke="#2f855a"/>
+  <text x="165" y="408" class="mod-text" font-weight="bold">coding-tools</text><text x="165" y="425" class="mod-sub">bash/file_*/路径监狱+diff</text>
+  <rect x="272" y="386" width="190" height="52" class="box" fill="#fff" stroke="#2f855a"/>
+  <text x="367" y="408" class="mod-text" font-weight="bold">channels</text><text x="367" y="425" class="mod-sub">WhatsApp/Telegram 真渠道</text>
+  <rect x="474" y="386" width="190" height="52" class="box" fill="#fff" stroke="#2f855a"/>
+  <text x="569" y="408" class="mod-text" font-weight="bold">mcp-client</text><text x="569" y="425" class="mod-sub">stdio/内存/HTTP(SSE)</text>
+  <rect x="676" y="386" width="230" height="52" class="box" fill="#fff" stroke="#2f855a"/>
+  <text x="791" y="408" class="mod-text" font-weight="bold">mailer · own-data</text><text x="791" y="425" class="mod-sub">SMTP/draft-gate · 端点契约</text>
+
+  <!-- 行4 数据与流程 -->
+  <rect x="70" y="448" width="190" height="52" class="box" fill="#fff" stroke="#805ad5"/>
+  <text x="165" y="470" class="mod-text" font-weight="bold">workflow</text><text x="165" y="487" class="mod-sub">状态机·守卫·历史回放</text>
+  <rect x="272" y="448" width="190" height="52" class="box" fill="#fff" stroke="#805ad5"/>
+  <text x="367" y="470" class="mod-text" font-weight="bold">data-bus(posture)</text><text x="367" y="487" class="mod-sub">topic 路由·403 允许清单</text>
+  <rect x="474" y="448" width="190" height="52" class="box" fill="#fff" stroke="#805ad5"/>
+  <text x="569" y="470" class="mod-text" font-weight="bold">data-delivery + store</text><text x="569" y="487" class="mod-sub">manifest 下达·增量·隔离</text>
+  <rect x="676" y="448" width="230" height="52" class="box" fill="#fff" stroke="#805ad5"/>
+  <text x="791" y="470" class="mod-text" font-weight="bold">pkg-manager + hot-reload</text><text x="791" y="487" class="mod-sub">三源分发·facet 热装契约</text>
+
+  <!-- ═══ 第2层 kernel/core 纯计算 ═══ -->
+  <rect x="40" y="538" width="880" height="70" rx="10" fill="#fdf2f2" stroke="#c53030" stroke-width="2"/>
+  <text x="56" y="562" class="layer-label">② 纯计算层 kernel/core（零依赖 TS，被扩展层复用；Codex 模式吸收区）</text>
+  <text x="480" y="590" text-anchor="middle" font-size="13" fill="#6b2b2b">ReAct 循环 runner · ModelClient(SSE/重试/failover) · Rollout(seq/半行容错) · Context(compact) · Session/Turn · control-rpc · experience</text>
+
+  <!-- ═══ 第1层 pi-durable ═══ -->
+  <rect x="40" y="624" width="880" height="74" rx="10" fill="#e6fffa" stroke="#2c7a7b" stroke-width="2.5"/>
+  <text x="56" y="650" class="layer-label">① 原语平台 = pi-durable（官方，唯一源头）</text>
+  <text x="480" y="678" text-anchor="middle" font-size="14" fill="#234e52">defineDoc(SQLite 先落盘·原子提交·迁移) · defineTask(任务图·中止·重启续跑) · defineExtension · conversation = agent loop · Harness</text>
+
+  <!-- 治理竖条 -->
+  <rect x="940" y="56" width="120" height="642" rx="10" fill="#fff5f5" stroke="#c53030" stroke-width="2"/>
+  <text x="1000" y="84" text-anchor="middle" font-size="14" font-weight="bold" fill="#c53030">治理栈</text>
+  <text x="1000" y="112" text-anchor="middle" font-size="11.5">草稿闸门</text>
+  <text x="1000" y="134" text-anchor="middle" font-size="11.5">审批三档</text>
+  <text x="1000" y="156" text-anchor="middle" font-size="11.5">自治三级</text>
+  <text x="1000" y="178" text-anchor="middle" font-size="11.5">成本护栏</text>
+  <text x="1000" y="200" text-anchor="middle" font-size="11.5">审计 JSONL</text>
+  <text x="1000" y="222" text-anchor="middle" font-size="11.5">session-roots</text>
+  <text x="1000" y="252" text-anchor="middle" font-size="11" fill="#9b2c2c">穿透 ③④ 层</text>
+  <text x="1000" y="270" text-anchor="middle" font-size="11" fill="#9b2c2c">一切写操作</text>
+  <text x="1000" y="288" text-anchor="middle" font-size="11" fill="#9b2c2c">过闸门</text>
+
+  <text x="480" y="736" text-anchor="middle" font-size="14" fill="#4a5568">数据流向:入口 → 装配根 → 扩展模块(自带状态) → 原语(SQLite)　·　治理栈竖切全部写路径</text>
+  <text x="480" y="762" text-anchor="middle" font-size="13" fill="#718096">验证:60 套件真 EXIT 0 · typecheck 0 · 生产入口零 Cordis　·　已吸收:Codex 6 构件 / DSH goal+审批升级 / OpenClaw 10 项+真实渠道 / 军需官四遗产+posture</text>
+  <text x="480" y="788" text-anchor="middle" font-size="13" fill="#718096">唯余短板:OS 级沙箱(Seatbelt/Landlock/restricted-token 层)　·　回退基线:git tag v1.3.0</text>
+  <text x="480" y="820" text-anchor="middle" font-size="12" fill="#a0aec0">插件形态已死:模块是平台一等公民(自持状态·声明契约)，不是寄生插件 —— 卖插件走 marketplace+license 市场层</text>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "id": "walmart-ops",
+  "name": "Walmart 运营官 · 渠道实例（Walmart Ops Agent）",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-14T18:49:48.308Z",
+  "description": "Walmart 运营官 · 渠道实例（Walmart Ops Agent）",
+  "entries": [
+    {
+      "id": "skill",
+      "title": "Walmart 运营官 · 渠道实例（Walmart Ops Agent）",
+      "file": "SKILL.md",
+      "tags": [
+        "walmart-ops"
+      ]
+    }
+  ]
+}

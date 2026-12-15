@@ -1,0 +1,17 @@
+{
+  "id": "wayfair-ops",
+  "name": "Wayfair 运营官 · 渠道实例（Wayfair Ops Agent）",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-14T18:49:48.311Z",
+  "description": "Wayfair 运营官 · 渠道实例（Wayfair Ops Agent）",
+  "entries": [
+    {
+      "id": "skill",
+      "title": "Wayfair 运营官 · 渠道实例（Wayfair Ops Agent）",
+      "file": "SKILL.md",
+      "tags": [
+        "wayfair-ops"
+      ]
+    }
+  ]
+}

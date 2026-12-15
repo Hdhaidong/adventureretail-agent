@@ -1,0 +1,130 @@
+// cli/agent-native-main.ts — 纯 pi-durable agent REPL(M3-3 消费方切换:替代 cli/agent-main.ts 的 Cordis 装配)。
+// 装配 = createNativeKernelApp(13 native 模块 + BYO 模型);对话 = durable 会话 root.submit + wait;
+// 工具 = registry 内全部 native 工具(mail/mesh/experience/package/mcp/data_*)随会话可用。
+// 模型经 env 注入(AGENT_MODEL_BASE_URL / AGENT_MODEL_NAME / AGENT_MODEL_API_KEY),缺省 faux(mock 回复可启动)。
+// 命令:/agents 角色清单 · /tools 已装工具 · /exit 退出;其余输入提交 durable 会话。
+
+import { createInterface } from 'node:readline'
+import { randomUUID } from 'node:crypto'
+import { join } from 'node:path'
+import { BACKGROUND_CONTEXT } from '@earendil-works/chord/context'
+import { createNativeKernelApp } from '../durable/kernel-native.ts'
+import { standardAgents } from '../host/standard-agents.ts'
+
+/** 本地 ollama 探测(1s 超时):可达则返回 OpenAI 兼容端点 + 首个模型 id */
+async function detectOllama(): Promise<{ baseUrl: string; model: string } | null> {
+  try {
+    const resp = await fetch('http://127.0.0.1:11434/v1/models', { signal: AbortSignal.timeout(1000) })
+    if (!resp.ok) return null
+    const body = (await resp.json()) as { data?: Array<{ id?: string }> }
+    const id = body.data?.[0]?.id
+    if (!id) return null
+    return { baseUrl: 'http://127.0.0.1:11434/v1', model: id }
+  } catch {
+    return null
+  }
+}
+
+async function main(): Promise<void> {
+  const stateDir = process.env.PI_KERNEL_STATE_DIR ?? '.pi-kernel-native-state'
+  let baseUrl = process.env.AGENT_MODEL_BASE_URL
+  let model = process.env.AGENT_MODEL_NAME
+  const apiKey = process.env.AGENT_MODEL_API_KEY
+
+  // 本地模型开箱:未配 env 时探测 ollama(11434),可达即用
+  if (!baseUrl || !model) {
+    const ollama = await detectOllama()
+    if (ollama) {
+      baseUrl = ollama.baseUrl
+      model = ollama.model
+      console.log(`[ollama] 检测到本地模型:${ollama.model}(自动接入)`)
+    }
+  }
+
+  const kernel = await createNativeKernelApp({
+    stateDir,
+    agents: standardAgents,
+    ...((baseUrl && model) ? { model: { baseUrl, model, ...(apiKey ? { apiKey } : {}) } } : {}),
+    mailer: { outboxDir: join(stateDir, 'outbox') },
+  })
+
+  console.log(`纯 pi-durable agent 已就绪(${standardAgents.length} 个角色 · durable 会话 + native 工具)`)
+  console.log(`模型:${baseUrl && model ? `${baseUrl} / ${model}` : 'faux(mock,设 AGENT_MODEL_* 或装 ollama 接真模型)'}`)
+  console.log('命令:/agents 角色清单 · /use <id> 切角色 · /tools 已装工具 · /exit 退出')
+
+  let current = standardAgents[0]!
+  // 人设切换 = 官方 per-conversation Agent(configure 一提交,instructions 进 pi.agent Doc)
+  await kernel.app.root.configure({ instructions: current.systemPrompt }, BACKGROUND_CONTEXT)
+  console.log(`当前角色:${current.id}(${current.role})`)
+
+  let seenEntries = 0
+  const rl = createInterface({ input: process.stdin, output: process.stdout })
+  rl.setPrompt('ar-native> ')
+  rl.prompt()
+  rl.on('line', (line) => {
+    void (async () => {
+      const t = line.trim()
+      if (!t) return
+      if (t === '/exit') {
+        await kernel.close()
+        process.exit(0)
+      }
+      if (t === '/agents') {
+        console.log(standardAgents.map((a) => `- ${a.id}  (${a.role})`).join('\n'))
+        console.log('(角色人设随 ReAct 本体迁移接入 durable 会话;当前为单会话全工具模式)')
+        return
+      }
+      if (t.startsWith('/use ')) {
+        const id = t.slice(5).trim()
+        const target = standardAgents.find((a) => a.id === id)
+        if (!target) {
+          console.log(`未知角色:${id}`)
+          return
+        }
+        await kernel.app.root.configure({ instructions: target.systemPrompt }, BACKGROUND_CONTEXT)
+        current = target
+        console.log(`已切换:${current.id}(${current.role})`)
+        return
+      }
+      if (t === '/tools') {
+        console.log('- mailer_send · mesh_list · experience_recall · package_list · processing_list')
+        console.log('- mcp_list / mcp_discover / mcp_call · batch_snapshot · telemetry_list')
+        console.log('- host_reload / host_list · agent_list / agent_run / agent_react_run · agent_pause / agent_resume')
+        console.log('- data_*(自研数据端点,配 key 才真调)')
+        return
+      }
+      try {
+        const sub = await kernel.app.root.submit({ type: 'input', content: t, requestId: randomUUID() }, BACKGROUND_CONTEXT)
+        await sub.wait(BACKGROUND_CONTEXT)
+        const page = await kernel.app.root.entries({ order: 'ascending' }, 200, undefined, BACKGROUND_CONTEXT)
+        const fresh = page.items.slice(seenEntries)
+        seenEntries = page.items.length
+        for (const e of fresh) {
+          if (e.kind === 'pi.user') continue
+          const text = (e.model ?? [])
+            .map((m) => {
+              const content = (m as { content?: unknown }).content
+              if (typeof content === 'string') return content
+              if (Array.isArray(content)) {
+                return content
+                  .map((p) => (p && typeof p === 'object' && (p as { type?: string }).type === 'text' ? String((p as { text?: string }).text ?? '') : ''))
+                  .filter(Boolean)
+                  .join('\n')
+              }
+              return ''
+            })
+            .filter((s: string) => s.length > 0)
+            .join('\n')
+          if (text) console.log(text)
+        }
+      } catch (error) {
+        console.error(`[error] ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`)
+      }
+    })().finally(() => rl.prompt())
+  })
+}
+
+main().catch((error) => {
+  console.error(error)
+  process.exit(1)
+})

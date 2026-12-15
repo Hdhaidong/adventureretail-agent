@@ -1,0 +1,17 @@
+{
+  "id": "buyer-pool-mining",
+  "name": "买手池挖掘（挂载入口）",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-14T18:49:48.290Z",
+  "description": "买手池挖掘（挂载入口）",
+  "entries": [
+    {
+      "id": "skill",
+      "title": "买手池挖掘（挂载入口）",
+      "file": "SKILL.md",
+      "tags": [
+        "buyer-pool-mining"
+      ]
+    }
+  ]
+}

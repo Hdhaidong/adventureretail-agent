@@ -1,0 +1,41 @@
+{
+  "id": "adventure-retail",
+  "name": "Adventure Retail Agent · 主索引",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-14T18:49:48.286Z",
+  "description": "Adventure Retail Agent · 主索引",
+  "entries": [
+    {
+      "id": "capability-ledger",
+      "title": "Adventure Retail · 能力台账",
+      "file": "capability-ledger.md",
+      "tags": [
+        "adventure-retail"
+      ]
+    },
+    {
+      "id": "roles",
+      "title": "Adventure Retail · 20 个 Agent 角色",
+      "file": "roles.md",
+      "tags": [
+        "adventure-retail"
+      ]
+    },
+    {
+      "id": "routes",
+      "title": "Adventure Retail · 三条技术路线",
+      "file": "routes.md",
+      "tags": [
+        "adventure-retail"
+      ]
+    },
+    {
+      "id": "skill",
+      "title": "Adventure Retail Agent · 主索引",
+      "file": "SKILL.md",
+      "tags": [
+        "adventure-retail"
+      ]
+    }
+  ]
+}
