@@ -74,6 +74,8 @@ PageHeader：侧栏触发按钮、标题、左侧/右侧插槽、窗口控制（
 > 侧栏 180–400px 拖拽 + 持久化（`ar_sidebar_width`）；折叠（`ar_sidebar_collapsed`）；会话区（全部/普通/批量 + 新建会话 + 列表，`/api/sessions`）；
 > 底部设置菜单（模型设置/智能体设置/外观/更多选项）+ 消息中心（`/api/notifications` + 全部已读）+ IM 状态（当前运行时未装配，如实显示）；
 > 徽标 dot / count / text（requests dot · notifications count · knowledge beta）。
+>
+> **2026-12-15 v1.1**（pi-kernel @ `7203e1c`；桌面版 v0.7.3 随包）：**真实路由归一**（History API：`/automation`、`/knowledge`、`/abilities`、`/batch-tasks`、`/settings/models|context|appearance|more`、`/workspace/ar/email|agents|scenes|design`、`/new-session/*`；`/skills`、`/plugins` 重定向 `/abilities`；旧 `?view=<id>` 兼容；控制台 SPA 深链回退）；**token 引导**（iframe `?token=` 收进 localStorage 并清理地址栏）；**主题最小契约** `theme.ts`（`data-theme-surface` ×7 + `ShellClassNames`）。
 
 | 维度 | 星轨（目标） | panel-next v1（12-15） | 后续迭代待办 |
 |---|---|---|---|
@@ -83,8 +85,8 @@ PageHeader：侧栏触发按钮、标题、左侧/右侧插槽、窗口控制（
 | 项目/会话区 | 有（过滤器 all/normal/batch + 新建项目 + 项目列表） | ✅ 会话区 全部/普通/批量 + 新建会话 + 列表（批量过滤诚实空态） | 项目模型（星轨项目组）后续 |
 | 底部栏 | 设置菜单 + 消息中心 + IM 状态 | ✅ 设置菜单 + 消息中心（未读徽标 + 全部已读）+ IM 未装配 | 接入 IM 通道后更新状态 |
 | 徽标 | beta / text / count（>99→99+） | ✅ dot / count / text（requests / notifications / beta） | — |
-| 路由 | 真实路由 `/automation`、`/knowledge`、`/abilities`、`/batch-tasks`、`/settings/<tab>`、`/workspace/<pluginId>/<viewId>`、`/new-session/<cwd>` | `?view=<id>` | 后续归一 |
-| 主题契约 | region / component override / surface / classNames / 三层结构 | 无 | 后续 |
+| 路由 | 真实路由 `/automation`、`/knowledge`、`/abilities`、`/batch-tasks`、`/settings/<tab>`、`/workspace/<pluginId>/<viewId>`、`/new-session/<cwd>` | ✅ History API 真实路径（`/settings/models|context|appearance|more`、`/workspace/ar/*`）+ 旧 `?view=` 兼容 + SPA 深链回退 | — |
+| 主题契约 | region / component override / surface / classNames / 三层结构 | ✅ 最小契约：`data-theme-surface` ×7 + `ShellClassNames`（region / component override / 装饰层后续） | region / component override / ThemeSurface 装饰层 |
 
 ## 四、总原则
 
