@@ -1,6 +1,6 @@
-# Adventure Retail 品牌客户端首发宣传 · 小红书笔记（中英双版）
+# Adventureretail 品牌客户端首发宣传 · 小红书笔记（中英双版）
 
-- 项目：adventure-brand-agent（Adventure Retail 品牌客户端 · PI 路线）
+- 项目：adventure-brand-agent（Adventureretail 品牌客户端 · PI 路线）
 - 日期：2026-10-18
 - 场景：职场/学习（S9 即用工具 · 收藏导向），半干货型正文
 - 人设：Haydon；标签 #AdventureRetail #AdventureRetail出海

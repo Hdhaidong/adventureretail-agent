@@ -1,4 +1,4 @@
-﻿# Adventure Retail agent - main branch sync via GitHub API (git smart-HTTP blocked networks)
+# Adventureretail agent - main branch sync via GitHub API (git smart-HTTP blocked networks)
 # Mirrors local HEAD's tracked files onto origin/<Branch> as ONE sync commit via gh api.
 # Usage: powershell -ExecutionPolicy Bypass -File push-main-via-gh-api.ps1 [-Repo owner/name] [-Branch main] [-Message "..."]
 # Requires: gh CLI authenticated (user's own credentials - the agent holds none).

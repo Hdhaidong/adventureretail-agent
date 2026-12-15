@@ -1,4 +1,4 @@
-# Adventure Retail agent · Kernel（PI DUA）v2.1.0
+# Adventureretail agent · Kernel（PI DUA）v2.1.0
 
 **不带业务的 agent 内核**。运行时：`earendil-works/pi`（MIT，PI 1.3.0 实测）。
 业务能力 = 另行挂载的技能包（放入 `.pi/skills/` 或 `~/.agents/skills/` 后 `/reload`）。

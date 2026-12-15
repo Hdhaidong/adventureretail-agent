@@ -1,4 +1,4 @@
-# durable-host · Adventure Retail agent 持久层宿主（EXPERIMENTAL 脚手架）
+# durable-host · Adventureretail agent 持久层宿主（EXPERIMENTAL 脚手架）
 
 **日期**：2026-12-13　**状态**：脚手架（**未安装未运行**——需要 `npm install` + 模型 key）
 **作用**：PI DUA 内核的持久层起点——SQLite 会话/任务、崩溃恢复、（下一步）任务图 = 多智能体协作（吴恩达模式④）与说明书「Swarm」承诺的 PI 落地载体。

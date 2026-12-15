@@ -1,4 +1,4 @@
-// Adventure Retail agent - durable scheduler (durable signals route, keyless-testable)
+// Adventureretail agent - durable scheduler (durable signals route, keyless-testable)
 // Self-re-arming cron built on pi-durable defineTask + sleepUntil + tx.createTask (verified against
 // installed 1.10.0 typings types.d.ts/tasks.d.ts/harness\types.d.ts, 2026-12-13).
 //

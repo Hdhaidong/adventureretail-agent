@@ -182,7 +182,7 @@ Extension」,品牌装配切换至新底座。
 
 ## v0.9.0 — 2026-10-17
 
-**品牌首发:Adventure Retail 品牌客户端**(pi-kernel v2 底座 + 品牌外壳,
+**品牌首发:Adventureretail 品牌客户端**(pi-kernel v2 底座 + 品牌外壳,
 不带业务插件;对外口径「开箱即用 + 能力持续更新」,500 RMB 预算框首发)。
 
 - 新增 `plugins/capability-runtime.ts`:首发 MVP 三件套 —— 数据下拉(data_pull)
@@ -213,7 +213,7 @@ ctx.ui(confirm|notify) / hasUI / AgentToolResult 在 1.3.0 中签名全部兼容
 - 移除 trial 实验脚本(trial:store-connections / capability-market /
   data-providers)及 trial/ 目录 —— 品牌产品线不带业务实验面
 - 建立 `adventure-brand-agent` 分支:品牌 agent 首发产品开发线
-  (pi-kernel v2 底座 + Adventure Retail 品牌外壳,不含业务插件)
+  (pi-kernel v2 底座 + Adventureretail 品牌外壳,不含业务插件)
 
 ## v0.7.0 — 2026-08-26
 

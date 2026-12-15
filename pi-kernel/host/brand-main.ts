@@ -1,4 +1,4 @@
-// Adventure Retail 品牌客户端启动入口:npm run brand
+// Adventureretail 品牌客户端启动入口:npm run brand
 // PLAN-v3 M1:切换 durable 底座装配;M3:控制台以投影形式接回(durable/projections.ts)。
 import { createCliApp, loadBrandEnvFile } from '../cli/cli-app.ts'
 

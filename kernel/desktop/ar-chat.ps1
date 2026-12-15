@@ -1,4 +1,4 @@
-﻿# Adventure Retail agent - GUI shell v1 (chat-style window, one-shot pi calls)
+# Adventureretail agent - GUI shell v1 (chat-style window, one-shot pi calls)
 # L1 default (read-only); checkbox switches to L2 (material write). Output appends in-window.
 # Prereq: model channel configured. No credentials touched.
 param([string]$Tenant = '')
@@ -6,11 +6,12 @@ param([string]$Tenant = '')
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 
-$repo  = 'C:\Users\HD\adventure-retail'
-$piCli = 'C:\Users\HD\.pi\agent\bin\pi.ps1'
+$repo  = Split-Path -Parent $PSScriptRoot
+if ($env:AR_REPO) { $repo = $env:AR_REPO }
+$piCli = @((Join-Path $repo '.pi\agent\bin\pi.ps1'), (Join-Path $env:USERPROFILE '.pi\agent\bin\pi.ps1')) | Where-Object { Test-Path $_ } | Select-Object -First 1
 
 $form = New-Object System.Windows.Forms.Form
-$form.Text = 'Adventure Retail Agent - Chat (GUI shell v1)'
+$form.Text = 'Adventureretail Agent - Chat (GUI shell v1)'
 $form.Size = New-Object System.Drawing.Size(720, 560)
 $form.StartPosition = 'CenterScreen'
 
@@ -18,7 +19,7 @@ $out = New-Object System.Windows.Forms.TextBox
 $out.Multiline = $true; $out.ReadOnly = $true; $out.ScrollBars = 'Vertical'
 $out.Font = New-Object System.Drawing.Font('Consolas', 9)
 $out.Size = New-Object System.Drawing.Size(690, 380); $out.Location = New-Object System.Drawing.Point(10, 10)
-$out.Text = 'Adventure Retail Agent ready.' + [Environment]::NewLine + 'Engine: L1 (read-only). Type a task and press Send.'
+$out.Text = 'Adventureretail Agent ready.' + [Environment]::NewLine + 'Engine: L1 (read-only). Type a task and press Send.'
 
 $in = New-Object System.Windows.Forms.TextBox
 $in.Multiline = $true

@@ -1,4 +1,4 @@
-# AR Console · panel-next（前端原型）
+# Adventureretail Agent · panel-next（前端原型）
 
 > Vite + React 18 + TypeScript + Tailwind 原型，复用现有 PI 控制台 `/api`（Vite 代理到 `127.0.0.1:8901`）。
 

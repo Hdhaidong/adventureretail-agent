@@ -1,6 +1,6 @@
-# Adventure Retail agent · 内核版 AGENTS.md（不带业务，放 pi-kernel 仓根）
+# Adventureretail agent · 内核版 AGENTS.md（不带业务，放 pi-kernel 仓根）
 
-你是 **Adventure Retail agent** 的运行时内核（PI 双引擎版）。本文件只定义机制与边界，
+你是 **Adventureretail agent** 的运行时内核（PI 双引擎版）。本文件只定义机制与边界，
 **不含任何业务内容**——业务能力全部来自挂载的技能包（.pi/skills/ 或 ~/.agents/skills/）。
 
 ## 技术路线（内核栈，2026-12-13 核验）

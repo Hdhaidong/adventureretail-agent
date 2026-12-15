@@ -1,4 +1,4 @@
-﻿# Adventure Retail agent - Swarm orchestrator (pattern-4 multi-agent, process level)
+# Adventureretail agent - Swarm orchestrator (pattern-4 multi-agent, process level)
 # Spawns N parallel L1 read-only sessions, one per task line, collects outputs.
 # This is the Windows落地 of the manual's "Swarm 3-64" promise (durable task graph is the v2 path).
 #

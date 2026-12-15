@@ -1,4 +1,4 @@
-// Adventure Retail 桌面客户端 · 浏览器能力宿主(cap-1)。
+// Adventureretail 桌面客户端 · 浏览器能力宿主(cap-1)。
 // 以 Electron 隐藏 BrowserWindow 实现 pi-kernel BrowserHost 协议:
 // 单例窗口懒创建、空闲自动销毁;页面交互经 webContents.executeJavaScript,
 // 参数全部 JSON 序列化注入,不做字符串拼接(防脚本注入)。
@@ -88,7 +88,7 @@ export function createElectronBrowserHost(opts: ElectronBrowserHostOptions): Bro
       show: false,
       width: 1280,
       height: 800,
-      title: 'Adventure Retail · Browser',
+      title: 'Adventureretail · Browser',
       webPreferences: {
         sandbox: true,
         contextIsolation: true,

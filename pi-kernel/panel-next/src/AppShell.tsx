@@ -202,10 +202,10 @@ export function AppShell({ view, onNavigate, children, classNames }: AppShellPro
                 <NavIcon name="collapse" size={16} />
               </button>
               <div className={cx('app-brand', classNames?.topBarBrand)}>
-                <div className="app-brand-mark">AR</div>
+                <div className="app-brand-mark">AD</div>
                 <div className="app-brand-text">
-                  <span className="app-brand-name">Adventure Retail</span>
-                  <span className="app-brand-sub">Console</span>
+                  <span className="app-brand-name">Adventureretail</span>
+                  <span className="app-brand-sub">Agent</span>
                 </div>
               </div>
             </div>

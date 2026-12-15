@@ -1,4 +1,4 @@
-// Adventure Retail agent - KERNEL Panel Server (pure agent, NO business)
+// Adventureretail agent - KERNEL Panel Server (pure agent, NO business)
 // Serves the business-free kernel panel with live runtime status.
 // Usage: node kernel-server.mjs  -> http://localhost:8901
 // Paths derive from this script's location, so the same file works in the

@@ -1,4 +1,4 @@
-# Adventure Retail Agent - Native Panel v2.0 (kernel edition, business-free)
+# Adventureretail Agent - Native Panel v2.0 (kernel edition, business-free)
 # Live: PI runtime, kernel version, model channel, mounted skill packs, web panel, git, session activity.
 # Status comes from the RUNTIME ONLY (local mounts + VERSION file) - no business ledger, no pack names hard-coded.
 # Usage:
@@ -87,7 +87,7 @@ if ($NoGui) {
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 $form = New-Object System.Windows.Forms.Form
-$form.Text = 'Adventure Retail Agent - Native Panel v2.0 (kernel)'
+$form.Text = 'Adventureretail Agent - Native Panel v2.0 (kernel)'
 $form.Size = New-Object System.Drawing.Size(650, 700)
 $form.StartPosition = 'CenterScreen'
 $form.FormBorderStyle = 'FixedDialog'

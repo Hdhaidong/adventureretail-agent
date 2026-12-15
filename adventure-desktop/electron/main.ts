@@ -1,4 +1,4 @@
-// Adventure Retail 桌面客户端主进程(M2):Electron 壳 + pi 内核 durable 底座 + 桌面壳(左侧栏)。
+// Adventureretail 桌面客户端主进程(M2):Electron 壳 + pi 内核 durable 底座 + 桌面壳(左侧栏)。
 // 对外口径:开箱即用 · 能力持续更新的品牌 agent(底座名词仅内部使用)。
 //
 // 启动流程:app ready → 启动内核(控制台端口系统分配 + 随机会话 token)
@@ -258,7 +258,7 @@ async function boot(): Promise<void> {
   win = new BrowserWindow({
     width: 1440,
     height: 900,
-    title: 'Adventure Retail',
+    title: 'Adventureretail',
     autoHideMenuBar: true,
     webPreferences: {
       preload: join(import.meta.dirname, 'preload.cjs'),
@@ -325,7 +325,7 @@ app.whenReady().then(() => {
   boot().catch((error: unknown) => {
     const message = String(error)
     console.error(`[adventure-desktop] 启动失败:${message}`)
-    dialog.showErrorBox('Adventure Retail', `启动失败:${message}`)
+    dialog.showErrorBox('Adventureretail', `启动失败:${message}`)
     app.quit()
   })
 })

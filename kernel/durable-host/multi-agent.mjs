@@ -1,4 +1,4 @@
-// Adventure Retail agent - durable MULTI-AGENT task graph (pattern-4, keyless-testable)
+// Adventureretail agent - durable MULTI-AGENT task graph (pattern-4, keyless-testable)
 // Verified against installed pi-durable 1.10.0 typings (2026-12-13):
 //   tx.createTask(task, input, { ownership: { kind: "task", taskId } })   -> child tasks owned by orchestrator
 //   NextTaskState waiting { status:"waiting", phase, on: TaskId[], policy: "allSettled" }  -> graph join

@@ -30,7 +30,7 @@ AR_CONSOLE_URL=http://127.0.0.1:8901
 { "baseUrl": "http://127.0.0.1:8901" }
 ```
 
-菜单 **Adventure Retail → 连接设置…** 可改地址（会先做健康检查）。
+菜单 **Adventureretail → 连接设置…** 可改地址（会先做健康检查）。
 
 ## 行为
 

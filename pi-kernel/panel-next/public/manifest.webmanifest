@@ -1,6 +1,6 @@
 {
-  "name": "Adventure Retail Console",
-  "short_name": "AR Console",
+  "name": "Adventureretail Agent",
+  "short_name": "AD Agent",
   "description": "PI 底座投影 · 只读控制台",
   "start_url": "/",
   "scope": "/",

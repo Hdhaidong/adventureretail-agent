@@ -62,7 +62,7 @@ import type { DurableConsole } from '../durable/projections.ts'
 
 export const ADVENTURE_RETAIL_BRAND = {
   mark: 'AR',
-  name: 'Adventure Retail',
+  name: 'Adventureretail',
   tagline: 'Console · 开箱即用 · 能力持续更新',
 } as const
 

@@ -1,4 +1,4 @@
-// Adventure Retail agent - durable harness host (EXPERIMENTAL scaffold)
+// Adventureretail agent - durable harness host (EXPERIMENTAL scaffold)
 // Source of API usage: earendil-works/pi packages/durable/README.md quickstart (read via GitHub blob, 2026-12-13).
 // NOT INSTALLED yet: run `npm install` in this directory first (pinned: pi-durable 1.10.0 stack).
 // Red line: NO tools registered - conversation-only host (material outputs are written by the L2 CLI route,

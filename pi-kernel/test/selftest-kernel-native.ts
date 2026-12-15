@@ -49,7 +49,7 @@ async function main(): Promise<void> {
   ok((await kernel.telemetry.count()) === 0, 'telemetry 缺省应不采集')
 
   // 6. durable 会话全链(submit → faux 模型 → entries 读回)
-  kernel.faux!.setResponses([fauxAssistantMessage('你好,我是 Adventure Retail 助手')])
+  kernel.faux!.setResponses([fauxAssistantMessage('你好,我是 Adventureretail 助手')])
   const sub = await kernel.app.root.submit({ type: 'input', content: '你好', requestId: randomUUID() }, BACKGROUND_CONTEXT)
   await sub.wait(BACKGROUND_CONTEXT)
   const page = await kernel.app.root.entries({ order: 'ascending' }, 50, undefined, BACKGROUND_CONTEXT)
@@ -65,7 +65,7 @@ async function main(): Promise<void> {
   const assistantTexts = page.items
     .filter((e) => e.kind !== 'pi.user')
     .map((e) => (e.model ?? []).map((m) => messageText(m)).filter(Boolean).join('\n'))
-  ok(assistantTexts.some((t) => t.includes('Adventure Retail 助手')), 'durable 会话应跑通并读回助手回复')
+  ok(assistantTexts.some((t) => t.includes('Adventureretail 助手')), 'durable 会话应跑通并读回助手回复')
 
   // 7. 重开持久(experience 跨重启)
   await kernel.close()

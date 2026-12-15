@@ -28,4 +28,4 @@
 ## 版本
 
 - base 3.0.0（2026-12-15）：单一项目 = kernel 1.3（PI DUA）+ pi-kernel（panel-next v1.1）+ adventure-desktop v0.7.3
-- 业务示例（Adventure Retail）：私仓 `Hdhaidong/adventureretail-skills`
+- 业务示例（Adventureretail）：私仓 `Hdhaidong/adventureretail-skills`

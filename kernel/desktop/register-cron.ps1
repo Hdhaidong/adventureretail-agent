@@ -1,4 +1,4 @@
-# Adventure Retail agent - Windows cron registration (OpenWorkers-style scheduled runs)
+# Adventureretail agent - Windows cron registration (OpenWorkers-style scheduled runs)
 # Registers per-user Scheduled Tasks that run the agent engine on a cadence, writing outputs to repo.
 # No admin needed (per-user tasks). Agent never touches credentials; tasks run with YOUR user.
 #
@@ -57,7 +57,7 @@ $cmd = "-NoProfile -ExecutionPolicy Bypass -File `"$launcher`" -Engine $Engine -
 
 $action = New-ScheduledTaskAction -Execute $ps -Argument "-NoProfile -ExecutionPolicy Bypass -Command `"$cmd`""
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -DontStopIfGoingOnBatteries -AllowStartIfOnBatteries
-Register-ScheduledTask -TaskName $Name -Action $action -Trigger $trigger -Settings $settings -Description "Adventure Retail agent cron ($Engine)" | Out-Null
+Register-ScheduledTask -TaskName $Name -Action $action -Trigger $trigger -Settings $settings -Description "Adventureretail agent cron ($Engine)" | Out-Null
 Write-Output ("registered: " + $Name + "  [" + $Cadence + " @ " + $At + "]  engine=" + $Engine)
 Write-Output ("outputs -> " + $runDir)
 Write-Output 'NOTE: cron runs headless; model channel must be available at run time (key configured or magpie up).'

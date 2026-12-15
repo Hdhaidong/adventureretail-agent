@@ -1,4 +1,4 @@
-# Adventure Retail · 标准 Agent 角色目录（标准仓）
+# Adventureretail · 标准 Agent 角色目录（标准仓）
 
 > 把「20 个 agent 角色」从「已定义」推到「可运行」的载体包。
 > 只依赖 pi-kernel 的声明式 `AgentDefinition` 类型与 agent-host 机制；**零底座污染**（pi-kernel 仍是纯标准底座）。

@@ -1,4 +1,4 @@
-// Adventure Retail 桌面客户端 · 计算机操作能力宿主(cap-2)。
+// Adventureretail 桌面客户端 · 计算机操作能力宿主(cap-2)。
 // 截屏:Electron desktopCapturer(物理像素,与鼠标坐标系统一致);
 // 键鼠:常驻 PowerShell 进程执行 user32(mouse_event/keybd_event/SendInput),
 //      首次 Add-Type 编译一次,后续 stdin/stdout 按 JSON 行协议一问一答(串行队列防交错)。

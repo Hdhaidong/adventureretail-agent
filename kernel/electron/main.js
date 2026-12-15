@@ -44,7 +44,7 @@ function getStatus() {
 function createWindow() {
   win = new BrowserWindow({
     width: 900, height: 620,
-    title: 'Adventure Retail Agent - Kernel',
+    title: 'Adventureretail Agent - Kernel',
     webPreferences: { preload: path.join(__dirname, 'preload.js') }
   });
   win.loadFile('index.html');

@@ -62,7 +62,7 @@ async function createWindow() {
     height: 820,
     minWidth: 980,
     minHeight: 640,
-    title: 'Adventure Retail',
+    title: 'Adventureretail',
     backgroundColor: '#0a0a0c',
     autoHideMenuBar: false,
     webPreferences: {
@@ -106,7 +106,7 @@ async function createWindow() {
 function buildMenu() {
   const template = [
     {
-      label: 'Adventure Retail',
+      label: 'Adventureretail',
       submenu: [
         { label: '重新加载', accelerator: 'CmdOrCtrl+R', click: () => mainWindow?.webContents.reload() },
         { label: '连接设置…', click: () => openSettings() },

@@ -2,7 +2,7 @@
   "name": "ar-desktop",
   "version": "0.1.0",
   "private": true,
-  "description": "Adventure Retail 桌面壳（Electron）",
+  "description": "Adventureretail 桌面壳（Electron）",
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
@@ -16,7 +16,7 @@
   },
   "build": {
     "appId": "com.adventureretail.console",
-    "productName": "Adventure Retail",
+    "productName": "Adventureretail",
     "directories": {
       "output": "release"
     },

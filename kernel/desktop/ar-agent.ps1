@@ -1,4 +1,4 @@
-# Adventure Retail Agent - Desktop launcher menu (PI DUA kernel, business-free)
+# Adventureretail Agent - Desktop launcher menu (PI DUA kernel, business-free)
 # Called by the desktop .cmd. ASCII-safe console output.
 # Paths derive from this script's location: works in the dev repo and in an
 # extracted kernel package (desktop/ -> package root with .pi/skills + VERSION).
@@ -20,7 +20,7 @@ if (-not $piCli) {
 function Show-Header {
   Clear-Host
   Write-Host '=============================================' -ForegroundColor DarkCyan
-  Write-Host '  Adventure Retail Agent  (PI DUA kernel)'    -ForegroundColor Cyan
+  Write-Host '  Adventureretail Agent  (PI DUA kernel)'    -ForegroundColor Cyan
   Write-Host "  kernel: v$kernel | runtime: pi $piVer | no business layer" -ForegroundColor Gray
   Write-Host '=============================================' -ForegroundColor DarkCyan
   Write-Host ''

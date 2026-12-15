@@ -1,10 +1,10 @@
 {
-  "name": "adventure-desktop",
+  "name": "adventureretail-desktop",
   "version": "0.7.3",
   "private": true,
   "type": "module",
-  "description": "Adventure Retail 桌面客户端 · 开箱即用 · 能力持续更新",
-  "author": "Adventure Retail",
+  "description": "Adventureretail Agent 桌面客户端 · 开箱即用 · 能力持续更新",
+  "author": "Adventureretail",
   "main": "boot.mjs",
   "scripts": {
     "dev": "electron .",
@@ -23,3 +23,4 @@
     "jiti": "^2.7.0"
   }
 }
+

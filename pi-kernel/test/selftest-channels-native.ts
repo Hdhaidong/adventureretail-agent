@@ -47,7 +47,7 @@ function main(): void {
       providers: [new WhatsAppProvider('tok', 'phone123'), new TelegramProvider('bot123')],
       fetchImpl: fakeFetch,
     })
-    const w = await ch.send({ channel: 'whatsapp', to: '12025550123', text: '您好,我们是 Adventure Retail 供应商' })
+    const w = await ch.send({ channel: 'whatsapp', to: '12025550123', text: '您好,我们是 Adventureretail 供应商' })
     ok(w.status === 'sent' && w.providerMessageId === 'wamid.test123', 'WhatsApp 应发送并取回消息 id')
     const t = await ch.send({ channel: 'telegram', to: '98765', text: '询价跟进' })
     ok(t.status === 'sent' && t.providerMessageId === '42', 'Telegram 应发送并取回消息 id')

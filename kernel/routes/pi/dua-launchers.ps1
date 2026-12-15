@@ -1,4 +1,4 @@
-# Adventure Retail agent - PI DUA launcher
+# Adventureretail agent - PI DUA launcher
 # L1 = standard engine (read-only: no write, no bash)  |  L2 = high-performance engine (read/edit/write, no bash)
 # Usage:
 #   pwsh -File routes\pi\dua-launchers.ps1 -Engine L1 -Task "your task"

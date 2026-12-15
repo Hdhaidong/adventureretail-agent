@@ -1,4 +1,4 @@
-// cli/cli-main.ts — Adventure Retail 品牌 agent · code 版入口(npm run cli)。
+// cli/cli-main.ts — Adventureretail 品牌 agent · code 版入口(npm run cli)。
 // 交互式 REPL:自然语言对话 + slash 命令(命令面实现在 cli/slash.ts,headless 测试可导入复用)。
 // 写工具触发审批闸门时,终端内 y/N 交互确认(PK-1 红线:AI 仅草稿,人工点头才执行)。
 // 内核 = pi-kernel durable(先落盘再执行/重开续跑);面板投影默认 8901(与 WebUI 版 8900 平行)。

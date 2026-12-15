@@ -1,6 +1,6 @@
 // extensions/browser.ts — 浏览器能力(durable Extension,desktop cap-1)。
 // 工具定义与宿主实现解耦:本文件只定义 browser_* 工具集与 BrowserHost 协议,
-// Electron 隐藏窗口等宿主实现由装配方注入(Adventure Retail 桌面客户端)。
+// Electron 隐藏窗口等宿主实现由装配方注入(Adventureretail 桌面客户端)。
 // 只读工具(navigate/read/snapshot/screenshot)免审;交互工具(click/type)进写名单,
 // 经 autonomy(observe 拦截 / draft 审批 / act 免审)统一管控,执行结果全程审计留痕。
 

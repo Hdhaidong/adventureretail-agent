@@ -4,7 +4,7 @@
 
 本仓 = 标准仓：**只包含无业务的原生自研 agent**（内核 / 模型通道 / 技能挂载 / 双引擎 / durable / 面板 / 桌面壳）。
 业务能力不内置 —— 通过技能包注入（`kernel/.pi/skills/` 或桌面 `resources/skills`）。
-Adventure Retail 的业务技能包单独在私仓 `Hdhaidong/adventureretail-skills`。
+Adventureretail 的业务技能包单独在私仓 `Hdhaidong/adventureretail-skills`。
 
 ## 组成
 

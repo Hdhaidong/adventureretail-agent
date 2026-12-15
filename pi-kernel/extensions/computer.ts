@@ -1,6 +1,6 @@
 // extensions/computer.ts — 计算机操作能力(durable Extension,desktop cap-2)。
 // 工具定义与宿主实现解耦:本文件只定义 computer_* 工具集与 ComputerHost 协议,
-// Windows 键鼠/截屏等宿主实现由装配方注入(Adventure Retail 桌面客户端)。
+// Windows 键鼠/截屏等宿主实现由装配方注入(Adventureretail 桌面客户端)。
 // 截屏为只读免审;点击/输入/按键/滚动均直接作用于用户桌面,全部进写名单,
 // 经 autonomy(observe 拦截 / draft 审批 / act 免审)统一管控,执行结果全程审计留痕。
 

@@ -1,4 +1,4 @@
-# Adventure Retail Agent - one-click installer / repairer (pure agent kernel, no business layer)
+# Adventureretail Agent - one-click installer / repairer (pure agent kernel, no business layer)
 # Aligns with ChatGPT-desktop "works out of the box" expectation.
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File install-ar-agent.ps1            (install/verify)
@@ -18,7 +18,7 @@ function Check([string]$name, [bool]$cond, [string]$hint) {
   else { Write-Output ("[FAIL] " + $name + "  -> " + $hint); $script:bad++ }
 }
 
-Write-Output '=== Adventure Retail Agent installer (kernel) ==='
+Write-Output '=== Adventureretail Agent installer (kernel) ==='
 
 # 1. Node >= 22.19
 $nodeOk = $false
