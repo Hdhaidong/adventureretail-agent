@@ -82,4 +82,5 @@
 - **签名**：未签（`electron-builder.yml` 的 `signAndEditExecutable:false`），签名钩子流程就绪。
 - **自动更新**：未接线（无 electron-updater 依赖、无 autoUpdater 代码；latest.yml 只是 electron-builder 元数据）。
 - **任务 / 自动化 UI**：AR 桌面包 UI 未暴露（见第二节注）；内核/脚本层能力存在，不可写作桌面面板功能。
-- 矩阵其余维度（生态/文档/沙箱）无新变化。
+- **面板 v1 / v1.1**（12-15）：desktop v0.7.2/v0.7.3 随包（内部试用版）——星轨式侧栏 4+4+工作区视图、拖拽/折叠/会话区/底栏、真实路由 + SPA 回退、token 引导、主题最小契约（`data-theme-surface` ×7 + `ShellClassNames`）；legacy `panel/**` 自 v0.7.1 起剔除。
+- **无业务口径**：内核底座无业务视图/无 CRM 入口；桌面发行包内置 14 个技能知识包（`resources/skills`），pi-kernel 源码仍保留 CRM 投影等业务插件支撑代码（默认不暴露）；纯内核包为 `ar-kernel-1.3.zip`。矩阵其余维度（生态/文档/沙箱）无新变化。

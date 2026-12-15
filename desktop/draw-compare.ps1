@@ -40,7 +40,7 @@ foreach ($c in $cols) {
 
 # Feature rows
 $features = @(
-  @{dim='UI Form'; scores=@('Astravia sidebar 4+4 (v1)','Native chat GUI','Web dashboard + SSE logs','Web GUI')},
+  @{dim='UI Form'; scores=@('Astravia sidebar 4+4 + routes (v1.1)','Native chat GUI','Web dashboard + SSE logs','Web GUI')},
   @{dim='Model Channel'; scores=@('Multi-provider (any)','Built-in (zero config)','Self-hosted proxy','DeepSeek bound')},
   @{dim='Permission System'; scores=@('Whitelist + AGENTS.md','Cloud sandbox','V8 isolate','Native sandbox+approval')},
   @{dim='Persistence'; scores=@('pi-durable 1.10.0 SQLite','Cloud memory','PostgreSQL + D1','Session files')},
@@ -85,7 +85,7 @@ $g.DrawString('Gray = Neutral', $fN, $bm, 665, $y+5)
 # Summary boxes
 $y += 35
 $summary = @(
-  @{x=20; title='AR Kernel Advantage'; items=@('Provider-neutral models','durable persistence','Business skill packs','Data sovereignty','Task graph (keyless E2E)','NSIS installer (v0.7.2 trial)'); color=$bb},
+  @{x=20; title='AR Kernel Advantage'; items=@('Provider-neutral models','durable persistence','Business skill packs','Data sovereignty','Task graph (keyless E2E)','NSIS installer (v0.7.3 trial)'); color=$bb},
   @{x=310; title='ChatGPT Advantage'; items=@('Zero config','Native GUI','Voice/multimodal','Account sync','Auto-update','Signed installer'); color=$bg},
   @{x=600; title='OpenWorkers Advantage'; items=@('SSE log streaming','Multi-tenant','Cron scheduling','V8 isolation','HTTP endpoints','PostgreSQL/D1'); color=$by},
   @{x=890; title='DSH Advantage'; items=@('Native sandbox+approval','Native subagents','Office suite','Web search/fetch','Web GUI','schedule_create'); color=$bp}

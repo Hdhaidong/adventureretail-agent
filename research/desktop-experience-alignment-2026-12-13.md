@@ -50,6 +50,15 @@
 
 **竞品布局（12-13 案头，未复核）**：ChatGPT Desktop = 侧栏会话历史 + 聊天区；DSH Web GUI = 会话 + 工具流；OpenWorkers = Web dashboard + SSE 日志。2026-12-15 本机 web_search/web_fetch 不可用，未在线复核竞品。
 
+## 三·补、2026-12-15 晚间更新（面板 v1 / v1.1 随桌面版发布）
+
+- 桌面客户端最新：**v0.7.3**（内嵌 pi-kernel panel-next v1.1；**内部试用版·不对外**，不签名/不要证书）
+  - 面板 v1（`b41fae2`）：星轨 4 常驻 + 4 更多 + 工作区扩展视图、去 pin、侧栏 180–400 拖拽 + 持久化、折叠、会话区（全部/普通/批量）、底栏（设置菜单/消息中心/IM 未装配）、badge dot/count/text、Automation 面板可操作
+  - 面板 v1.1（`7203e1c`）：真实路由（History API）+ SPA 深链回退 + `/skills` `/plugins` 重定向 + 旧 `?view=` 兼容；token URL 引导；主题最小契约（`data-theme-surface` ×7 + `ShellClassNames`）
+  - v0.7.1 起剔除 legacy `panel/**`（无 CRM 残留）
+- **无业务版本口径**：内核底座无业务视图/无 CRM 入口；但桌面发行包（v0.7.0+）内置 **14 个技能知识包**（`resources/skills`），且 pi-kernel 源码仍保留 CRM 投影等业务插件支撑代码（默认不暴露、未装配）。纯内核包 = `ar-kernel-1.3.zip`（不带技能包、无业务 UI/词）
+- 竞品对比更新到面板 v1.1：见 `docs/competitor-panel-comparison.png` 与 `docs/panel-layout-2026-12-15.md` 第六节
+
 ## 四、结论（2026-12-15）
 
 原 11 项体验表：8 ✅ / 2 ⚠️（首次打开 / 界面形态）/ 1 ⏳（签名）；自动更新 ⬜、语音 P3 仍待办。
