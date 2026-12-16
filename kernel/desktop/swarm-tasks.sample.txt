@@ -1,0 +1,6 @@
+# Swarm task queue sample (one task per line, # = comment)
+# Replace with real tasks. Each line = one L1 read-only worker.
+Read README.md and list the entry points of this kernel package.
+Report the kernel VERSION and the number of mounted skill packs.
+Summarize the dual-engine (L1/L2) rules from AGENTS.md.
+List the files under routes\pi and describe each one.
