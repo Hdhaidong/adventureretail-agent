@@ -1,0 +1,41 @@
+{
+  "name": "pi-kernel",
+  "version": "2.6.0",
+  "private": true,
+  "type": "module",
+  "description": "Cordis 风格插件内核,运行于 pi coding agent 之上:服务、生命周期、事件、调度、审批闸门全插件化",
+  "scripts": {
+    "test": "jiti test/selftest.ts && jiti test/selftest-durable.ts && jiti test/selftest-capabilities.ts && jiti test/selftest-data-delivery.ts && jiti test/selftest-integration.ts && jiti test/parity-t43.ts && jiti test/selftest-business.ts && jiti test/selftest-connections.ts && jiti test/selftest-channel-task.ts && jiti test/selftest-cli-slash.ts && jiti test/selftest-knowledge.ts && jiti test/selftest-notifications.ts && jiti test/selftest-persona.ts && jiti test/selftest-base-api.ts && jiti test/selftest-webhook.ts && jiti test/selftest-insight.ts && jiti test/selftest-webhook-task.ts && jiti test/selftest-new-modules.ts && jiti test/selftest-control-rpc.ts && jiti test/selftest-control-client.ts && jiti test/selftest-package-manager.ts && jiti test/selftest-hot-reload.ts && jiti test/selftest-task-binding.ts && jiti test/selftest-batch-executor.ts && jiti test/selftest-processing-session.ts && jiti test/selftest-telemetry.ts && jiti test/selftest-mailer-draft.ts && jiti test/selftest-mailer-bridge.ts && jiti test/selftest-native-agents.ts && jiti test/selftest-mcp-client.ts && jiti test/selftest-mcp-http.ts && jiti test/selftest-mcp-agent.ts && jiti test/selftest-experience.ts && jiti test/selftest-experience-agent.ts && jiti test/selftest-experience-native.ts && jiti test/selftest-package-manager-native.ts && jiti test/selftest-processing-session-native.ts && jiti test/selftest-hot-reload-native.ts && jiti test/selftest-mcp-native.ts && jiti test/selftest-control-native.ts && jiti test/selftest-batch-executor-native.ts && jiti test/selftest-telemetry-native.ts && jiti test/selftest-agent-runtime-native.ts && jiti test/selftest-mailer-native.ts && jiti test/selftest-agent-host-native.ts && jiti test/selftest-own-data-native.ts && jiti test/selftest-agent-react-native.ts && jiti test/selftest-agent-mesh-native.ts && jiti test/selftest-kernel-native.ts && jiti test/selftest-coding-tools.ts && jiti test/selftest-evals.ts && jiti test/selftest-sandbox-provider.ts && jiti test/selftest-workflow-native.ts && jiti test/selftest-goal-native.ts && jiti test/selftest-approval-escalation.ts && jiti test/selftest-channels-native.ts && jiti test/selftest-databus-posture.ts && jiti test/selftest-sandbox-policy.ts && jiti test/selftest-license-native.ts && jiti test/selftest-marketplace-native.ts && jiti test/selftest-dsh-compat.ts && jiti test/selftest-credentials-native.ts && jiti test/selftest-documents-native.ts && jiti test/selftest-artifacts-native.ts && jiti test/selftest-package-installers.ts && jiti test/selftest-node-loader.ts && jiti test/selftest-control-spawn.ts && jiti test/selftest-print-mode.ts && jiti test/selftest-channel-providers.ts && jiti test/selftest-model-switch.ts && jiti test/selftest-coding-sandbox.ts && jiti test/selftest-mcp-resources.ts && jiti test/selftest-channel-inbound.ts && jiti test/selftest-channel-webhooks.ts && jiti test/selftest-panel-projections.ts && jiti test/selftest-provider-discovery.ts && jiti test/selftest-codemode.ts",
+    "typecheck": "node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit",
+    "test:business": "jiti test/selftest-business.ts",
+    "test:channel-task": "jiti test/selftest-channel-task.ts",
+    "test:connections": "jiti test/selftest-connections.ts",
+    "test:knowledge": "jiti test/selftest-knowledge.ts",
+    "test:notifications": "jiti test/selftest-notifications.ts",
+    "test:persona": "jiti test/selftest-persona.ts",
+    "test:base-api": "jiti test/selftest-base-api.ts",
+    "test:webhook": "jiti test/selftest-webhook.ts",
+    "test:insight": "jiti test/selftest-insight.ts",
+    "test:webhook-task": "jiti test/selftest-webhook-task.ts",
+    "test:new-modules": "jiti test/selftest-new-modules.ts",
+    "test:dsh": "jiti test/selftest-dsh.ts",
+    "brand": "jiti host/brand-main.ts",
+    "cli": "jiti cli/cli-main.ts",
+    "agent": "jiti cli/agent-main.ts",
+    "agent:native": "jiti cli/agent-native-main.ts",
+    "agent:print": "jiti cli/print-main.ts",
+    "serve": "jiti cli/cli-main.ts --serve"
+  },
+  "dependencies": {
+    "@earendil-works/chord": "^1.3.0",
+    "@earendil-works/pi-ai": "^1.4.0",
+    "@earendil-works/pi-durable": "^1.4.0",
+    "typebox": "^1.3.16"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.3.0",
+    "@types/node": "^26.3.0",
+    "jiti": "^2.7.0",
+    "typescript": "^5.6.0"
+  }
+}

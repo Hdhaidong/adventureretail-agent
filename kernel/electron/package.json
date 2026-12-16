@@ -1,0 +1,12 @@
+{
+  "name": "ar-agent-desktop",
+  "version": "1.0.0",
+  "description": "Adventureretail agent - Electron desktop panel (PI DUA)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
