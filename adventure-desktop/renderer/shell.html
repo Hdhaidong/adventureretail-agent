@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src http://127.0.0.1:*; img-src 'self' data:;">
+  <title>Adventureretail Agent</title>
+  <link rel="stylesheet" href="./shell.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <!-- 顶栏:折叠 + 字标 + 新频道 -->
+      <div id="sbTop">
+        <button id="btnCollapse" class="icon-btn" title="隐藏侧边栏" aria-label="隐藏侧边栏"></button>
+        <div id="brand">Adventureretail</div>
+        <button id="btnNew" class="btn-new" title="新频道" aria-label="新频道"></button>
+      </div>
+
+      <!-- 三区主导航:频道 / 任务 / 管理 -->
+      <nav id="sbNav" aria-label="主导航"></nav>
+
+      <!-- 列表区:搜索 + 按区渲染 -->
+      <div id="sbList">
+        <div id="sbSearch">
+          <input id="search" type="text" placeholder="搜索频道" autocomplete="off" spellcheck="false">
+        </div>
+        <div id="listBody" role="list"></div>
+      </div>
+
+      <!-- 底栏:内核状态 + 版本 -->
+      <div id="sbBottom">
+        <span id="kernelDot" class="dot"></span>
+        <span id="kernelText">连接中…</span>
+        <span id="ver">v0.4.0</span>
+      </div>
+    </aside>
+
+    <div id="resizer" title="拖拽调整宽度"></div>
+
+    <!-- 主区:三区视图 + 内核控制台 -->
+    <main id="main" data-area="channels">
+      <!-- 频道:对话视图 -->
+      <section id="chatView" aria-label="频道对话">
+        <div id="chatScroll">
+          <div id="chatEmpty">
+            <div class="logo">AD</div>
+            <div class="t">不止聊天，搞定一切</div>
+            <div class="d">开箱即用 · 能力持续更新的 AI 工作搭子</div>
+          </div>
+          <div id="chatList" role="log"></div>
+        </div>
+        <div id="chatBar">
+          <div id="inputCard">
+            <button id="btnAttach" class="icon-btn" title="附件(即将支持)" aria-label="附件" disabled></button>
+            <button id="btnSimIn" class="icon-btn" title="模拟入站消息" aria-label="模拟入站消息" hidden></button>
+            <textarea id="chatInput" rows="1" placeholder="输入消息…" autocomplete="off" spellcheck="false"></textarea>
+            <button id="btnSend" title="发送" aria-label="发送"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 任务:任务管理一级模块(durable task-queue:6 态状态机 + 调度 + 运行历史) -->
+      <section id="taskView" aria-label="任务">
+        <div class="area-head">
+          <h1>任务</h1>
+          <span id="taskStats" class="area-stats"></span>
+        </div>
+        <div id="taskNew">
+          <div class="tn-row">
+            <input id="taskTitle" type="text" placeholder="任务标题" autocomplete="off" spellcheck="false">
+            <select id="taskScheduleKind">
+              <option value="manual">手动</option>
+              <option value="once">单次</option>
+              <option value="cron">周期</option>
+            </select>
+            <button id="btnAddTask" class="btn-create" title="创建任务">创建</button>
+          </div>
+          <div class="tn-row" id="taskOnceRow" hidden>
+            <input id="taskAt" type="datetime-local">
+          </div>
+          <div class="tn-row" id="taskCronRow" hidden>
+            <input id="taskCron" type="text" placeholder="cron 表达式,如 */30 * * * *(分 时 日 月 周)" autocomplete="off" spellcheck="false">
+          </div>
+          <textarea id="taskInstructions" rows="2" placeholder="任务指令(要执行的工作说明)" spellcheck="false"></textarea>
+        </div>
+        <div id="taskBody"></div>
+        <div id="taskRunsWrap" hidden>
+          <h2 id="taskRunsHead">最近运行</h2>
+          <div id="taskRunsBody"></div>
+        </div>
+      </section>
+
+      <!-- 管理:设置分组卡片 -->
+      <section id="manageView" aria-label="管理">
+        <div class="area-head">
+          <h1>管理</h1>
+          <span class="area-stats"></span>
+        </div>
+        <div id="manageBody"></div>
+      </section>
+
+      <!-- 内核控制台(标准件,零改动复用) -->
+      <iframe id="console" title="Adventureretail Console"></iframe>
+    </main>
+
+    <!-- 控制台视图的返回按钮 -->
+    <button id="btnBackConsole" class="icon-btn" title="返回管理" aria-label="返回管理"></button>
+
+    <!-- 侧栏折叠后的展开浮钮 -->
+    <button id="btnExpand" class="icon-btn" title="展开侧边栏" aria-label="展开侧边栏" hidden></button>
+  </div>
+  <script src="./shell.js"></script>
+</body>
+</html>
+

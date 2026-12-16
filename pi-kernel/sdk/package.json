@@ -1,0 +1,21 @@
+{
+  "name": "pi-kernel-control-sdk",
+  "version": "2.2.0",
+  "private": true,
+  "type": "module",
+  "description": "pi-kernel 控制协议 SDK(TS 源码直载):外部程序经 stdin/stdout JSONL 精细操控内核会话(prompt/steer/abort/clear_queue/new_session/follow_up/list_sessions)",
+  "files": [
+    "README.md",
+    "client.ts",
+    "spawn.ts",
+    "protocol.ts"
+  ],
+  "exports": {
+    ".": "./client.ts",
+    "./spawn": "./spawn.ts",
+    "./protocol": "./protocol.ts"
+  },
+  "scripts": {
+    "pack": "node ../scripts/pack-sdk.mjs"
+  }
+}

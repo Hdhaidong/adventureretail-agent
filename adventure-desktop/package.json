@@ -1,0 +1,26 @@
+{
+  "name": "adventureretail-desktop",
+  "version": "0.7.3",
+  "private": true,
+  "type": "module",
+  "description": "Adventureretail Agent 桌面客户端 · 开箱即用 · 能力持续更新",
+  "author": "Adventureretail",
+  "main": "boot.mjs",
+  "scripts": {
+    "dev": "electron .",
+    "smoke:computer": "jiti test/smoke-computer.ts",
+    "typecheck": "tsc --noEmit",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "@types/node": "^26.3.0",
+    "electron": "^44.0.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "@earendil-works/chord": "^1.4.0",
+    "jiti": "^2.7.0"
+  }
+}
+

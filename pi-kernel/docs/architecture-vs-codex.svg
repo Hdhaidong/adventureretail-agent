@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="900" viewBox="0 0 1080 900">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1a1f2e; }
+      .layer-label { font-size: 14px; font-weight: bold; fill: #4a5568; }
+      .box { rx: 8; ry: 8; stroke-width: 1.5; }
+      .mod-text { font-size: 12.5px; text-anchor: middle; }
+      .mod-sub { font-size: 10px; fill: #5a6472; text-anchor: middle; }
+      .col-title { font-size: 18px; font-weight: bold; text-anchor: middle; }
+      .absorb { font-size: 10.5px; fill: #2f855a; text-anchor: middle; font-weight: bold; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f855a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="900" fill="#f7f9fc"/>
+  <text x="540" y="34" text-anchor="middle" font-size="22" font-weight="bold">内核架构对比 · Codex vs pi-kernel v2.0.0</text>
+  <text x="540" y="58" text-anchor="middle" font-size="13" fill="#718096">Codex 侧为公开认知(训练数据,可能滞后) · 吸收关系以 pi-kernel 代码注释实证</text>
+
+  <!-- ══ 左列 Codex ══ -->
+  <text x="270" y="92" class="col-title" fill="#c53030">Codex（OpenAI · Rust CLI）</text>
+  <text x="270" y="110" text-anchor="middle" font-size="12" fill="#718096">命题:让模型安全地改代码 · 跑完即退</text>
+
+  <!-- Codex 入口 -->
+  <rect x="60" y="126" width="420" height="60" class="box" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+  <text x="80" y="148" class="layer-label">入口</text>
+  <text x="270" y="150" class="mod-text">CLI / TUI 终端 · IDE 扩展 · 单机为主</text>
+  <text x="270" y="170" class="mod-sub">npm @openai/codex / brew / 单二进制分发</text>
+
+  <!-- Codex 扩展 -->
+  <rect x="60" y="198" width="420" height="76" class="box" fill="#fff5f5" stroke="#c53030" stroke-width="2"/>
+  <text x="80" y="220" class="layer-label">扩展</text>
+  <text x="270" y="224" class="mod-text">内置工具集(shell · apply_patch) + MCP client</text>
+  <text x="270" y="242" class="mod-sub">config.toml profiles · model providers(BYO)</text>
+  <text x="270" y="260" class="mod-sub" fill="#c05621">工具集固化 —— 第三方扩展面窄(仅 MCP)</text>
+
+  <!-- Codex 治理 -->
+  <rect x="60" y="286" width="420" height="96" class="box" fill="#fff5f5" stroke="#c53030" stroke-width="2"/>
+  <text x="80" y="308" class="layer-label">治理(硬在 OS,薄在语义)</text>
+  <text x="270" y="312" class="mod-text">审批模式:untrusted / on-failure / on-request / never</text>
+  <text x="270" y="330" class="mod-text" font-weight="bold">OS 沙箱:macOS Seatbelt · Linux Landlock</text>
+  <text x="270" y="348" class="mod-sub">网络默认禁用 · 系统调用层强制(真拦截)</text>
+  <text x="270" y="368" class="mod-sub" fill="#c05621">无草稿闸门/自治分级/成本父子/审计账本</text>
+
+  <!-- Codex 执行 -->
+  <rect x="60" y="394" width="420" height="76" class="box" fill="#fff5f5" stroke="#c53030" stroke-width="2"/>
+  <text x="80" y="416" class="layer-label">执行</text>
+  <text x="270" y="420" class="mod-text">单 agent 循环:tool_calls → shell 执行 → 回喂</text>
+  <text x="270" y="438" class="mod-sub">会话内多步;无常驻任务/调度/委派治理</text>
+  <text x="270" y="456" class="mod-sub" fill="#c05621">跑完即退 —— 无长跑能力(CLI 形态决定)</text>
+
+  <!-- Codex 存储 -->
+  <rect x="60" y="482" width="420" height="66" class="box" fill="#fff5f5" stroke="#c53030" stroke-width="2"/>
+  <text x="80" y="504" class="layer-label">存储</text>
+  <text x="270" y="508" class="mod-text">rollout 会话文件(JSONL)+ resume</text>
+  <text x="270" y="526" class="mod-sub">会话档,无先落盘原子提交/跨重启任务恢复</text>
+
+  <!-- ══ 吸收箭头(中缝) ══ -->
+  <line x1="490" y1="500" x2="600" y2="500" stroke="#2f855a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="545" y="492" class="absorb">Rollout 吸收</text>
+  <line x1="490" y1="430" x2="600" y2="430" stroke="#2f855a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="545" y="422" class="absorb">Session/Turn 吸收</text>
+  <line x1="490" y1="360" x2="600" y2="360" stroke="#2f855a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="545" y="352" class="absorb">execpolicy → sandbox-policy</text>
+  <line x1="490" y1="146" x2="600" y2="146" stroke="#2f855a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="545" y="138" class="absorb">UI 即事件投影</text>
+
+  <!-- ══ 右列 pi-kernel ══ -->
+  <text x="820" y="92" class="col-title" fill="#2b6cb0">pi-kernel v2.0.0（自有 · TypeScript）</text>
+  <text x="820" y="110" text-anchor="middle" font-size="12" fill="#718096">命题:让业务 agent 可治理地长跑 · 常驻</text>
+
+  <!-- pi-kernel 入口 -->
+  <rect x="610" y="126" width="430" height="60" class="box" fill="#e8f4fd" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="630" y="148" class="layer-label">入口</text>
+  <text x="825" y="150" class="mod-text">durable 控制台+面板 · REPL · 桌面壳 · 控制协议 SDK</text>
+  <text x="825" y="170" class="mod-sub">多入口常驻;面板 :8901 在线</text>
+
+  <!-- pi-kernel 扩展 -->
+  <rect x="610" y="198" width="430" height="76" class="box" fill="#f0f5ff" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="630" y="220" class="layer-label">扩展</text>
+  <text x="825" y="224" class="mod-text">18 defineExtension 模块 + 20 声明式角色 + MCP(HTTP)</text>
+  <text x="825" y="242" class="mod-sub">marketplace+license(卖插件) · pkg-manager(三源) · hot-reload</text>
+  <text x="825" y="260" class="mod-sub" fill="#2f855a">自带 tools/tasks/状态 —— 类型化契约</text>
+
+  <!-- pi-kernel 治理 -->
+  <rect x="610" y="286" width="430" height="96" class="box" fill="#fff5f5" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="630" y="308" class="layer-label">治理(厚在语义,缺 OS 层)</text>
+  <text x="825" y="312" class="mod-text">命令策略(deny/ask/allow) + 审批升级协议(两次握手)</text>
+  <text x="825" y="330" class="mod-text">草稿闸门 · 自治三级 · 成本护栏 · 审计 JSONL · 路径监狱</text>
+  <text x="825" y="348" class="mod-sub">沙箱供应商 local/docker · data-bus posture(403)</text>
+  <text x="825" y="368" class="mod-sub" fill="#c05621">唯余:系统调用层强制(Seatbelt/Landlock 级)未覆盖</text>
+
+  <!-- pi-kernel 执行 -->
+  <rect x="610" y="394" width="430" height="76" class="box" fill="#f0f5ff" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="630" y="416" class="layer-label">执行</text>
+  <text x="825" y="420" class="mod-text">20 角色(defineTask) + conversation 原生 loop + ReAct</text>
+  <text x="825" y="438" class="mod-sub">task-queue(6态/cron/catchup) · Goal(轮次/阻断) · mesh(预算/深度)</text>
+  <text x="825" y="456" class="mod-sub" fill="#2f855a">常驻长跑 · 委派治理账本 · 自进化(经验记/召回/注入)</text>
+
+  <!-- pi-kernel 存储 -->
+  <rect x="610" y="482" width="430" height="66" class="box" fill="#e6fffa" stroke="#2c7a7b" stroke-width="2"/>
+  <text x="630" y="504" class="layer-label">存储</text>
+  <text x="825" y="508" class="mod-text" font-weight="bold">pi-durable:SQLite 先落盘 · 原子提交 · 重启续跑</text>
+  <text x="825" y="526" class="mod-sub">defineDoc 迁移/检查点 · requestId 幂等 · 全状态 durable</text>
+
+  <!-- ══ 底部结论带 ══ -->
+  <rect x="40" y="580" width="1000" height="290" rx="10" fill="#ffffff" stroke="#a0aec0" stroke-width="1.5"/>
+  <text x="540" y="610" text-anchor="middle" font-size="15" font-weight="bold">三行结论</text>
+
+  <text x="70" y="644" font-size="13" font-weight="bold" fill="#2f855a">① 已吸收(6 构件,代码注释实证 + 自测):</text>
+  <text x="70" y="666" font-size="12.5">ModelClient/Session(SSE·429 Retry-After·fail fast) → kernel/core/model-client　|　Rollout(seq/半行容错/续写) → rollout　|　ContextManager/compact → context</text>
+  <text x="70" y="686" font-size="12.5">Session/Turn → turn　|　execpolicy(allow/deny/ask) → sandbox-policy(本轮复活到沙箱路径)　|　「UI 即事件投影」→ durable console/projections</text>
+
+  <text x="70" y="716" font-size="13" font-weight="bold" fill="#2b6cb0">② 走得更远的三层(Codex 没有):</text>
+  <text x="70" y="738" font-size="12.5">持久化 = SQLite 先落盘/原子/幂等(对照:rollout 会话档)　|　长任务 = task-queue 6态 + Goal 轮次(对照:无)　|　多角色 = 20 声明式 + mesh 治理(对照:单 agent)</text>
+
+  <text x="70" y="768" font-size="13" font-weight="bold" fill="#c53030">③ 仍差的一块(与 DSH 同一缺口):</text>
+  <text x="70" y="790" font-size="12.5">OS 级沙箱 —— Codex 在系统调用层强制(Seatbelt/Landlock);pi-kernel 语义三层(命令策略→审批升级→路径监狱)已完备,仅缺 syscall 层强制</text>
+  <text x="70" y="812" font-size="12.5" fill="#718096">补法候选:Windows restricted-token 子进程 / Node --permission 权限模型子进程 / 接入 docker provider 真隔离 —— 均需你的机器实测</text>
+  <text x="70" y="844" font-size="12.5" fill="#718096">验证基线:60 套件真 EXIT 0 · typecheck 0 · 回退基线 git tag v1.3.0 · 全量待入库(跑 commit-m3.ps1)</text>
+</svg>

@@ -1,0 +1,9 @@
+node_modules/
+.state/
+.pi-kernel-state/
+.tmp/
+test/.tmp/
+*.log
+.env
+.panel-demo/
+tsconfig.tmp.json
